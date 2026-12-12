@@ -154,6 +154,7 @@ body = re.sub(r'<!--@PHOTO:(.+?)@-->', _inl, body)
 # 表の中の小さな写真：<!--@TBIMG:出来事名@--> を、写真とクレジットに置き換える
 def _tbimg(m):
     ps=[p for p in PHOTOS if p['event']==m.group(1)]
+    ps.sort(key=lambda p: not p.get('tb'))  # 表用（tb）の写真を優先する
     if not ps: return ''
     p=ps[0]
     return (f'<img class="tbimg" src="{E(p["file"])}" alt="{E(p["caption"])}" loading="lazy" style="aspect-ratio:{_ar(p)[0]}/{_ar(p)[1]}">'

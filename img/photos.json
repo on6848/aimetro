@@ -497,5 +497,19 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
   "source": "https://commons.wikimedia.org/wiki/File:Daniel_dennett_Oct2008_(portrait).JPG",
   "inline": true
+ },
+ {
+  "file": "img/eliza-screen.jpg",
+  "event": "ELIZA",
+  "year": 1966,
+  "sec": [
+   "t4"
+  ],
+  "inline": true,
+  "tb": true,
+  "caption": "ELIZAとの対話の画面（Norbert Landsteinerによる2005年の再現版）",
+  "author": "作者不明",
+  "license": "パブリックドメイン",
+  "source": "https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png"
  }
 ]
