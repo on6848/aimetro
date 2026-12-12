@@ -660,12 +660,7 @@
   <ul class="bl">
    <li><b class="k">アノテーション</b>：データに正解のラベルや付加情報を付ける作業である。教師あり学習では、アノテーションの品質がモデルの上限を決める。
     <ul>
-     <li>例：画像全体への分類ラベル、物体を囲む枠（バウンディングボックス）と物体名、画素ごとの領域、文書の分類ラベル。</li>
-     <li>課題：作業者によって判断が分かれ、ラベルが揺れる。原因は判断基準のあいまいさである。対策として、<b>作業の手引き</b>（基準と具体例）を作り、複数人で同じデータに付けて<b>一致度</b>を確認する。</li>
-     <li>費用：アノテーションは人手で行うため、<b>費用と時間</b>がかかる。クラウドソーシング（インターネット上の不特定多数への作業の委託）を使う場合がある。</li>
-    </ul>
-   </li>
-  </ul>
+     <li>例：画像全体への分類ラベル、物体を囲む枠（バウンディングボックス）と物体名、画素ごとの領域、文書の分類ラベル。</li></ul></li></ul>
   <figure class="il" data-fid="faa4a67"><svg viewBox="0 0 540 200" role="img" aria-label="画像分類・物体検出・文書分類でのアノテーションの例" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
 <text x="95" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">画像分類</text>
 <text x="270" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">物体検出</text>
@@ -697,6 +692,12 @@
 <path d="M390 128 L460 128" stroke-width="6" stroke="#5d5d5d"/>
 <rect x="410" y="167" width="80" height="26" rx="8" fill="url(#dt)" stroke="none"/><rect x="405" y="162" width="80" height="26" rx="8" fill="#ffd23f"/><text x="445" y="179.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">肯定的</text>
 </svg><p class="cap"><b></b>タスクごとのアノテーションの例</p></figure>
+  <ul class="bl"><li class="np"><ul>
+     <li>課題：作業者によって判断が分かれ、ラベルが揺れる。原因は判断基準のあいまいさである。対策として、<b>作業の手引き</b>（基準と具体例）を作り、複数人で同じデータに付けて<b>一致度</b>を確認する。</li>
+     <li>費用：アノテーションは人手で行うため、<b>費用と時間</b>がかかる。クラウドソーシング（インターネット上の不特定多数への作業の委託）を使う場合がある。</li>
+    </ul>
+   </li>
+  </ul>
   <ul class="bl">
    <li>前処理の注意点：
     <ul>
@@ -708,13 +709,7 @@
    <li><b class="k">データリーケージ</b>（data leakage、データの漏えい）：本来は予測の時点で使えない情報が、学習や評価のデータに混入することである。
     <ul>
      <li>結果：テストでは高い精度が出るが、<b>運用では同じ精度が出ない</b>。評価の結果が実力より高く見えるため、気付きにくい。</li>
-     <li>例1（正解に由来する特徴量）：解約を予測するモデルの特徴量に「解約手続き日」が入っている。この情報は解約が決まった後に生じるため、<b>予測時点では存在しない</b>。</li>
-     <li>例2（時間の順序）：時系列データをランダムに分割すると、未来のデータで学習して過去をテストすることになる。対策として、<b>過去のデータで学習</b>し、それより後のデータでテストする。</li>
-     <li>例3（前処理）：標準化の平均や標準偏差を、テストデータを含む<b>全データから計算</b>すると、テストデータの情報が学習に入る。</li>
-     <li>例4（重複）：同じ人・同じ物のデータが<b>学習とテストの両方</b>に入ると、テストが「見たことのあるデータ」の評価になる。</li>
-    </ul>
-   </li>
-  </ul>
+     <li>例1（正解に由来する特徴量）：解約を予測するモデルの特徴量に「解約手続き日」が入っている。この情報は解約が決まった後に生じるため、<b>予測時点では存在しない</b>。</li></ul></li></ul>
   <figure class="il" data-fid="f866fbf"><svg viewBox="0 0 540 215" role="img" aria-label="解約予測の特徴量に解約手続き日が混ざったデータリーケージの例" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
 <rect x="250" y="35" width="130" height="120" fill="url(#dt)" stroke="none"/>
 <rect x="245" y="30" width="130" height="120" fill="#ffd23f"/>
@@ -749,6 +744,8 @@
 <path d="M310 180 L310 158"/><path d="M313.5 164.1 L310 158 L306.5 164.1"/>
 <text x="310" y="198" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">正解が決まった後に生じる情報</text>
 </svg><p class="cap"><b></b>「解約手続き日」を特徴量に含めるデータリーケージの例</p></figure>
+  <ul class="bl"><li class="np"><ul>
+     <li>例2（時間の順序）：時系列データをランダムに分割すると、未来のデータで学習して過去をテストすることになる。対策として、<b>過去のデータで学習</b>し、それより後のデータでテストする。</li></ul></li></ul>
   <figure class="il" data-fid="fb895cf"><svg viewBox="0 0 540 205" role="img" aria-label="時系列データをランダムに分割する場合と時間で分割する場合の比較" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
 <text x="120" y="58" text-anchor="end" font-size="13" font-weight="700" fill="#161616" stroke="none">ランダムに分割</text>
 <text x="120" y="128" text-anchor="end" font-size="13" font-weight="700" fill="#161616" stroke="none">時間で分割</text>
@@ -776,6 +773,12 @@
 <rect x="210" y="180" width="20" height="14" rx="2" fill="#ffd23f" stroke-width="1.8"/>
 <text x="238" y="192" text-anchor="start" font-size="12" fill="#161616" stroke="none">テスト</text>
 </svg><p class="cap"><b></b>時系列データのランダムな分割と、時間による分割の比較</p></figure>
+  <ul class="bl"><li class="np"><ul>
+     <li>例3（前処理）：標準化の平均や標準偏差を、テストデータを含む<b>全データから計算</b>すると、テストデータの情報が学習に入る。</li>
+     <li>例4（重複）：同じ人・同じ物のデータが<b>学習とテストの両方</b>に入ると、テストが「見たことのあるデータ」の評価になる。</li>
+    </ul>
+   </li>
+  </ul>
   <aside class="pt2"><ul>
    <li>データリーケージの典型的な症状は「検証での精度は非常に高いが、本番で精度が大きく下がる」である。過学習と症状が似るため、原因（予測時点で使えない情報の混入）で見分ける。</li>
    <li>テストデータは、前処理の基準の計算・特徴量の選択・ハイパーパラメータの調整のいずれにも使わない。</li>
@@ -922,11 +925,7 @@
    <li><b>勾配降下法</b>：勾配と逆の向きにパラメータを少しずつ動かして、関数の値を減らす方法である。学習率を \( \eta \) として次の式で更新する（改良された手法は第4章）。
     \[ w \leftarrow w - \eta \, \frac{\partial L}{\partial w} \]
     <ul>
-     <li>計算例：\( L(w) = w^2 \)、\( w = 3 \)、\( \eta = 0.1 \) のとき、\( \dfrac{\partial L}{\partial w} = 2w = 6 \) より、更新後は \( w = 3 - 0.1 \times 6 = 2.4 \) となる。</li>
-     <li>最小値の注意点：勾配が0の点には、最小点のほか、局所的な最小点（<b>局所最適解</b>）や、ある方向では最小で別の方向では最大となる<b>鞍点</b>がある。勾配降下法は、これらの点で止まることがある。</li>
-    </ul>
-   </li>
-  </ul>
+     <li>計算例：\( L(w) = w^2 \)、\( w = 3 \)、\( \eta = 0.1 \) のとき、\( \dfrac{\partial L}{\partial w} = 2w = 6 \) より、更新後は \( w = 3 - 0.1 \times 6 = 2.4 \) となる。</li></ul></li></ul>
   <figure class="il" data-fid="f69e1fd"><svg viewBox="0 0 540 255" role="img" aria-label="関数 x²+2y² の等高線と勾配ベクトル" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M70 145 L345 145"/><path d="M338.9 148.5 L345 145 L338.9 141.5"/>
 <path d="M200 245 L200 20"/><path d="M203.5 26.1 L200 20 L196.5 26.1"/>
@@ -950,6 +949,11 @@
 <path d="M282.5 86.7 L261.9 115.8 L246.4 130.4 L234.8 137.7 L226.1 141.4 L219.6 143.2 L214.7 144.1 L211 144.5 L208.3 144.8 L206.2 144.9 L204.6 144.9 L203.5 145 L202.6 145 L202 145 L200 145" stroke-width="1.5" stroke-dasharray="2 4"/>
 <circle cx="0" cy="0" r="6" fill="#ffd23f" stroke-width="2"><animateMotion path="M282.5 86.7 L261.9 115.8 L246.4 130.4 L234.8 137.7 L226.1 141.4 L219.6 143.2 L214.7 144.1 L211 144.5 L208.3 144.8 L206.2 144.9 L204.6 144.9 L203.5 145 L202.6 145 L202 145 L200 145" dur="5s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1"/></circle>
 </svg><p class="cap"><b></b>勾配ベクトルの向きと勾配降下法による最小点への接近（動く図）</p></figure>
+  <ul class="bl"><li class="np"><ul>
+     <li>最小値の注意点：勾配が0の点には、最小点のほか、局所的な最小点（<b>局所最適解</b>）や、ある方向では最小で別の方向では最大となる<b>鞍点</b>がある。勾配降下法は、これらの点で止まることがある。</li>
+    </ul>
+   </li>
+  </ul>
   <ul class="bl">
    <li><b>ベクトルと行列</b>：データやパラメータは、数を並べたベクトルや行列で表す。
     <ul>
@@ -1173,11 +1177,7 @@
     </ol>
     <ul>
      <li>棄却の基準：有意水準5%の両側検定では、検定統計量の絶対値が1.96を超えると帰無仮説を棄却する。</li>
-     <li>計算例：検定統計量 \( z = 2.3 \) の両側検定では、p値は約0.021である。0.05より小さいため、有意水準5%で帰無仮説を棄却する。</li>
-     <li>注意点：帰無仮説を棄却できない場合、「帰無仮説が正しい」と結論できない。結論は<b>「差があるとはいえない」</b>である。</li>
-    </ul>
-   </li>
-  </ul>
+     <li>計算例：検定統計量 \( z = 2.3 \) の両側検定では、p値は約0.021である。0.05より小さいため、有意水準5%で帰無仮説を棄却する。</li></ul></li></ul>
   <figure class="il" data-fid="fd30e05"><svg viewBox="0 0 540 235" role="img" aria-label="有意水準5%の両側検定の棄却域と観測値" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
 <path stroke="none" d="M29.5 185 L29.5 184.9 L33.4 184.8 L37.3 184.8 L41.2 184.7 L45.1 184.6 L49 184.6 L52.9 184.5 L56.8 184.4 L60.7 184.2 L64.6 184.1 L68.5 183.9 L72.4 183.6 L76.3 183.4 L80.2 183 L84.1 182.7 L88 182.2 L91.9 181.7 L95.8 181.2 L99.7 180.5 L103.6 179.7 L107.5 178.9 L111.4 177.9 L115.3 176.8 L119.2 175.5 L123.1 174.1 L127 172.6 L130.9 170.9 L134.8 168.9 L138.7 166.8 L142.6 164.5 L142.6 185 Z" fill="#ffd23f"/>
 <path stroke="none" d="M397.4 185 L397.4 164.5 L401.3 166.8 L405.2 168.9 L409.1 170.9 L413 172.6 L416.9 174.1 L420.8 175.5 L424.7 176.8 L428.6 177.9 L432.5 178.9 L436.4 179.7 L440.3 180.5 L444.2 181.2 L448.1 181.7 L452 182.2 L455.9 182.7 L459.8 183 L463.7 183.4 L467.6 183.6 L471.5 183.9 L475.4 184.1 L479.3 184.2 L483.2 184.4 L487.1 184.5 L491 184.6 L494.9 184.6 L498.8 184.7 L502.7 184.8 L506.6 184.8 L510.5 184.9 L510.5 185 Z" fill="#ffd23f"/>
@@ -1200,16 +1200,16 @@
 <text x="419.5" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">観測値 z = 2.3</text>
 <text x="270" y="226" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">検定統計量 z</text>
 </svg><p class="cap"><b></b>有意水準5%の両側検定の棄却域</p></figure>
+  <ul class="bl"><li class="np"><ul>
+     <li>注意点：帰無仮説を棄却できない場合、「帰無仮説が正しい」と結論できない。結論は<b>「差があるとはいえない」</b>である。</li>
+    </ul>
+   </li>
+  </ul>
   <ul class="bl">
    <li><b class="k">相互情報量</b>：2つの確率変数 \( X, Y \) の一方を知ることで、他方の不確かさ（エントロピー）がどれだけ減るかを表す量である。
     \[ I(X; Y) = \sum_{x, y} p(x, y) \log \frac{p(x, y)}{p(x)\,p(y)} \]
     <ul>
-     <li>性質：\( I(X; Y) \) は、\( X \) と \( Y \) のエントロピーの重なりにあたる。\( I(X; Y) \geq 0 \) であり、\( X \) と \( Y \) が独立なら0になる。相関係数と異なり、<b>直線的でない関係</b>も捉える。</li>
-     <li>計算例：公平なコインの結果 \( X \) と、それをそのまま写した \( Y = X \) では、\( I(X; Y) = H(X) = 1 \) ビット（底2の対数）である。</li>
-     <li>用途：<b>特徴量の選択</b>（目的変数との相互情報量が大きい特徴量を選ぶ）、決定木の分割基準（情報利得）。</li>
-    </ul>
-   </li>
-  </ul>
+     <li>性質：\( I(X; Y) \) は、\( X \) と \( Y \) のエントロピーの重なりにあたる。\( I(X; Y) \geq 0 \) であり、\( X \) と \( Y \) が独立なら0になる。相関係数と異なり、<b>直線的でない関係</b>も捉える。</li></ul></li></ul>
   <figure class="il" data-fid="fceb4ae"><svg viewBox="0 0 540 240" role="img" aria-label="2つの変数のエントロピーの重なりとしての相互情報量" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M270 55.2 A85 85 0 0 1 270 184.8 A85 85 0 0 1 270 55.2 Z" fill="#ffd23f" stroke="none"/>
 <circle cx="215" cy="120" r="85" fill="none"/>
@@ -1219,6 +1219,12 @@
 <text x="270" y="125" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">I(X;Y)</text>
 <text x="270" y="228" text-anchor="middle" font-size="12.5" fill="#5d5d5d" stroke="none">X と Y が独立なら重なりは 0</text>
 </svg><p class="cap"><b></b>エントロピーの重なりとしての相互情報量 \( I(X;Y) \)</p></figure>
+  <ul class="bl"><li class="np"><ul>
+     <li>計算例：公平なコインの結果 \( X \) と、それをそのまま写した \( Y = X \) では、\( I(X; Y) = H(X) = 1 \) ビット（底2の対数）である。</li>
+     <li>用途：<b>特徴量の選択</b>（目的変数との相互情報量が大きい特徴量を選ぶ）、決定木の分割基準（情報利得）。</li>
+    </ul>
+   </li>
+  </ul>
   <aside class="pt2"><ul>
    <li>期待値・分散の公式（ベルヌーイ：\( p,\ p(1-p) \)、二項：\( np,\ np(1-p) \)、ポアソン：\( \lambda,\ \lambda \)）は計算問題で直接問われる。ポアソン分布は期待値と分散が等しい。</li>
    <li>確率密度は確率ではない。連続型の確率変数が特定の1点の値をとる確率は0である。</li>
