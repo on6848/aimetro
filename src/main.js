@@ -711,10 +711,15 @@ drawLin();
 function lzStep(g0,fwd){if(!LZ.size)return false;const ss=segs(),a=lastKeep||savedA||anchorEl(),ci=a?ss.findIndex(g=>g===a||g.contains(a)):0;let g=g0;
  if(!g){const L=ss.filter(x=>LZ.has(x));g=L.find(x=>ss.indexOf(x)>ci)||(fwd?null:L[L.length-1])}if(!g)return false;
  g.classList.remove('lz');LZ.delete(g);/* 付録Aの系譜図は、表示されている枠の幅で描く。組む前に描いておく */if(g.querySelector('#lfig'))drawLin();if(flowMO)flowMO.takeRecords();measure(new Set([g]));
- const s=a?spreadOf(a):-1;K=Math.max(0,Math.min(NS-1,s>=0?s:K));book.scrollLeft=K*STEP;upd();if(!LZ.size)window.__lzDone=true;return true}
+ const s=a?spreadOf(a):-1;K=Math.max(0,Math.min(NS-1,s>=0?s:K));book.scrollLeft=K*STEP;upd();if(!LZ.size)lzFin();else lzProg();return true}
 function lzEnsure(el){if(!LZ.size||!paged||!el)return;const g=segs().find(x=>LZ.has(x)&&(x===el||x.contains(el)));if(g)lzStep(g)}
+/* 読み込み中の表示は、全章の組版が終わるまで出す。進み具合を「n / N 章」で示す */
+let lzN0=0;function lzProg(){if(LZ.size>lzN0)lzN0=LZ.size;const q=document.querySelector('#ldg p');if(q&&lzN0)q.textContent=`読み込み中…（${lzN0-LZ.size+1} / ${lzN0+1}）`}
+function lzFin(){window.__lzDone=true;H.classList.add('lzok')}
+/* 万一組版が止まっても、読み込み中の表示で本を塞ぎ続けないよう、60秒で消す */
+setTimeout(()=>H.classList.add('lzok'),60000);
 let lzT=0;function lzNext(){if(lzT||!LZ.size)return;lzT=1;const ric=window.requestIdleCallback||(f=>setTimeout(f,30));
- setTimeout(()=>ric(()=>{lzT=0;if(!paged||!LZ.size)return;lzStep();lzNext()},{timeout:400}),16)}
+ setTimeout(()=>ric(()=>{lzT=0;if(!paged){lzFin();return}if(!LZ.size)return;lzStep();lzNext()},{timeout:400}),16)}
 function reveal(el,focus){if(!el)return;
 if(study&&(el.classList&&el.classList.contains('locked')||el.closest&&el.closest('.locked'))){const cur=$('#s-'+ORDER[readN]);toast(`段階表示のため、まだ開いていない。先に ${SECN[ORDER[readN]]} ${SM[ORDER[readN]].t} を読み終えると、順に開く。`);el=cur;if(!el)return}
 if(paged){lzEnsure(el);measure();const sp=spreadOf(el);if(sp>=0){go(sp);lastKeep=el}}else el.scrollIntoView({block:'start',behavior:'smooth'});
@@ -840,13 +845,13 @@ if(wantPaged){paged=true;const NOLZ=/[?&]nolz\b/.test(location.search);
  const ss=segs(),ti=Math.max(0,t?ss.findIndex(g=>g===t||g.contains(t)):0),keep=new Set([ss[ti],ss[ti+1]]);
  if(!NOLZ)for(const g of ss)if(!keep.has(g)){g.classList.add('lz');LZ.add(g)}
  const ph=geom();foldKey=ph+'x'+COLW;fitPh(ph);fitOpen(ph)}
-else window.__lzDone=true
+else lzFin()
 H.classList.remove('fwait');
 setPaged(wantPaged,true);
 /* 開く位置：リンクの指定（#…）があればそこ。2度目以降の訪問なら、前回閉じた時点の位置。初めての訪問なら表紙 */
 if(location.hash&&!/^#quiz/.test(location.hash)){const h=location.hash.slice(1);const el=document.getElementById(ALIASH[h]||h);if(el)requestAnimationFrame(()=>reveal(el,false))}
 else{const i=+store.get('pos','-1');if(!(i>=0&&goEl(plist()[i]))){if(paged)go(0);else scrollTo(0,0)}}
-H.classList.add('rdy');if(!LZ.size)window.__lzDone=true;lzNext();if(document.fonts)window.__preF=new Set([...document.fonts].filter(f=>f.status==='loaded'));
+H.classList.add('rdy');if(!LZ.size)lzFin();else lzProg();lzNext();if(document.fonts)window.__preF=new Set([...document.fonts].filter(f=>f.status==='loaded'));
 /* 画像の先読み。loading="lazy" の画像は、そのページを開いた時点で読み込みとデコードが始まり、表示が遅れる。
    表示の準備ができた後、手が空いた時間に、すべての画像を3枚ずつ読み込んでデコードしておく（合計約1.6MB）。
    画像は width・height を持つため、読み込んでもレイアウトは変わらない */
