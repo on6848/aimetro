@@ -1,6 +1,6 @@
 """Assemble index.html from src/ and content/.
 usage: python3 build.py [--josho] [--out PATH]"""
-import os, json, re, sys, os, html
+import glob, os, json, re, sys, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 R = lambda p: open(os.path.join(ROOT, p), encoding='utf8').read()
@@ -370,7 +370,7 @@ js = '\n'.join([R('src/data.js'), R('src/data2.js'), timeline,
                 'const REFN=' + json.dumps(REFN, ensure_ascii=False) + ';',
                 'const GLOSS=' + json.dumps(GLOSS, ensure_ascii=False) + ';',
                 'const PHOTOS=' + json.dumps(_phjs, ensure_ascii=False) + ';',
-                R('src/main.js'), R('src/qgen.js'), R('src/quiz.js')])
+                R('src/main.js'), R('src/qgen.js'), R('src/quiz.js')] + [R(f) for f in sorted(glob.glob(os.path.join(ROOT,'src/viz-*.js')))])
 page = page.replace('/*@CSS@*/', R('src/style.css')).replace('/*@JS@*/', js)
 out = os.path.join(ROOT, 'index.html')
 if '--out' in sys.argv:
