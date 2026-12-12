@@ -414,7 +414,7 @@
    <li><b class="k">原因</b>：
     <ul>
      <li>多数の非線形な層で恒等写像（入力をそのまま出力する関数）を近似することが難しい。このため、層を追加すると、浅いネットワークと<b>同じ性能すら保てなくなる</b>。</li>
-     <li>原論文は、バッチ正規化を入れたネットワークでは順方向の信号も逆方向の勾配も消失しないことを確かめた。そのうえで、劣化問題の主な原因は<b>勾配消失ではなく</b>、深いネットワークの最適化そのものの難しさであると考察した。</li>
+     <li class="advl">原論文は、バッチ正規化を入れたネットワークでは順方向の信号も逆方向の勾配も消失しないことを確かめた。そのうえで、劣化問題の主な原因は<b>勾配消失ではなく</b>、深いネットワークの最適化そのものの難しさであると考察した。<cite data-ref="ioffe2015batch"></cite></li>
     </ul>
    </li>
    <li><b class="k">対策</b>：スキップ結合を入れると、次の2つの効果が得られる。
@@ -437,9 +437,9 @@
   <ul class="bl">
    <li><b class="k">ResNet</b>（Residual Network）：残差ブロックを多数積み重ねたCNNである。2015年に Microsoft Research の He らが発表した。</li>
    <li>ResNet は、画像認識のコンテスト ILSVRC 2015 の画像分類部門で1位になった。最も深いモデルは<b>152層</b>である。</li>
-   <li>ResNet は、層数の違う複数のモデル（ResNet-18、34、50、101、152 など）を持つ。
+   <li class="advl">ResNet は、層数の違う複数のモデル（ResNet-18、34、50、101、152 など）を持つ。
     <ul>
-     <li><b class="k">基本ブロック</b>：3×3 の畳み込み層を2つ重ねた残差ブロックである。ResNet-18 と ResNet-34 が使う。</li>
+     <li><b class="k">基本ブロック</b>：3×3 の畳み込み層を2つ重ねた残差ブロックである。ResNet-18 と ResNet-34 が使う。<cite data-ref="he2016deep"></cite></li>
      <li><b class="k">ボトルネックブロック</b>：1×1 畳み込みでチャネル数を減らし、3×3 畳み込みを行い、1×1 畳み込みでチャネル数を戻す3層の残差ブロックである。ResNet-50 以上が使い、計算量を抑えながら層を深くできる。</li>
     </ul>
    </li></ul>
@@ -554,7 +554,7 @@
    </li></ul>
   <figure class="il" data-fid="fe96e16"><svg viewBox="0 0 540 265" role="img" aria-label="展開したRNNの各時刻の損失から、誤差が時間をさかのぼって前の時刻へ伝わるBPTTの図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="113" y="115" width="64" height="40" rx="8" fill="url(#dt)" stroke="none"/><rect x="108" y="110" width="64" height="40" rx="8" fill="#fff"/><text x="140" y="134.3" text-anchor="middle" font-size="12" font-weight="700" fill="#161616" stroke="none">RNN</text><path d="M140 210 L140 153"/><path d="M143 158.2 L140 153 L137 158.2"/><text x="140" y="226" text-anchor="middle" font-size="13" fill="#161616" stroke="none">x<tspan font-size="10" dy="3">1</tspan></text><path d="M140 110 L140 80"/><path d="M143 85.2 L140 80 L137 85.2"/><rect x="115" y="49" width="60" height="34" rx="8" fill="url(#dt)" stroke="none"/><rect x="110" y="44" width="60" height="34" rx="8" fill="#ffd23f"/><text x="140" y="65.3" text-anchor="middle" font-size="12" fill="#161616" stroke="none">損失</text><path d="M178 61 Q192 95 178 122" stroke-width="1.8" stroke-dasharray="6 5"/><path d="M174 114 L174 120 L179.2 117" stroke-width="1.8"/><path d="M172 124 L245 124"/><path d="M239.8 127 L245 124 L239.8 121"/><path d="M248 140 H175" stroke-width="1.8" stroke-dasharray="6 5"/><path d="M180.2 137 L175 140 L180.2 143" stroke-width="1.8"/><rect x="253" y="115" width="64" height="40" rx="8" fill="url(#dt)" stroke="none"/><rect x="248" y="110" width="64" height="40" rx="8" fill="#fff"/><text x="280" y="134.3" text-anchor="middle" font-size="12" font-weight="700" fill="#161616" stroke="none">RNN</text><path d="M280 210 L280 153"/><path d="M283 158.2 L280 153 L277 158.2"/><text x="280" y="226" text-anchor="middle" font-size="13" fill="#161616" stroke="none">x<tspan font-size="10" dy="3">2</tspan></text><path d="M280 110 L280 80"/><path d="M283 85.2 L280 80 L277 85.2"/><rect x="255" y="49" width="60" height="34" rx="8" fill="url(#dt)" stroke="none"/><rect x="250" y="44" width="60" height="34" rx="8" fill="#ffd23f"/><text x="280" y="65.3" text-anchor="middle" font-size="12" fill="#161616" stroke="none">損失</text><path d="M318 61 Q332 95 318 122" stroke-width="1.8" stroke-dasharray="6 5"/><path d="M314 114 L314 120 L319.2 117" stroke-width="1.8"/><path d="M312 124 L385 124"/><path d="M379.8 127 L385 124 L379.8 121"/><path d="M388 140 H315" stroke-width="1.8" stroke-dasharray="6 5"/><path d="M320.2 137 L315 140 L320.2 143" stroke-width="1.8"/><rect x="393" y="115" width="64" height="40" rx="8" fill="url(#dt)" stroke="none"/><rect x="388" y="110" width="64" height="40" rx="8" fill="#fff"/><text x="420" y="134.3" text-anchor="middle" font-size="12" font-weight="700" fill="#161616" stroke="none">RNN</text><path d="M420 210 L420 153"/><path d="M423 158.2 L420 153 L417 158.2"/><text x="420" y="226" text-anchor="middle" font-size="13" fill="#161616" stroke="none">x<tspan font-size="10" dy="3">3</tspan></text><path d="M420 110 L420 80"/><path d="M423 85.2 L420 80 L417 85.2"/><rect x="395" y="49" width="60" height="34" rx="8" fill="url(#dt)" stroke="none"/><rect x="390" y="44" width="60" height="34" rx="8" fill="#ffd23f"/><text x="420" y="65.3" text-anchor="middle" font-size="12" fill="#161616" stroke="none">損失</text><path d="M458 61 Q472 95 458 122" stroke-width="1.8" stroke-dasharray="6 5"/><path d="M454 114 L454 120 L459.2 117" stroke-width="1.8"/><text x="280" y="250" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">実線：順伝播　点線：誤差の逆伝播（時間をさかのぼる）</text></svg><p class="cap"><b></b>BPTT の順伝播と逆伝播</p></figure>
   <ul class="bl">
-   <li>系列が長いと、BPTT の計算量とメモリの使用量が大きくなる。このため、一定の時刻数で区切って逆伝播する方法（<b>truncated BPTT</b>）も使われる。</li>
+   <li class="advl">系列が長いと、BPTT の計算量とメモリの使用量が大きくなる。このため、一定の時刻数で区切って逆伝播する方法（<b>truncated BPTT</b>）も使われる。</li>
   </ul>
   <ul class="bl">
    <li><b class="k">教師強制</b>（teacher forcing）：系列を出力する RNN の学習で、前の時刻の正解を次の時刻の入力として与える方法である。
