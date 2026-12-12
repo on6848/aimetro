@@ -123,5 +123,14 @@
  "mackworth1977consistency": "A. K. Mackworth, “Consistency in networks of relations,” Artificial Intelligence, vol. 8, no. 1, pp. 99–118, 1977, doi: 10.1016/0004-3702(77)90007-8.",
  "marquessilva1999grasp": "J. P. Marques-Silva and K. A. Sakallah, “GRASP: A search algorithm for propositional satisfiability,” IEEE Trans. Comput., vol. 48, no. 5, pp. 506–521, 1999, doi: 10.1109/12.769433.",
  "auer2002finite": "P. Auer, N. Cesa-Bianchi, and P. Fischer, “Finite-time analysis of the multiarmed bandit problem,” Machine Learning, vol. 47, no. 2–3, pp. 235–256, 2002, doi: 10.1023/A:1013689704352.",
- "ipsjmuseum0002fgcs": "情報処理学会 コンピュータ博物館, “【通産省】知識情報処理指向の第五世代コンピュータプロジェクト開始,” [Online]. Available: https://museum.ipsj.or.jp/computer/other/0002.html"
+ "ipsjmuseum0002fgcs": "情報処理学会 コンピュータ博物館, “【通産省】知識情報処理指向の第五世代コンピュータプロジェクト開始,” [Online]. Available: https://museum.ipsj.or.jp/computer/other/0002.html",
+ "newell1958elements": "A. Newell, J. C. Shaw, and H. A. Simon, “Elements of a theory of human problem solving,” Psychological Review, vol. 65, no. 3, pp. 151–166, 1958, doi: 10.1037/h0048495.",
+ "lenat1991thresholds": "D. B. Lenat and E. A. Feigenbaum, “On the thresholds of knowledge,” Artificial Intelligence, vol. 47, no. 1–3, pp. 185–250, 1991, doi: 10.1016/0004-3702(91)90055-O.",
+ "davis1979interactive": "R. Davis, “Interactive transfer of expertise: Acquisition of new inference rules,” Artificial Intelligence, vol. 12, no. 2, pp. 121–157, 1979, doi: 10.1016/0004-3702(79)90014-6.",
+ "boose1985knowledge": "J. H. Boose, “A knowledge acquisition program for expert systems based on personal construct psychology,” International Journal of Man-Machine Studies, vol. 23, no. 5, pp. 495–525, 1985, doi: 10.1016/S0020-7373(85)80055-9.",
+ "domingos2012few": "P. Domingos, “A few useful things to know about machine learning,” Communications of the ACM, vol. 55, no. 10, pp. 78–87, 2012, doi: 10.1145/2347736.2347755.",
+ "moore1965cramming": "G. E. Moore, “Cramming more components onto integrated circuits,” Electronics, vol. 38, no. 8, 1965; reprinted in Proceedings of the IEEE, vol. 86, no. 1, pp. 82–85, 1998, doi: 10.1109/JPROC.1998.658762.",
+ "moore1975progress": "G. E. Moore, “Progress in digital integrated electronics,” in Technical Digest, International Electron Devices Meeting, 1975, pp. 11–13; reprinted in IEEE Solid-State Circuits Society Newsletter, vol. 11, no. 3, pp. 36–37, 2006, doi: 10.1109/N-SSC.2006.4804410.",
+ "olshausen1996emergence": "B. A. Olshausen and D. J. Field, “Emergence of simple-cell receptive field properties by learning a sparse code for natural images,” Nature, vol. 381, no. 6583, pp. 607–609, 1996, doi: 10.1038/381607a0.",
+ "glorot2011deep": "X. Glorot, A. Bordes, and Y. Bengio, “Deep sparse rectifier neural networks,” in Proc. 14th Int. Conf. Artificial Intelligence and Statistics (AISTATS), PMLR vol. 15, 2011, pp. 315–323. [Online]. Available: https://proceedings.mlr.press/v15/glorot11a.html"
 }
