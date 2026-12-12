@@ -472,7 +472,9 @@ th,td{padding:7px 9px}
 .tx b.lb{font-family:var(--sans);font-weight:700}
 /* ===== 確認クイズ（独立ページ） ===== */
 #qp{position:fixed;inset:0;z-index:45;background:var(--bg);overflow:auto;font-family:var(--sans)}
-html.qpon #mbar{display:none}
+#qp{bottom:58px}
+html.qpon #mbar{z-index:46}
+html.qpon #mbar .pg{visibility:hidden}
 .qphd{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1.5px solid var(--ink);display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px max(4vw,14px)}
 .qphd h1{font-size:20px;margin-right:auto;outline:none}.qphd h1 small{font:600 12.5px var(--sans);color:var(--mute);margin-left:10px}
 .qtabs{display:flex;gap:6px}
