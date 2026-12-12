@@ -26,3 +26,10 @@ G検定の出題範囲を路線図の形で学ぶ学習サイトである。
 ## 画像のライセンス
 
 人物写真と出来事の写真は Wikimedia Commons から取得した。作者とライセンスは各写真の脇と `img/*.json` に記載している。
+
+## 共有用カバー画像
+
+`img/og.png`（1200×630）は、URL を共有したときに表示する画像（OGP）である。表紙の挿絵から作る。
+
+1. `python3 build.py`
+2. `node tools/og.js`（Playwright が必要。`img/og.png` を書き出す）
