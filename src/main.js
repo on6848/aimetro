@@ -197,8 +197,23 @@ for(const [id,p] of Object.entries(P)){const s=SM[id],nm=MSHORT[id]||s.t,icn=deg
 const W=MW*MU+MO*2,Hh=MH*MU+MO*2;
 $('#metro').innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" role="group" aria-label="章を路線、節を駅とした目次の路線図。ハブ駅で路線が分かれる">${g}</svg>`;
 /* 描いた範囲に合わせて余白を詰め、図をページの中で大きく見せる */
-try{const sv=$('#metro svg'),b=sv.getBBox();if(b.width>0)sv.setAttribute('viewBox',`${Math.floor(b.x-6)} ${Math.floor(b.y-6)} ${Math.ceil(b.width+12)} ${Math.ceil(b.height+12)}`)}catch(e){}
+/* 範囲は座標と字の幅（canvas の measureText）から計算する。getBBox を使うと、組版の前に本文全体のレイアウトが1回余分に計算される（スマホで約8秒） */
+try{const b=metroBox(P,deg);if(b)$('#metro svg').setAttribute('viewBox',`${Math.floor(b.x-6)} ${Math.floor(b.y-6)} ${Math.ceil(b.w+12)} ${Math.ceil(b.h+12)}`)}catch(e){}
 }
+function metroBox(P,deg){const cx=document.createElement('canvas').getContext('2d');if(!cx)return null;
+ const sans='"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic",sans-serif';/* style.css の --sans と同じ。getComputedStyle は使わない（スタイルの再計算が走るため） */
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;const add=(x,y)=>{if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y};
+ const px=v=>v*MU+MO;
+ for(const pts of Object.values(ML))for(const p of pts)add(px(p[0]),px(p[1]));
+ for(const [x,y] of Object.values(MBADGE)){add(px(x)-10,px(y)-10);add(px(x)+10,px(y)+10)}
+ for(const [id,p] of Object.entries(P)){const hub=MHUB[id],r=hub?17:13;add(p.x-r,p.y-r);add(p.x+r,p.y+r);
+  const fs=hub?14:12.5;cx.font=(hub?'700 ':'400 ')+fs+'px '+sans;const w=cx.measureText(MSHORT[id]||SM[id].t).width;
+  let tx=p.x,ty=p.y,an='start',rot=0;
+  if(p.side==='l'){tx-=12;ty+=4;an='end'}else if(p.side==='r'){tx+=12;ty+=4}else if(p.side==='b'){tx+=4;ty+=12;rot=45}else if(p.side==='h'){tx+=19;ty-=13}else{tx+=hub?9:5;ty-=hub?13:9;rot=-45}
+  const a=an==='end'?tx-w:tx,c=Math.cos(rot*Math.PI/180),s=Math.sin(rot*Math.PI/180);
+  /* 字の箱（上は字の高さの0.88、下は0.12）の4隅を、(tx,ty) を中心に回して足す */
+  for(const [qx,qy] of [[a,ty-fs*.88],[a+w,ty-fs*.88],[a,ty+fs*.12],[a+w,ty+fs*.12]]){const dx=qx-tx,dy=qy-ty;add(tx+dx*c-dy*s,ty+dx*s+dy*c)}}
+ return x1>x0?{x:x0,y:y0,w:x1-x0,h:y1-y0}:null}
 function hotLinks(id){for(const l of $$('#metro .lk,#mapb .lk'))l.classList.toggle('hot',!!id&&(l.dataset.a===id||l.dataset.b===id))}
 
 /* ---------- 年表（全体） ---------- */
@@ -240,6 +255,13 @@ const book=$('#book'),flow=$('#flow');
 let paged=false,cpp=2,K=0,NS=1,STEP=1,COLW=1,GAP=64,runs=[];
 let foldKey='';
 function segs(){return [...flow.children].flatMap(c=>c.id==='chapters'?[...c.children]:[c])}
+/* 段階的な組版。起動時は開く位置の章だけを組み、ほかの章（LZ）は表示しない（class lz＝display:none）。
+   表示した後、手が空いた時間に1章ずつ表示して組む。章の箱は contain:size layout なので、1章を足しても、ほかの章のレイアウトは計算し直されない。
+   RS：measure が組む章の集合（null＝表示しているすべての章）。章の中の要素だけを調べ、ほかの章には書き込まない */
+let LZ=new Set(),RS=null,KNOWN=Infinity;
+const segOf=e=>(e.closest&&e.closest('#chapters>*'))||(e.closest&&e.closest('#flow>*'));
+const chR=()=>{const c=$('#chapters');return c?[...c.children].filter(g=>!RS||RS.has(g)):[]};
+const $$R=sel=>chR().flatMap(g=>g.matches(sel)?[g,...g.querySelectorAll(sel)]:[...g.querySelectorAll(sel)]);
 /* 組版：判型と版面を決める。
    版面（本文の領域）は「字詰め N 字 × 行数 L 行」の箱組とし、幅は文字サイズ Q の整数倍、高さは行送り LH の整数倍にする。
    余白は天・地・ノド・小口の最小値を決め、整数に丸めた端数を、横は小口、縦は天と地に等分して足す。
@@ -332,7 +354,7 @@ chs.forEach((c,i)=>{const y=c.querySelector(':scope>.syl'),t=c.querySelector(':s
 }
 /* 複製で測った高さと実際の組版の高さがずれる表（数式を含む表など）があるため、実際の高さで確かめて段階を上げる */
 function fixTb(ph){const c0=$('#chapters > .chapter');if(!c0)return;const cs=getComputedStyle(c0);const lim=ph-parseFloat(cs.paddingTop||0)-parseFloat(cs.paddingBottom||0)-4;const TC=['tc1','tc2','tc3','tc4'];
-for(let it=0;it<4;it++){let ch=false;for(const f of $$('#chapters figure.tb:not(.tcx)')){if(!f.getClientRects().length)continue;const h=Math.max(f.getBoundingClientRect().height,f.scrollHeight);if(h<=lim&&f.getClientRects().length<2)continue;const lv=TC.reduce((a,c,j)=>f.classList.contains(c)?j+1:a,0);
+for(let it=0;it<4;it++){let ch=false;for(const f of $$R('figure.tb:not(.tcx)')){if(!f.getClientRects().length)continue;const h=Math.max(f.getBoundingClientRect().height,f.scrollHeight);if(h<=lim&&f.getClientRects().length<2)continue;const lv=TC.reduce((a,c,j)=>f.classList.contains(c)?j+1:a,0);
  for(const c of TC)f.classList.toggle(c,false);if(lv>=TC.length){f.classList.add('tc3','tc4','tcx')}else{f.classList.add(TC[lv]);if(TC[lv]==='tc4')f.classList.add('tc3')}ch=true}if(!ch)break}}
 /* 図を、直前の本文と同じページに置く。
    図が次のページへ送られた場合は、組み直す前の座標から置き場所を計算する。
@@ -359,40 +381,45 @@ function homeFigs(){figKey='';for(const f of $$(FIGQ)){if(f.parentElement.closes
 const SNAPQ='ul.gl,ol.gl,li,figure,aside,h2,h3,h4,h5,p,dl,hr,.katex-display,.chend,.lead2,.syl,.ctl,.xf',ATOMQ='figure,aside,table,svg,.katex,.syl,.ctl,.xf,.chend,.panel,.lead2',CONTQ='ul,ol,section,article,div';
 let SNAP=null;
 function snapGrid(figOnly){const LH=TYPO.LH,root=$('#chapters');if(!root)return;
+ /* SNAP：章ごとの、行にそろえる要素の一覧（Map 章→要素）。表示していない章（LZ）は、表示したときに作る */
+ if(!SNAP)SNAP=new Map();const gs=chR().filter(g=>g.getClientRects().length);
  /* 図の配置（placeFigs）のあとは、縮めた図だけを計算し直す。全体を計算し直すと改ページの位置が変わり、図と本文が離れるため */
- if(figOnly&&SNAP){const fs=SNAP.filter(e=>e.tagName==='FIGURE'&&e.querySelector('svg[style*="max-height"],img[style*="max-height"]'));for(const e of fs)e.style.setProperty('--gsn','0px');
+ if(figOnly&&gs.every(g=>SNAP.has(g))){const fs=gs.flatMap(g=>SNAP.get(g)).filter(e=>e.tagName==='FIGURE'&&e.querySelector('svg[style*="max-height"],img[style*="max-height"]'));for(const e of fs)e.style.setProperty('--gsn','0px');
   const hs=fs.map(e=>{let h=0;for(const r of e.getClientRects())h+=r.height;return h});fs.forEach((e,i)=>{const h=hs[i];let d=(LH-h%LH)%LH;if(d<.5||d>LH-.5||(GEO&&h+d>GEO.L*LH-1))d=0;e.style.setProperty('--gsn',d.toFixed(2)+'px')});figGap(LH);return}
+ const NG=gs.filter(g=>!SNAP.has(g));
  /* 一番左の箇条（.gl）：項目どうしの間を 6px 空ける（行の格子から外れる）。箇条全体の高さを LH の整数倍にして、箇条の後の行を格子に戻す */
- if(!SNAP)for(const u of root.querySelectorAll('.tx .bl'))u.classList.toggle('gl',!u.parentElement.closest('li'));
- if(!SNAP){SNAP=[];for(const e of root.querySelectorAll(SNAPQ+','+CONTQ)){const a=e.parentElement.closest(ATOMQ);if(a&&a!==e)continue;if(e.closest('.chapter>.chap,.chapter>.lead2,.chapter>.syl,.chapter>.ctl'))continue;
-   SNAP.push(e)}
+ for(const g of NG)for(const u of g.querySelectorAll('.tx .bl'))u.classList.toggle('gl',!u.parentElement.closest('li'));
+ if(NG.length){const Q=SNAPQ+','+CONTQ;let L=[];for(const g of NG)for(const e of (g.matches(Q)?[g,...g.querySelectorAll(Q)]:g.querySelectorAll(Q))){const a=e.parentElement.closest(ATOMQ);if(a&&a!==e)continue;if(e.closest('.chapter>.chap,.chapter>.lead2,.chapter>.syl,.chapter>.ctl'))continue;
+   e._sg=g;L.push(e)}
   /* 先に全要素の値を読み、あとでまとめて書く（読み書きを交互にすると、そのたびにスタイルの再計算が起きる） */
   /* 上のマージンは四捨五入（囲みは切り上げ）、下のマージンは切り捨てる。下の端数は --gsn の余白で行にそろえるため、切り上げると空きが重なって増える */
-  const f=(m,g)=>g(parseFloat(m)/LH)*LH;const V=SNAP.map(e=>{const cs=getComputedStyle(e);return cs.position==='absolute'||cs.position==='fixed'?null:[e.tagName==='LI'&&e.parentElement.classList.contains('gl')&&e.previousElementSibling?parseFloat(cs.marginTop):f(cs.marginTop,e.tagName==='ASIDE'?Math.ceil:Math.round),f(cs.marginBottom,Math.floor),cs.paddingBottom]});
-  SNAP=SNAP.filter((e,i)=>{const v=V[i];if(!v)return false;e.style.setProperty('--gmt',v[0]+'px');e.style.setProperty('--gmb',v[1]+'px');e.style.setProperty('--gpb',v[2]);e.classList.add('gs');return true}).filter(e=>e.matches(SNAPQ))
+  const f=(m,g)=>g(parseFloat(m)/LH)*LH;const V=L.map(e=>{const cs=getComputedStyle(e);return cs.position==='absolute'||cs.position==='fixed'?null:[e.tagName==='LI'&&e.parentElement.classList.contains('gl')&&e.previousElementSibling?parseFloat(cs.marginTop):f(cs.marginTop,e.tagName==='ASIDE'?Math.ceil:Math.round),f(cs.marginBottom,Math.floor),cs.paddingBottom]});
+  L=L.filter((e,i)=>{const v=V[i];if(!v)return false;e.style.setProperty('--gmt',v[0]+'px');e.style.setProperty('--gmb',v[1]+'px');e.style.setProperty('--gpb',v[2]);e.classList.add('gs');return true}).filter(e=>e.matches(SNAPQ));
   /* 内側から順に処理するため、入れ子の深い順に並べる */
   const dep=e=>{let d=0,x=e.parentElement;while(x&&x!==root){if(x.classList.contains('gs')&&x.matches(SNAPQ))d++;x=x.parentElement}return d};
-  for(const e of SNAP)e._gd=dep(e);SNAP.sort((a,b)=>b._gd-a._gd);for(const e of SNAP){let x=e.parentElement;while(x&&x!==root&&!(x.classList.contains('gs')&&x.matches(SNAPQ)))x=x.parentElement;e._gp=x&&x!==root?x:null}}
- for(const e of SNAP)e.style.setProperty('--gsn','0px');
- const H=new Map();for(const e of SNAP){let h=0;for(const r of e.getClientRects())h+=r.height;H.set(e,h)}
+  for(const e of L){e._gd=dep(e);let x=e.parentElement;while(x&&x!==root&&!(x.classList.contains('gs')&&x.matches(SNAPQ)))x=x.parentElement;e._gp=x&&x!==root?x:null}
+  for(const g of NG)SNAP.set(g,L.filter(e=>e._sg===g).sort((a,b)=>b._gd-a._gd))}
+ const E=gs.flatMap(g=>SNAP.get(g)||[]);
+ for(const e of E)e.style.setProperty('--gsn','0px');
+ const H=new Map();for(const e of E){let h=0;for(const r of e.getClientRects())h+=r.height;H.set(e,h)}
  const FG=figGapPre();
- const add=new Map();for(const e of SNAP){const h=H.get(e)+(add.get(e)||0);if(!h){continue}let d=(LH-h%LH)%LH;if(d<.5||d>LH-.5)d=0;/* 1ページ近い高さの図表は、余白を足すと版面からはみ出して分かれるため、足さない（次の要素は次のページの先頭から始まる） */if(GEO&&h+d>GEO.L*LH-1)d=0;
+ const add=new Map();for(const e of E){const h=H.get(e)+(add.get(e)||0);if(!h){continue}let d=(LH-h%LH)%LH;if(d<.5||d>LH-.5)d=0;/* 1ページ近い高さの図表は、余白を足すと版面からはみ出して分かれるため、足さない（次の要素は次のページの先頭から始まる） */if(GEO&&h+d>GEO.L*LH-1)d=0;
   if(d)e.style.setProperty('--gsn',d.toFixed(2)+'px');if(e._gp)add.set(e._gp,(add.get(e._gp)||0)+(add.get(e)||0)+d)}
  figGap(LH,FG)}
 /* 図の下の空き。図の高さを行にそろえる余白（--gsn）と次の要素の上マージン（1行）が重なると、空きが2行近くになる。
    そろえる余白が十分なら次の要素の上マージンを0にし、少なければ1行にする。どちらも行の整数倍なので、行の位置はそろったままである */
 /* figGap が使う値（見える隣の要素、図の内側の上の余白）を、snapGrid が高さを読むのと同じ時点で読んでおく。
    余白を書き込んだ後に読むと、本全体のレイアウトがもう1回起きるため */
-function figGapPre(){const vis=new Set(),off=new Map();for(const f of $$('#chapters figure.gs')){if(!f.matches('.il,.tb'))continue;
+function figGapPre(){const vis=new Set(),off=new Map();for(const f of $$R('figure.gs')){if(!f.matches('.il,.tb'))continue;
  for(let n=f.nextElementSibling;n;n=n.nextElementSibling)if(n.getClientRects().length){vis.add(n);break}
  for(let n=f.previousElementSibling;n;n=n.previousElementSibling)if(n.getClientRects().length){vis.add(n);break}
  const c=f.matches('.il')?f.firstElementChild:null;if(c&&c.tagName==='svg'){try{const bb=c.getBBox(),vb=c.viewBox.baseVal,h=c.getBoundingClientRect().height;if(vb&&vb.height&&h)off.set(f,(bb.y-vb.y)/vb.height*h)}catch(e){}}}
  return {vis,off}}
-function figGap(LH,FG){FG=FG||figGapPre();for(const e of $$('#chapters .fga')){e.classList.remove('fga');e.style.removeProperty('--fgm')}
- const P=[];for(const f of $$('#chapters figure.gs')){if(!f.matches('.il,.tb'))continue;let n=f.nextElementSibling;while(n&&!FG.vis.has(n))n=n.nextElementSibling;if(!n||n.matches('h1,h2,h3,h4,h5,section,article,.chend,.segend,.fbrk,.hbrk'))continue;
+function figGap(LH,FG){FG=FG||figGapPre();for(const e of $$R('.fga')){e.classList.remove('fga');e.style.removeProperty('--fgm')}
+ const P=[];for(const f of $$R('figure.gs')){if(!f.matches('.il,.tb'))continue;let n=f.nextElementSibling;while(n&&!FG.vis.has(n))n=n.nextElementSibling;if(!n||n.matches('h1,h2,h3,h4,h5,section,article,.chend,.segend,.fbrk,.hbrk'))continue;
   const mt=parseFloat(getComputedStyle(n).marginTop);if(mt>LH+.5)continue;const g=parseFloat(f.style.getPropertyValue('--gsn'))||0;const m=g>=(n.matches('aside,figure,table,.katex-display')?12:6)?0:LH;if(Math.abs(m-mt)>.5)P.push([n,m])}
  /* 本文から図へ入るときの空き。図の上マージン（1行）に、図の内側の上の余白が加わる。内側の余白が十分なら上マージンを0にする */
- const Q=new Set(P.map(x=>x[0]));for(const f of $$('#chapters figure.il.gs')){if(Q.has(f))continue;let n=f.previousElementSibling;while(n&&!FG.vis.has(n))n=n.previousElementSibling;if(!n||!n.matches('p,ul,ol,aside,dl'))continue;
+ const Q=new Set(P.map(x=>x[0]));for(const f of $$R('figure.il.gs')){if(Q.has(f))continue;let n=f.previousElementSibling;while(n&&!FG.vis.has(n))n=n.previousElementSibling;if(!n||!n.matches('p,ul,ol,aside,dl'))continue;
   const mt=parseFloat(getComputedStyle(f).marginTop);if(mt<.5||mt>LH+.5)continue;const c=f.firstElementChild;if(!c||c.tagName!=='svg')continue;const off=FG.off.get(f)||0;
   if(off>=(n.matches('aside')?12:6))P.push([f,0])}
  for(const [n,m] of P){n.classList.add('fga');n.style.setProperty('--fgm',m+'px')}}
@@ -400,11 +427,11 @@ function figGap(LH,FG){FG=FG||figGapPre();for(const e of $$('#chapters .fga')){e
    見出しが節の最初の要素なら、節ごと送る。2回まで繰り返す（送った結果、別の見出しが残ることがある） */
 /* 発展の囲みの点の影（::after）は、枠の右下へ6pxはみ出す。枠が段の下端で終わると、はみ出した点が次のページの先頭へ送られ、
    次のページの見出しに重なる。段の下端から8px以内で終わる囲みには adve を付け、影の下側のはみ出しをなくす */
-function advEnd(){const A=$$('#chapters aside.adv'),C=new Map();const R=A.map(a=>{const c=a.closest('section.chapter');const r=a.getClientRects();if(!c||!r.length)return false;
+function advEnd(){const A=$$R('aside.adv'),C=new Map();const R=A.map(a=>{const c=a.closest('section.chapter');const r=a.getClientRects();if(!c||!r.length)return false;
   if(!C.has(c)){const cr=c.getBoundingClientRect();C.set(c,cr.bottom-(parseFloat(getComputedStyle(c).paddingBottom)||0))}return C.get(c)-r[r.length-1].bottom<8});
  A.forEach((a,i)=>a.classList.toggle('adve',R[i]))}
 function orphanHeads(){const U=COLW+GAP,bl=book.getBoundingClientRect().left+0,pgx=r=>Math.floor((r.left-bl+book.scrollLeft+2)/U);
- for(let it=0;it<3;it++){let n=0;for(const h of $$('#chapters h3,#chapters h4,#chapters h5,#chapters p.sh')){const r=h.getClientRects();if(!r.length)continue;
+ for(let it=0;it<3;it++){let n=0;for(const h of $$R('h3,h4,h5,p.sh')){const r=h.getClientRects();if(!r.length)continue;
   let x=h.nextElementSibling;while(x&&!x.getClientRects().length)x=x.nextElementSibling;if(!x)continue;const q=x.getClientRects()[0];
   if(pgx(q)!==pgx(r[r.length-1])){
    /* 見出しの直後に、前へ動かした図がある場合は、図を元の位置（本文の後ろ）へ戻す。見出しと本文が同じページに残る */
@@ -436,7 +463,7 @@ const okNow=f=>{const k=f.dataset.fp;if(k==='-')return true;const g=one(f);if(g<
  if(k==='s'||k==='b'){const P=prevOf(f);return !!P&&with_(f,P)}
  if(k==='d'){const P=prevOf(f);return !!P&&[...P.getClientRects()].some(r=>pg(r)===g-1||pg(r)===g)}
  let nx=f.nextElementSibling;while(nx&&!vis(nx))nx=nx.nextElementSibling;return (!!nx&&pg(nx.getClientRects()[0])===g)||(!!f._split&&g===pg(last(f._split._from)))};
-for(const g of segs()){if(!vis(g))continue;gl=g.getBoundingClientRect().left;const c0g=col0,isCh=g.classList.contains('chapter');
+for(const g of segs()){if(!vis(g)||RS&&!RS.has(g))continue;gl=g.getBoundingClientRect().left;const c0g=col0,isCh=g.classList.contains('chapter');
 for(const f of $$(FIGQ,g)){if(f.parentElement.closest('figure')||f.classList.contains('tcx')||!vis(f))continue;
  if(f.dataset.fp){if(okNow(f))continue;if(f._home.nextElementSibling!==f)back(f);else unsplit(f);const v=f.querySelector(':scope>svg');if(v)v.style.maxHeight=''}
  f.dataset.fp='-';const P=prevOf(f);const pf=!!P&&P.tagName==='FIGURE';if((bad(P)&&!pf)||with_(f,P))continue;
@@ -485,15 +512,17 @@ function fitPh(ph){const fs=$$('#chapters figure.ph:not(.inl)');if(!fs.length)re
  for(const f of fs){const c=f.cloneNode(true);c.querySelectorAll('img').forEach(i=>{i.src='data:image/gif;base64,R0lGODlhAQABAAAAACw=';i.alt='';i.removeAttribute('loading')})/* 計測用の複製は画像を読み込まない。代わりの1画素の画像を入れ、代替文字が行として組まれて高さが変わるのを防ぐ。大きさは CSS の aspect-ratio（元の比）で決まる */;m.replaceChildren(c);let h=Math.min(200,Math.round(colH*.36));f.classList.remove('cmp');c.classList.remove('cmp');c.style.setProperty('--ih',h+'px');while(c.offsetHeight>colH&&h>70){h-=6;c.style.setProperty('--ih',h+'px')}
   if(c.offsetHeight>colH){c.classList.add('cmp');f.classList.add('cmp');while(c.offsetHeight>colH&&h>40){h-=4;c.style.setProperty('--ih',h+'px')}}f.style.setProperty('--ih',h+'px')}
  m.replaceWith()}
-function measure(){
+function measure(R){
 if(!paged){sideNotes(false);return}
-const ph=geom();sideNotes(GEO&&GEO.side?'side':'foot');if(flowMO)flowMO.takeRecords();
-const key=ph+'x'+COLW;let full=false;if(key!==foldKey){foldKey=key;fitPh(ph);fitOpen(ph);full=true}fixTb(ph);
+try{measure0(R)}finally{RS=null}}
+function measure0(R){
+const ph=geom();{const w=GEO&&GEO.side?'side':'foot';/* 章を足すだけのとき（R）は、傍注を測り直さない。傍注はすべての章について最初の組版で決まっている */if(!R||w!==SNON)sideNotes(w)}if(flowMO)flowMO.takeRecords();
+const key=ph+'x'+COLW;let full=false;if(key!==foldKey){foldKey=key;fitPh(ph);fitOpen(ph);full=true}RS=R&&!full?R:null;fixTb(ph);
 const ss=segs();for(const g of ss)if(!g.lastElementChild||!g.lastElementChild.classList.contains('segend')){const e=document.createElement('i');e.className='segend';e.setAttribute('aria-hidden','true');g.append(e)}
-for(const e of $$('#chapters .hbrk,#chapters .nbrk'))e.classList.remove('hbrk','nbrk');snapGrid();placeFigs(ph,full);snapGrid(true);orphanHeads();footNotes(ph);advEnd();
+for(const e of $$R('.hbrk,.nbrk'))e.classList.remove('hbrk','nbrk');snapGrid();placeFigs(ph,full);snapGrid(true);orphanHeads();footNotes(ph);advEnd();
 const U=COLW+GAP;const pg=ss.map(g=>{if(!g.getClientRects().length)return 0;const a=g.getBoundingClientRect().left,b=g.lastElementChild.getBoundingClientRect().left;return Math.max(1,Math.floor((b-a+2)/U)+1)});
 /* 見開き表示では、章を必ず左ページから始める。前の章が左ページで終わったら、右ページを空ける */
-let tot=0,lastV=null;BLANK=new Set();ss.forEach((g,i)=>{if(cpp===2&&pg[i]&&lastV&&tot%2===1&&g.classList.contains('chapter')){lastV.style.marginRight=(parseFloat(lastV.style.marginRight)+U)+'px';BLANK.add(tot);tot++}
+let tot=0,lastV=null;BLANK=new Set();KNOWN=Infinity;ss.forEach((g,i)=>{if(KNOWN===Infinity&&LZ.has(g))KNOWN=tot;if(cpp===2&&pg[i]&&lastV&&tot%2===1&&g.classList.contains('chapter')){lastV.style.marginRight=(parseFloat(lastV.style.marginRight)+U)+'px';BLANK.add(tot);tot++}
  g.style.marginRight=pg[i]?((pg[i]-1)*U+GAP)+'px':'0px';tot+=pg[i];if(pg[i])lastV=g});
 /* 最後の見開きまで横にスクロールできるよう、1見開き分の幅を足す（足りないとスクロール位置が端で止まり、最後の見開きが左へずれて見える） */
 flow.style.width=((tot+cpp)*U)+'px';
@@ -524,7 +553,8 @@ function sideNotes(on){
    if(a.dataset.at){let u=ph.previousElementSibling,k=0;while(u&&k<6){if(!u.matches('.snp,aside[data-k="memo"]')){const c=[u,...u.querySelectorAll('li,p')].filter(x=>x.textContent.includes(a.dataset.at));if(c.length){t=c[c.length-1];break}k++}u=u.previousElementSibling}}
    if(t&&t.tagName==='FIGURE')t=t.lastElementChild||t;
    const m=document.createElement('sup');m.className='snm';m.textContent='注'+n;
-   if(t){const sub=t.matches('li')?[...t.children].find(c=>/^(UL|OL)$/.test(c.tagName)):null;if(sub)sub.before(m);else t.append(m)}
+   /* 印の直前に改行を禁止する文字（U+2060、幅0）を置く。段落の最後の行が段の下端で終わったとき、印だけが次のページへ送られるのを防ぐ */
+   const wj=()=>document.createTextNode('\u2060');if(t){const sub=t.matches('li')?[...t.children].find(c=>/^(UL|OL)$/.test(c.tagName)):null;if(sub){sub.before(wj());sub.before(m)}else{t.append(wj());t.append(m)}}
    a._m=m;SNL.push(a)}}
  /* on：'side'＝小口側の欄（傍注）、'foot'＝ページの下端（脚注）、false＝本文中の囲み */
  const L=$('#snl');H.classList.toggle('snon',!!on);H.classList.toggle('snfoot',on==='foot');let ch=on!==SNON;SNON=on;
@@ -554,12 +584,12 @@ function placeNotes(ph){if(!SNON||!GEO||SNON==='foot')return;const U=COLW+GAP,br
 /* 脚注。印のあるページの下端に、注の高さ分の空きを作って注を置く。
    空きは、下端に掛かる最初の項目の前で改ページして作る（項目は分けない）。印が空きに入るなら、その注は次のページへ回る */
 function footNotes(ph){if(SNON!=='foot'||!GEO)return;const U=COLW+GAP,G=6,LH=TYPO.LH;
- const N=SNL.filter(a=>a._side);for(const a of N){a._pg=-1;a.hidden=false}if(!N.length)return;
+ const N=SNL.filter(a=>a._side&&(!RS||RS.has(segOf(a._m))));for(const a of N){a._pg=-1;a.hidden=false}if(!N.length)return;
  const bl=()=>book.getBoundingClientRect(),pgOf=r=>Math.floor((r.left-bl().left+book.scrollLeft+2)/U);
  const mk=a=>[...a._m.getClientRects()].find(q=>q.width>0);
  const UQ='#chapters :is(li,p,figure,h3,h4,h5,table,aside,dl,.katex-display,pre)',UQ2=UQ.replace('#chapters ','');
  /* 図・表・囲みの中では改ページしない（囲みが2ページに分かれるため）。囲みは1つの単位として扱う */
- const units=()=>$$(UQ).filter(e=>!e.parentElement.closest('figure,table,pre,aside')&&!e.matches('.segend'));
+ const units=()=>$$R(UQ2).filter(e=>!e.parentElement.closest('figure,table,pre,aside')&&!e.matches('.segend'));
  const hs=new Map(N.map(a=>[a,a.offsetHeight])),used=new Map(),sum=L=>L.reduce((t,a)=>t+hs.get(a)+G,0);
  /* ページ tp の下端に、注 L（すでに置いた注に加えて）の空きを作る。作れなければ false。
     改ページで1/3ページ以上の空白ができるときも false（注は次のページへ回す） */
@@ -591,7 +621,7 @@ function footNotes(ph){if(SNON!=='foot'||!GEO)return;const U=COLW+GAP,G=6,LH=TYP
 function showNotes(){if(!SNON||!GEO)return;for(const a of SNL){if(!a._side)continue;const k=a._pg-K*cpp;const v=a._pg>=0&&k>=0&&k<cpp;a.hidden=!v;if(!v)continue;
  a.style.top=(GEO.by+a._y)+'px';if(SNON==='foot'){a.style.left=(GEO.bx+k*(COLW+GAP))+'px';a.style.right='auto';continue}if(k===0){a.style.left=GEO.oL+'px';a.style.right='auto'}else{a.style.right=GEO.oR+'px';a.style.left='auto'}}}
 /* 目次のポップアップ。章と節の一覧に、ページ送りのときはページ番号を添える。押すとそのページに移る */
-const pgLab=id=>{if(!paged)return'';const p=PGN.get(id);return p>=0?String(p+1):''};
+const pgLab=id=>{if(!paged||LZ.size)return'';const p=PGN.get(id);return p>=0?String(p+1):''};
 function openTOC(){const cur=(()=>{const e=anchorEl();return e?(e.dataset.s?'s-'+e.dataset.s:e.id):''})();
 $('#tocp').innerHTML=CHL.map(L=>{const ch=$('#ch-'+L);const cid=ch?ch.id:'';return`<li class="tc"><a href="#${cid}" class="tch"><span class="cn" style="--c:${LINES[L].c}">${CN[L]}</span><b>${esc(LINES[L].n)}</b><span class="pg num">${pgLab(cid)}</span></a><ol>${S.filter(s=>s.l===L).map(s=>`<li><button type="button" class="tsx${cur==='s-'+s.id?' cur':''}" data-go="${s.id}"><span class="sn num">${SECN[s.id]}</span><span class="st">${esc(s.t)}</span><span class="pg num">${pgLab('s-'+s.id)}</span></button></li>`).join('')}</ol></li>`}).join('')+
 [['lineage','付録A　モデルの系譜'],['terms','付録B　用語索引と小テスト'],['refs','参考文献']].map(([id,t])=>`<li class="tc"><a href="#${id}" class="tch"><span class="cn">・</span><b>${t}</b><span class="pg num">${pgLab(id)}</span></a></li>`).join('');
@@ -604,7 +634,7 @@ function closeTOC(){$('#tocm').hidden=true;$('#btoc').setAttribute('aria-pressed
 /* p ページ目（0から数える）の柱とノンブル。左ページ（奇数ページ）は章名、右ページ（偶数ページ）は節名。
    表紙と白ページには柱もノンブルも付けない。章の扉（章の1ページ目）には柱を付けない */
 function pageHead(p){let c=null;for(const x of HS.ch)if(x.p<=p)c=x;
- if(!c||c.cover&&c.p===p||BLANK.has(p))return {h:'',n:''};const n=String(p+1);
+ if(!c||c.cover&&c.p===p||BLANK.has(p))return {h:'',n:''};/* 前に組んでいない章があるページは、番号が決まっていないので付けない */const n=p>=KNOWN?'':String(p+1);
  if(c.c&&c.p===p)return {h:'',n};
  let t=c.t;if(c.c&&p%2===1){let s=null;for(const x of HS.sec)if(x.p<=p&&x.p>=c.p)s=x;if(s)t=s.t}
  return {h:t,n}}
@@ -619,17 +649,19 @@ function figNotes(){const m=new Map();const vis=e=>e&&e.getClientRects().length>
  return m}
 function spreadOfR(r){const x=r.left-book.getBoundingClientRect().left+book.scrollLeft;return Math.floor(Math.floor((x+2)/(COLW+GAP))/cpp)}
 function spreadOf(el){const r=el.getClientRects()[0];if(!r)return -1;const x=r.left-book.getBoundingClientRect().left+book.scrollLeft;return Math.floor(Math.floor((x+2)/(COLW+GAP))/cpp)}
-function go(n,keep){if(!keep)lastKeep=null;K=Math.max(0,Math.min(NS-1,n));book.scrollLeft=K*STEP;book.scrollTop=0;closePop();upd()}
+function go(n,keep){if(!keep)lastKeep=null;if(n>=NS&&LZ.size&&paged)lzStep(null,true);K=Math.max(0,Math.min(NS-1,n));book.scrollLeft=K*STEP;book.scrollTop=0;closePop();upd()}
 let savedA=null,saT=0;function saveAnchor(){clearTimeout(saT);saT=setTimeout(()=>{if(paged)savedA=anchorEl();if(H.classList.contains('rdy'))store.set('pos',posIdx())},250)}
 /* 読んでいる位置：本文の要素（見出し・段落・項目・図など）を文書の順に並べた番号で表す。画面の大きさが変わってページ割りが変わっても、同じ箇所を指す。
    一覧は、図を動かす前（組版の前）の文書の順で一度だけ作る */
 const PQ='#flow :is(header,nav,section,article,h1,h2,h3,h4,h5,p,li,figure,aside,dl,pre,table)';let PL=null;
 function plist(){return PL||(PL=$$(PQ).filter(e=>!e.parentElement.closest('figure,svg,.modal,.panel')))}
 function posIdx(){const L=plist();if(!L.length)return 0;
- const key=i=>{for(let j=i;j<L.length&&j<i+40;j++){const e=L[j];if(!e.getClientRects().length)continue;if(paged){const s=spreadOf(e);if(s>=0)return s}else return e.getBoundingClientRect().bottom>70?1:0}return paged?1e9:1};
+ /* 組んでいない章（LZ）の要素は、いま読んでいる章より前なら前、後ろなら後ろとして扱う */
+ let ss=null,ci=-1;if(paged&&LZ.size){ss=segs();const a=anchorEl();ci=a?ss.findIndex(g=>g===a||g.contains(a)):-1}
+ const key=i=>{for(let j=i;j<L.length&&j<i+40;j++){const e=L[j];if(!e.getClientRects().length){if(ss){const g=segOf(e);if(g&&LZ.has(g))return ss.indexOf(g)<ci?-1:1e9}continue}if(paged){const s=spreadOf(e);if(s>=0)return s}else return e.getBoundingClientRect().bottom>70?1:0}return paged?1e9:1};
  const goal=paged?K:1;let lo=0,hi=L.length;while(lo<hi){const m=(lo+hi)>>1;if(key(m)<goal)lo=m+1;else hi=m}
  while(lo<L.length&&!L[lo].getClientRects().length)lo++;return Math.min(lo,L.length-1)}
-function goEl(e){if(!e)return false;if(paged){if(!e.getClientRects().length)return false;const s=spreadOf(e);if(s<0)return false;go(s);lastKeep=e;return true}e.scrollIntoView({block:'start'});return true}
+function goEl(e){if(!e)return false;if(paged){lzEnsure(e);if(!e.getClientRects().length)return false;const s=spreadOf(e);if(s<0)return false;go(s);lastKeep=e;return true}e.scrollIntoView({block:'start'});return true}
 /* しおり：位置の番号と挟んだ日時を保存する。ページ番号は表示のたびに計算し直す（画面の大きさでページ割りが変わるため） */
 let BM=[];try{BM=JSON.parse(store.get('bm','[]'))||[]}catch(e){BM=[]}
 const bmSave=()=>store.set('bm',JSON.stringify(BM));
@@ -639,7 +671,7 @@ function bmRibbons(){const rl=$('.paper .rib.l'),rr=$('.paper .rib.r');if(!rl)re
  for(const b of BM){const e=plist()[b.i];if(!e||!e.getClientRects().length)continue;const p=pageOfEl(e);if(p===K*cpp)rl.hidden=false;else if(cpp===2&&p===K*cpp+1)rr.hidden=false}}
 function bmRender(){const here=bmHere();$('#bmadd').innerHTML=`<svg class="ic" aria-hidden="true"><use href="#i-bm"/></svg>${here>=0?'このページのしおりを外す':'このページにしおりを挟む'}`;
  const L=plist();const items=BM.map((b,k)=>({b,k,e:L[b.i]})).filter(x=>x.e).sort((x,y)=>x.b.i-y.b.i);
- $('#bml').innerHTML=items.map(({b,k,e})=>{let h='',pn='';if(paged&&e.getClientRects().length){const p=pageOfEl(e);const ph=pageHead(p);h=ph.h||'';pn='p.'+(p+1)}if(!h){const r=e.closest('[data-run]');h=r?r.dataset.run:''}
+ $('#bml').innerHTML=items.map(({b,k,e})=>{let h='',pn='';if(paged&&e.getClientRects().length){const p=pageOfEl(e);const ph=pageHead(p);h=ph.h||'';pn=p>=KNOWN?'':'p.'+(p+1)}if(!h){const r=e.closest('[data-run]');h=r?r.dataset.run:''}
   const t=(e.textContent||'').replace(/\s+/g,' ').trim().slice(0,28);
   return `<li><button class="go" type="button" data-bm="${k}"><svg aria-hidden="true"><use href="#i-bm"/></svg><span><b>${esc(h)}</b><br><small>${esc(t)}</small></span><span class="pn">${pn}</span></button><button class="del" type="button" data-bmdel="${k}" aria-label="このしおりを外す">外す</button></li>`}).join('')}
 function openBM(){bmRender();$('#bmm').hidden=false;$('#bbm').setAttribute('aria-pressed','true');requestAnimationFrame(()=>$('#bmx').focus())}
@@ -655,7 +687,7 @@ addEventListener('pagehide',()=>{if(H.classList.contains('rdy'))store.set('pos',
 function upd(){saveAnchor();showNotes();bmRibbons();
 let run='';for(const r of runs)if(r.sp<=K)run=r.t;
 $('#run').textContent=run;
-if(paged){const p1=K*cpp+1;$('#pinfo').textContent=(cpp===2?`${p1}–${p1+1}`:p1)+' / '+NS*cpp;{const a=pageHead(K*cpp),b=pageHead(K*cpp+1);$('.pno.l').textContent=a.n;{const m=$$('.paper .memo');m[0].hidden=!a.n;m[1].hidden=cpp!==2||!b.n}$('.hsr.l').textContent=a.h;$('.pno.r').textContent=cpp===2?b.n:'';$('.hsr.r').textContent=cpp===2?b.h:'';
+if(paged){const p1=K*cpp+1;$('#pinfo').textContent=(K*cpp>=KNOWN?'…':cpp===2?`${p1}–${p1+1}`:p1)+' / '+(LZ.size?'…':NS*cpp);{const a=pageHead(K*cpp),b=pageHead(K*cpp+1);$('.pno.l').textContent=a.n;{const m=$$('.paper .memo');m[0].hidden=!a.n;m[1].hidden=cpp!==2||!b.n}$('.hsr.l').textContent=a.h;$('.pno.r').textContent=cpp===2?b.n:'';$('.hsr.r').textContent=cpp===2?b.h:'';
  /* 1ページ表示では、そのページが左右どちらのページかで、柱とノンブルを小口側にそろえる */
  if(cpp===1){const e=$('.hsr.l');e.textContent=K%2===1?(a.h?a.h+'\u3000':'')+a.n:a.n+(a.h?'\u3000'+a.h:'');$('.pno.l').textContent=''}
  if(cpp===1&&GEO){const right=K%2===1;for(const e of $$('.paper .hsr.l,.paper .pno.l')){if(right){e.style.left='auto';e.style.right=GEO.oR+'px';e.style.textAlign='right'}else{e.style.right='auto';e.style.left=GEO.oL+'px';e.style.textAlign='left'}}}}$('#prev').disabled=K<=0;$('#next').disabled=K>=NS-1;
@@ -671,12 +703,21 @@ const a=init?null:anchorEl();paged=p;store.set('view',p?'paged':'scroll');
 H.classList.toggle('paged',p);if(!p){H.classList.remove('one','zm');ZF=1;$('.frame').style.setProperty('--z',1);flow.style.width='';for(const g of segs())g.style.marginRight='';homeFigs();for(const c of $$('#chapters > .chapter')){const ld=c.querySelector(':scope>.lead2.after'),hd=c.querySelector(':scope>.chap');if(ld&&hd){ld.classList.remove('after');hd.after(ld)}}}
 $('#bview').setAttribute('aria-pressed',p);$('#bview span').textContent=p?'見開き':'スクロール';
 closePop();placePanels();
-if(p){measure();go(a?Math.max(0,spreadOf(a)):0,true);lastKeep=a}else{book.scrollLeft=0;upd();if(a)a.scrollIntoView({block:'start'})}
+if(p){measure();go(a?Math.max(0,spreadOf(a)):0,true);lastKeep=a;lzNext()}else{book.scrollLeft=0;upd();if(a)a.scrollIntoView({block:'start'})}
 drawLin();
 }
+/* 組んでいない章を1つ表示して組む。g0 がなければ、読んでいる章より後ろの最初の章（なければ前の最後の章）。fwd なら後ろの章だけ。
+   組んだ後、読んでいた箇所が同じ画面に残るよう、位置だけを合わせる（go は使わない。開いているポップアップを閉じるため） */
+function lzStep(g0,fwd){if(!LZ.size)return false;const ss=segs(),a=lastKeep||savedA||anchorEl(),ci=a?ss.findIndex(g=>g===a||g.contains(a)):0;let g=g0;
+ if(!g){const L=ss.filter(x=>LZ.has(x));g=L.find(x=>ss.indexOf(x)>ci)||(fwd?null:L[L.length-1])}if(!g)return false;
+ g.classList.remove('lz');LZ.delete(g);/* 付録Aの系譜図は、表示されている枠の幅で描く。組む前に描いておく */if(g.querySelector('#lfig'))drawLin();if(flowMO)flowMO.takeRecords();measure(new Set([g]));
+ const s=a?spreadOf(a):-1;K=Math.max(0,Math.min(NS-1,s>=0?s:K));book.scrollLeft=K*STEP;upd();if(!LZ.size)window.__lzDone=true;return true}
+function lzEnsure(el){if(!LZ.size||!paged||!el)return;const g=segs().find(x=>LZ.has(x)&&(x===el||x.contains(el)));if(g)lzStep(g)}
+let lzT=0;function lzNext(){if(lzT||!LZ.size)return;lzT=1;const ric=window.requestIdleCallback||(f=>setTimeout(f,30));
+ setTimeout(()=>ric(()=>{lzT=0;if(!paged||!LZ.size)return;lzStep();lzNext()},{timeout:400}),16)}
 function reveal(el,focus){if(!el)return;
 if(study&&(el.classList&&el.classList.contains('locked')||el.closest&&el.closest('.locked'))){const cur=$('#s-'+ORDER[readN]);toast(`段階表示のため、まだ開いていない。先に ${SECN[ORDER[readN]]} ${SM[ORDER[readN]].t} を読み終えると、順に開く。`);el=cur;if(!el)return}
-if(paged){measure();const sp=spreadOf(el);if(sp>=0){go(sp);lastKeep=el}}else el.scrollIntoView({block:'start',behavior:'smooth'});
+if(paged){lzEnsure(el);measure();const sp=spreadOf(el);if(sp>=0){go(sp);lastKeep=el}}else el.scrollIntoView({block:'start',behavior:'smooth'});
 if(focus!==false&&el.focus)el.focus({preventScroll:true});
 }
 book.addEventListener('scroll',()=>{if(!paged)return;if(book.scrollTop)book.scrollTop=0;const k=Math.round(book.scrollLeft/STEP);if(Math.abs(book.scrollLeft-k*STEP)>1||k!==K){K=Math.max(0,Math.min(NS-1,k));book.scrollLeft=K*STEP;upd()}});
@@ -792,13 +833,19 @@ const kf=kt?['400 15px KaTeX_Main','italic 400 15px KaTeX_Math','700 15px KaTeX_
 await Promise.race([Promise.all([...fs.map(f=>document.fonts.load(f,tx).catch(()=>0)),...kf.map(f=>document.fonts.load(f,kt).catch(()=>0))]).then(()=>{FONTOK=true}),sleep(6000)])}catch(e){}})();
 plist();
 fontsReady.then(()=>{for(const g of segs())if(!g.lastElementChild||!g.lastElementChild.classList.contains('segend')){const e=document.createElement('i');e.className='segend';e.setAttribute('aria-hidden','true');g.append(e)}
-if(wantPaged){paged=true;const ph=geom();foldKey=ph+'x'+COLW;fitPh(ph);fitOpen(ph)}
+if(wantPaged){paged=true;const NOLZ=/[?&]nolz\b/.test(location.search);
+ /* 開く位置の章と、その次の章だけを先に組む。ほかの章は表示した後に1章ずつ組む */
+ let t=null;if(location.hash&&!/^#quiz/.test(location.hash)){const h=location.hash.slice(1);t=document.getElementById(ALIASH[h]||h)}else{const i=+store.get('pos','-1');if(i>=0)t=plist()[i]}
+ const ss=segs(),ti=Math.max(0,t?ss.findIndex(g=>g===t||g.contains(t)):0),keep=new Set([ss[ti],ss[ti+1]]);
+ if(!NOLZ)for(const g of ss)if(!keep.has(g)){g.classList.add('lz');LZ.add(g)}
+ const ph=geom();foldKey=ph+'x'+COLW;fitPh(ph);fitOpen(ph)}
+else window.__lzDone=true
 H.classList.remove('fwait');
 setPaged(wantPaged,true);
 /* 開く位置：リンクの指定（#…）があればそこ。2度目以降の訪問なら、前回閉じた時点の位置。初めての訪問なら表紙 */
 if(location.hash&&!/^#quiz/.test(location.hash)){const h=location.hash.slice(1);const el=document.getElementById(ALIASH[h]||h);if(el)requestAnimationFrame(()=>reveal(el,false))}
 else{const i=+store.get('pos','-1');if(!(i>=0&&goEl(plist()[i]))){if(paged)go(0);else scrollTo(0,0)}}
-H.classList.add('rdy');if(document.fonts)window.__preF=new Set([...document.fonts].filter(f=>f.status==='loaded'));
+H.classList.add('rdy');if(!LZ.size)window.__lzDone=true;lzNext();if(document.fonts)window.__preF=new Set([...document.fonts].filter(f=>f.status==='loaded'));
 /* 画像の先読み。loading="lazy" の画像は、そのページを開いた時点で読み込みとデコードが始まり、表示が遅れる。
    表示の準備ができた後、手が空いた時間に、すべての画像を3枚ずつ読み込んでデコードしておく（合計約1.6MB）。
    画像は width・height を持つため、読み込んでもレイアウトは変わらない */
