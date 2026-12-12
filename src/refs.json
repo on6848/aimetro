@@ -1,0 +1,18 @@
+{
+"jdla-about": "日本ディープラーニング協会, “G検定とは,” [Online]. Available: https://www.jdla.org/certificate/general/",
+"jdla-news2024": "日本ディープラーニング協会, “「G検定（ジェネラリスト検定）」シラバス改訂および公式テキスト第3版刊行のお知らせ,” 2024. [Online]. Available: https://www.jdla.org/news/20240514001/",
+"jdla-syllabus": "日本ディープラーニング協会, “G検定 試験出題範囲（シラバス2024）第1.4版,” 2026年5月11日. [Online]. Available: https://www.tac-school.co.jp/file/tac/kouza_ai-dx/pdf/Gsyllabus2024_v1.4.pdf",
+"gl-meti-contract2018": "経済産業省, “AI・データの利用に関する契約ガイドライン,” 2018年6月. [Online]. Available: https://www.meti.go.jp/press/2018/06/20180615001/20180615001.html",
+"law-kojinjoho": "個人情報の保護に関する法律（平成15年法律第57号）.",
+"wu2018group": "Y. Wu and K. He, “Group normalization,” in Proc. ECCV, 2018. [Online]. Available: https://arxiv.org/abs/1803.08494",
+"jdla-examples": "日本ディープラーニング協会, “G検定 例題・過去問,” [Online]. Available: https://www.jdla.org/certificate/general/issues/",
+"lee2016learning": "P. Lee, “Learning from Tay’s introduction,” Official Microsoft Blog, Mar. 25, 2016. [Online]. Available: https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/",
+"angwin2016machine": "J. Angwin, J. Larson, S. Mattu, and L. Kirchner, “Machine bias,” ProPublica, May 23, 2016. [Online]. Available: https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing",
+"dastin2018amazon": "J. Dastin, “Amazon scraps secret AI recruiting tool that showed bias against women,” Reuters, Oct. 10, 2018. [Online]. Available: https://www.reuters.com/article/us-amazon-com-jobs-automation-insight-idUSKCN1MK08G",
+"gl-cao2019principles": "統合イノベーション戦略推進会議, “人間中心のAI社会原則,” 2019年3月29日. [Online]. Available: https://www8.cao.go.jp/cstp/aigensoku.pdf",
+"gl-oecd2019": "OECD, “Recommendation of the Council on Artificial Intelligence,” OECD/LEGAL/0449, 2019. [Online]. Available: https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0449",
+"brown2020language": "T. B. Brown et al., “Language models are few-shot learners,” in Proc. NeurIPS, 2020. [Online]. Available: https://arxiv.org/abs/2005.14165",
+"iso42001": "ISO/IEC 42001:2023, “Information technology — Artificial intelligence — Management system,” 2023. [Online]. Available: https://www.iso.org/standard/81230.html",
+"gl-aibiz2024": "総務省・経済産業省, “AI事業者ガイドライン（第1.0版）,” 2024年4月19日. [Online]. Available: https://www.meti.go.jp/shingikai/mono_info_service/ai_shakai_jisso/20240419_report.html",
+"law-euaiact": "Regulation (EU) 2024/1689 of the European Parliament and of the Council (Artificial Intelligence Act), OJ L, 2024/1689, 12 Jul. 2024. [Online]. Available: https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+}

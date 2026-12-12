@@ -1,0 +1,1695 @@
+<div data-body="l1">
+ <section class="ob" data-ic="shield">
+  <h4><span class="on">1</span>個人情報保護法が適用される場面</h4>
+  <ul class="bl">
+   <li>個人情報保護法（個人情報の保護に関する法律、2003年制定）：<b>個人情報を扱う事業者が守る義務</b>を定めた法律である。AIの学習用データや、AIサービスの利用者のデータを扱う場面で適用される。<cite data-ref="law-appi"></cite></li>
+   <li>個人情報取扱事業者：個人情報データベース等を<b>事業に用いている者</b>である（16条2項）。法人か個人か、営利か非営利かを問わない。国の機関・地方公共団体・独立行政法人等は別の規律を受けるため除かれる。</li>
+   <li>事業者の義務は、個人情報の取扱いの流れ（<b>取得 → 利用 → 保管 → 提供</b>）に沿って整理できる。
+    <ul>
+     <li><b>取得</b>：利用目的をできる限り特定し（17条）、本人に通知または公表する（21条）。偽りその他不正の手段で取得してはならない（20条1項）。</li>
+     <li><b>利用</b>：特定した利用目的の達成に必要な範囲を超えて扱う場合は、あらかじめ本人の同意を得る（18条）。違法・不当な行為を助長するおそれがある方法での利用も禁止される（19条）。</li>
+     <li><b>保管</b>：個人データの漏えい・滅失・毀損を防ぐ安全管理措置を講じる（23条）。従業者と委託先を監督する（24条・25条）。</li>
+     <li><b>提供</b>：個人データを第三者に提供する場合は、原則としてあらかじめ本人の同意を得る（27条1項）。</li>
+     <li><b>本人の請求への対応</b>：本人は、保有個人データの開示・訂正等・利用停止等を請求できる（33条〜35条）。</li>
+    </ul>
+   </li>
+   <li><b class="k">利用目的</b>：事業者が個人情報を何のために使うかを示したものである。「事業活動に用いるため」のような抽象的な書き方では、できる限り特定したことにならないと考えられる。
+    <ul>
+     <li>AI開発での注意点：顧客の購買履歴を、取得時に示した利用目的と関連しないAI開発に使う場合は、<b>本人の同意</b>を得る。利用目的の変更は、変更前の目的と関連性を有すると合理的に認められる範囲でのみ認められる（17条2項）。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="fa5ca17"><svg viewBox="0 0 540 200" role="img" aria-label="取得・利用・保管・提供の各段階に事業者の義務があり、本人は保有個人データの開示等を請求できることを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="25" y="35" width="110" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="30" width="110" height="44" rx="8" fill="#ffd23f"/>
+   <text x="75" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">取得</text>
+   <rect x="155" y="35" width="110" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="150" y="30" width="110" height="44" rx="8" fill="#ffd23f"/>
+   <text x="205" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">利用</text>
+   <rect x="285" y="35" width="110" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="280" y="30" width="110" height="44" rx="8" fill="#ffd23f"/>
+   <text x="335" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">保管</text>
+   <rect x="415" y="35" width="110" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="410" y="30" width="110" height="44" rx="8" fill="#ffd23f"/>
+   <text x="465" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">提供</text>
+   <path d="M130 52 H148"/><path d="M142 47 L148 52 L142 57"/>
+   <path d="M260 52 H278"/><path d="M272 47 L278 52 L272 57"/>
+   <path d="M390 52 H408"/><path d="M402 47 L408 52 L402 57"/>
+   <text x="75" y="100" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">利用目的の特定</text>
+   <text x="75" y="120" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">通知・公表</text>
+   <text x="205" y="100" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">目的内で利用</text>
+   <text x="335" y="100" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">安全管理措置</text>
+   <text x="335" y="120" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">委託先の監督</text>
+   <text x="465" y="100" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">第三者提供の制限</text>
+   <rect x="25" y="155" width="500" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="150" width="500" height="34" rx="8" fill="#fff"/>
+   <text x="270" y="172" text-anchor="middle" font-size="13" fill="#161616" stroke="none">本人の請求：開示・訂正・利用停止など（保有個人データ）</text>
+  </svg><p class="cap"><b></b>個人情報の取扱いの段階ごとの事業者の主な義務</p></figure>
+  <aside class="pt2"><ul>
+   <li>義務がどの段階のものかを問う問題が多い。安全管理措置と第三者提供の制限の対象は「個人データ」、開示等の請求の対象は「保有個人データ」であり、段階によって対象の範囲が異なる。</li>
+   <li>利用目的は「通知または公表」で足りる。本人の同意が必要になるのは、目的外の利用、要配慮個人情報の取得、個人データの第三者提供である。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>域外適用（171条）：外国の事業者が、国内にある者への物品・役務の提供に関連して国内の者の個人情報を外国で扱う場合も、日本の個人情報保護法が適用される。<cite data-ref="law-appi"></cite></li>
+   <li>罰則：委員会の命令に違反した者は1年以下の拘禁刑または100万円以下の罰金（178条）、個人情報データベース等を不正な利益を図る目的で提供・盗用した者は1年以下の拘禁刑または50万円以下の罰金（179条）に処される。法人には1億円以下の罰金が科される（184条）。法人の罰金の上限は、2020年改正で30万円・50万円から1億円に引き上げられた。<cite data-ref="law-appi"></cite><cite data-ref="gl-ppc-2020amend"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="search">
+  <h4><span class="on">2</span>個人情報に当たるかの判断</h4>
+  <ul class="bl">
+   <li><b class="k">個人情報</b>：生存する個人に関する情報であって、次のいずれかに当たるものである（2条1項）。
+    <ul>
+     <li>氏名・生年月日その他の記述等により特定の個人を識別できるもの。他の情報と<b>容易に照合でき</b>、それにより特定の個人を識別できるものを含む（1号）。</li>
+     <li>個人識別符号が含まれるもの（2号）。</li>
+    </ul>
+   </li>
+   <li>判断の順序：<b>「生存する個人の情報か」</b>→「個人識別符号を含むか」→「特定の個人を識別できるか（容易照合を含む）」の順に確かめる。
+    <ul>
+     <li><b>死者の情報</b>は個人情報に当たらない。ただし、遺族など生存する個人に関する情報でもある場合は、その遺族の個人情報になる。</li>
+     <li><b>法人の情報</b>は個人情報に当たらない。役員の氏名など、法人に含まれる個人の情報は個人情報になる。</li>
+     <li><b>顔画像</b>は、特定の個人を識別できるため個人情報に当たる。防犯カメラの映像も同様である。</li>
+    </ul>
+   </li>
+   <li><b class="k">個人識別符号</b>：それ単体で特定の個人を識別できる符号であり、政令で定めるものである（2条2項）。身体の特徴を変換した符号と公的な番号は当たり、携帯電話番号やメールアドレスは当たらない。区分ごとの例を次の表に示す。</li>
+  </ul>
+  <figure class="tb" data-fid="f5a74f9"><p class="cap top"><b></b>個人識別符号に当たるもの・当たらないもの</p><div class="scroll"><table class="stack"><thead><tr><th>区分</th><th>例</th><th>個人識別符号か</th></tr></thead><tbody>
+  <tr><td data-l="区分"><b>身体の特徴を変換した符号</b></td><td data-l="例">DNAの塩基配列、顔の特徴、虹彩の模様、声紋、歩き方、手の静脈、指紋・掌紋をコンピュータで扱えるように変換したもの</td><td data-l="個人識別符号か">当たる</td></tr>
+  <tr><td data-l="区分"><b>公的な番号</b></td><td data-l="例">旅券番号、基礎年金番号、運転免許証番号、住民票コード、マイナンバー（個人番号）、各種の保険証の番号など</td><td data-l="個人識別符号か">当たる</td></tr>
+  <tr><td data-l="区分"><b>上記以外の番号・アドレス</b></td><td data-l="例">携帯電話番号、クレジットカード番号、メールアドレス</td><td data-l="個人識別符号か">当たらない。他の情報と合わせて個人を識別できる場合に、個人情報になる</td></tr>
+  </tbody></table></div></figure>
+  <ul class="bl">
+   <li><b class="k">要配慮個人情報</b>：人種、信条、社会的身分、病歴、犯罪の経歴、犯罪により害を被った事実など、不当な差別や偏見が生じないよう特に配慮を要する個人情報である（2条3項）。取得には原則として本人の同意が必要であり（20条2項）、オプトアウトによる第三者提供はできない（27条2項ただし書）。</li>
+  </ul>
+  <figure class="il" data-fid="f944507"><svg viewBox="0 0 540 285" role="img" aria-label="生存する個人の情報か、個人識別符号を含むか、特定の個人を識別できるかの順に判断して個人情報かを決める流れ図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="25" y="25" width="230" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="20" width="230" height="40" rx="8" fill="#fff"/>
+   <text x="135" y="45" text-anchor="middle" font-size="13" fill="#161616" stroke="none">生存する個人に関する情報か</text>
+   <rect x="335" y="25" width="190" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="330" y="20" width="190" height="40" rx="8" fill="#fff"/>
+   <text x="425" y="45" text-anchor="middle" font-size="13" fill="#161616" stroke="none">個人情報に当たらない</text>
+   <path d="M250 40 H328"/><path d="M322 35 L328 40 L322 45"/>
+   <text x="289" y="32" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">いいえ</text>
+   <path d="M135 60 V88"/><path d="M130 82 L135 88 L140 82"/>
+   <text x="145" y="79" font-size="12" fill="#5d5d5d" stroke="none">はい</text>
+   <rect x="25" y="95" width="230" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="90" width="230" height="40" rx="8" fill="#fff"/>
+   <text x="135" y="115" text-anchor="middle" font-size="13" fill="#161616" stroke="none">個人識別符号を含むか</text>
+   <rect x="335" y="95" width="190" height="120" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="330" y="90" width="190" height="120" rx="8" fill="#ffd23f"/>
+   <text x="425" y="146" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">個人情報</text>
+   <text x="425" y="170" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">要配慮個人情報を含む</text>
+   <path d="M250 110 H328"/><path d="M322 105 L328 110 L322 115"/>
+   <text x="289" y="102" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">はい</text>
+   <path d="M135 130 V158"/><path d="M130 152 L135 158 L140 152"/>
+   <text x="145" y="149" font-size="12" fill="#5d5d5d" stroke="none">いいえ</text>
+   <rect x="25" y="165" width="230" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="160" width="230" height="50" rx="8" fill="#fff"/>
+   <text x="135" y="181" text-anchor="middle" font-size="13" fill="#161616" stroke="none">特定の個人を識別できるか</text>
+   <text x="135" y="200" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">（他の情報との容易照合を含む）</text>
+   <path d="M250 185 H328"/><path d="M322 180 L328 185 L322 190"/>
+   <text x="289" y="177" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">はい</text>
+   <path d="M135 210 V228"/><path d="M130 222 L135 228 L140 222"/>
+   <text x="145" y="224" font-size="12" fill="#5d5d5d" stroke="none">いいえ</text>
+   <rect x="25" y="235" width="230" height="38" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="230" width="230" height="38" rx="8" fill="#fff"/>
+   <text x="135" y="254" text-anchor="middle" font-size="13" fill="#161616" stroke="none">個人関連情報など</text>
+  </svg><p class="cap"><b></b>個人情報への該当性の判断の流れ</p></figure>
+  <aside class="pt2"><ul>
+   <li>「メールアドレスは常に個人情報か」「携帯電話番号は個人識別符号か」のような正誤問題が出る。メールアドレスは氏名と組み合わさるもの（例：氏名が含まれるアドレス）なら個人情報であり、個人識別符号には当たらない。</li>
+   <li>「容易に照合できる」かは、その事業者が通常の業務で照合できるかで判断する。社内の別部署が持つ顧客台帳と照合できる場合は、個人情報に当たる。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>個人識別符号の具体的な範囲は、施行令1条が定める。身体の特徴として、DNA・顔・虹彩・声帯の振動等（声紋）・歩行の態様・手の静脈・指紋または掌紋の7種類が挙げられている。<cite data-ref="law-appi-order"></cite></li>
+   <li>個人関連情報（2条7項）：生存する個人に関する情報であって、個人情報・仮名加工情報・匿名加工情報のいずれにも当たらないものである（例：氏名と結び付かない閲覧履歴やCookie）。提供先が個人データとして取得すると想定される場合は、提供元が本人の同意が得られていることを確認する義務を負う（31条）。2020年改正で新設され、2022年4月1日に施行された。<cite data-ref="law-appi"></cite><cite data-ref="gl-ppc-2020amend"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="lock">
+  <h4><span class="on">3</span>個人情報の取扱いに関する義務</h4>
+  <ul class="bl">
+   <li>個人情報の種類によって、かかる義務が異なる。
+    <ul>
+     <li><b class="k">個人データ</b>：個人情報データベース等を構成する個人情報である（16条3項）。安全管理措置（23条）、漏えい等の報告（26条）、第三者提供の制限（27条）の対象になる。</li>
+     <li><b class="k">保有個人データ</b>：事業者が開示・訂正・利用停止などを行う権限を持つ個人データである（16条4項）。本人からの開示等の請求の対象になる（33条〜35条）。</li>
+    </ul>
+   </li>
+   <li><b class="k">第三者提供</b>：個人データを自社以外の者に渡すことである。原則として、あらかじめ本人の同意を得る（27条1項）。法令に基づく場合や、人の生命・身体・財産の保護に必要で同意を得ることが困難な場合などは例外である。
+    <ul>
+     <li>次の3つの場合は、提供を受ける者は「第三者」に当たらず、<b>本人の同意は不要</b>である（27条5項）。
+      <ul>
+       <li><b class="k">委託</b>：利用目的の達成に必要な範囲で、個人データの取扱いの全部または一部を外部に任せること（例：AI開発のためにデータの前処理を外部の事業者に任せる）。委託元は委託先を監督する義務を負う（25条）。</li>
+       <li>事業の承継：合併などで事業とともに個人データが移ること。</li>
+       <li>共同利用：特定の者との間で共同して利用すること。共同利用する個人データの項目、利用する者の範囲、利用目的、管理の責任者を、<b>あらかじめ本人に通知</b>するか、本人が容易に知り得る状態に置く。</li>
+      </ul>
+     </li>
+     <li>オプトアウト：本人の求めがあれば提供を停止することを前提に、所定の事項を本人に通知等し、個人情報保護委員会に届け出たうえで、<b>同意なしに第三者提供</b>する方式である（27条2項）。要配慮個人情報、不正に取得された個人データ、他社からオプトアウトで提供を受けた個人データは、この方式で提供できない。</li>
+    </ul>
+   </li>
+   <li>漏えい等の報告（26条）：個人の権利利益を害するおそれが大きい漏えい等が起きた場合、事業者は<b>個人情報保護委員会に報告</b>し、本人に通知する。</li>
+  </ul>
+  <figure class="il" data-fid="fc5ad48"><svg viewBox="0 0 540 232" role="img" aria-label="3つの枠。第三者提供では提供元だけが点線の枠の内側にあり、第三者は外側で本人の同意が要る。委託と共同利用では、提供元と受け取る側が同じ点線の枠の内側にあり、第三者に当たらない" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="13" y="15" width="166" height="214" rx="10" fill="url(#dt)" stroke="none"/>
+<rect x="8" y="10" width="166" height="214" rx="10" fill="#fff"/>
+<text x="91" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">第三者提供</text>
+<rect x="16" y="76" width="64" height="102" rx="12" fill="#fff6cc" stroke-width="1.8" stroke-dasharray="6 5"/>
+<rect x="29" y="103" width="44" height="52" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="24" y="98" width="44" height="52" rx="2" fill="#fff"/>
+<rect x="32" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="32" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="50" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="50" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="40" y="138" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="119" y="103" width="44" height="52" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="114" y="98" width="44" height="52" rx="2" fill="#ffd23f"/>
+<rect x="122" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="122" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="140" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="140" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="130" y="138" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="46" y="168" text-anchor="middle" font-size="12" fill="#161616" stroke="none">提供元</text>
+<text x="136" y="168" text-anchor="middle" font-size="12" fill="#161616" stroke="none">第三者</text>
+<path d="M72 124 L108 124"/>
+<path d="M101 127.6 L108 124 L101 120.4"/>
+<g><rect x="-8" y="-10" width="16" height="20" rx="2" fill="#ffd23f" stroke-width="1.8"/><animateMotion path="M54 112 L126 112" dur="4s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1"/></g>
+<circle cx="139" cy="50.7" r="4.3" fill="url(#dt)" stroke="none"/>
+<path d="M130.9 73 L130.9 64.3 Q130.9 55.6 139 55.6 Q147.1 55.6 147.1 64.3 L147.1 73 Z" fill="url(#dt)" stroke="none"/>
+<path d="M127.9 70 L127.9 61.3 Q127.9 52.6 136 52.6 Q144.1 52.6 144.1 61.3 L144.1 70 Z" fill="#fff"/>
+<circle cx="136" cy="47.7" r="4.3" fill="#fff"/>
+<text x="110" y="60" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none">本人</text>
+<text x="91" y="204" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">本人の同意が必要</text>
+<rect x="190" y="15" width="166" height="214" rx="10" fill="url(#dt)" stroke="none"/>
+<rect x="185" y="10" width="166" height="214" rx="10" fill="#fff"/>
+<text x="268" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">委託</text>
+<rect x="193" y="76" width="150" height="102" rx="12" fill="#fff6cc" stroke-width="1.8" stroke-dasharray="6 5"/>
+<rect x="206" y="103" width="44" height="52" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="201" y="98" width="44" height="52" rx="2" fill="#fff"/>
+<rect x="209" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="209" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="227" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="227" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="217" y="138" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="296" y="103" width="44" height="52" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="291" y="98" width="44" height="52" rx="2" fill="#fff"/>
+<rect x="299" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="299" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="317" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="317" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="307" y="138" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="223" y="168" text-anchor="middle" font-size="12" fill="#161616" stroke="none">委託元</text>
+<text x="313" y="168" text-anchor="middle" font-size="12" fill="#161616" stroke="none">委託先</text>
+<path d="M249 124 L285 124"/>
+<path d="M278 127.6 L285 124 L278 120.4"/>
+<g><rect x="-8" y="-10" width="16" height="20" rx="2" fill="#ffd23f" stroke-width="1.8"/><animateMotion path="M231 112 L303 112" dur="4s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1"/></g>
+<text x="268" y="204" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">委託元が監督</text>
+<rect x="367" y="15" width="166" height="214" rx="10" fill="url(#dt)" stroke="none"/>
+<rect x="362" y="10" width="166" height="214" rx="10" fill="#fff"/>
+<text x="445" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">共同利用</text>
+<rect x="370" y="76" width="150" height="102" rx="12" fill="#fff6cc" stroke-width="1.8" stroke-dasharray="6 5"/>
+<rect x="383" y="103" width="44" height="52" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="378" y="98" width="44" height="52" rx="2" fill="#fff"/>
+<rect x="386" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="386" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="404" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="404" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="394" y="138" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="473" y="103" width="44" height="52" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="468" y="98" width="44" height="52" rx="2" fill="#fff"/>
+<rect x="476" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="476" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="494" y="106" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="494" y="120" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="484" y="138" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="400" y="168" text-anchor="middle" font-size="12" fill="#161616" stroke="none">提供元</text>
+<text x="490" y="168" text-anchor="middle" font-size="12" fill="#161616" stroke="none">共同利用者</text>
+<path d="M426 124 L462 124"/>
+<path d="M455 127.6 L462 124 L455 120.4"/>
+<g><rect x="-8" y="-10" width="16" height="20" rx="2" fill="#ffd23f" stroke-width="1.8"/><animateMotion path="M408 112 L480 112" dur="4s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1"/></g>
+<text x="445" y="204" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">事前に本人へ通知等</text>
+</svg><p class="cap"><b></b>第三者提供と委託・共同利用の違い（動く図）</p></figure>
+  <figure class="il" data-fid="f32bb1e"><svg viewBox="0 0 540 190" role="img" aria-label="本人への通知等と委員会への届出をすれば同意なしで第三者提供できるオプトアウトの手続を示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="25" y="71" width="100" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="66" width="100" height="44" rx="8" fill="#fff"/>
+   <text x="70" y="93" text-anchor="middle" font-size="13" fill="#161616" stroke="none">事業者</text>
+   <rect x="175" y="25" width="150" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="170" y="20" width="150" height="40" rx="8" fill="#fff"/>
+   <text x="245" y="45" text-anchor="middle" font-size="13" fill="#161616" stroke="none">本人に通知など</text>
+   <rect x="175" y="115" width="150" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="170" y="110" width="150" height="40" rx="8" fill="#fff"/>
+   <text x="245" y="135" text-anchor="middle" font-size="13" fill="#161616" stroke="none">委員会に届出</text>
+   <path d="M120 88 H145 V40 H168"/><path d="M162 35 L168 40 L162 45"/>
+   <path d="M145 88 V130 H168"/><path d="M162 125 L168 130 L162 135"/>
+   <path d="M320 40 H350 V85"/><path d="M320 130 H350 V85"/><path d="M350 85 H378"/><path d="M372 80 L378 85 L372 90"/>
+   <rect x="385" y="65" width="140" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="380" y="60" width="140" height="50" rx="8" fill="#ffd23f"/>
+   <text x="450" y="90" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">同意なしで提供</text>
+   <text x="270" y="178" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">本人の求めで提供を停止／要配慮個人情報は不可</text>
+  </svg><p class="cap"><b></b>オプトアウトによる第三者提供の手続</p></figure>
+  <aside class="pt2"><ul>
+   <li>「委託先への提供にも本人の同意が必要か」は頻出である。委託・事業の承継・共同利用は第三者提供に当たらず、同意は不要である。委託の場合も、委託元は委託先を監督する義務を負う。</li>
+   <li>オプトアウトは「同意なしで提供できる」方式であるが、要配慮個人情報には使えない。この組合せを入れ替えたひっかけに注意する。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>漏えい等の報告は、2020年改正で義務化された。報告が必要な事態は、要配慮個人情報の漏えい等、財産的被害が生じるおそれがある漏えい等、不正の目的によるおそれがある漏えい等、本人の数が1,000人を超える漏えい等である（施行規則7条）。<cite data-ref="law-appi-rule"></cite><cite data-ref="gl-ppc-2020amend"></cite></li>
+   <li>外国にある第三者への提供（28条）：個人データを外国の第三者に提供する場合は、原則として外国への提供を認める旨の本人の同意を得る。同意を得る際は、移転先の国の制度などの情報を本人に提供する。日本と同等の水準にあると認められた国（EUなど）や、基準に適合する体制を整えた事業者への提供は例外である。<cite data-ref="law-appi"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="data">
+  <h4><span class="on">4</span>匿名加工情報と仮名加工情報</h4>
+  <ul class="bl">
+   <li>制度の趣旨：個人情報を加工して個人を識別しにくくし、本人の権利利益を守りながら、データの<b>利活用</b>（統計分析やAIの学習など）を進めるための制度である。</li>
+   <li>2つの加工情報は、加工の程度と第三者提供の可否が異なる。定義・加工の例・規律を次の表で比べる。</li>
+  </ul>
+  <figure class="tb" data-fid="faf998c"><p class="cap top"><b></b>匿名加工情報と仮名加工情報の比較</p><div class="scroll"><table class="stack"><thead><tr><th>観点</th><th><b class="k">匿名加工情報</b></th><th><b class="k">仮名加工情報</b></th></tr></thead><tbody>
+  <tr><td data-l="観点"><b>定義</b></td><td data-l="匿名加工情報">特定の個人を識別できないように個人情報を加工し、元の個人情報に復元できないようにした情報（2条6項）</td><td data-l="仮名加工情報">他の情報と照合しない限り特定の個人を識別できないように個人情報を加工した情報（2条5項）</td></tr>
+  <tr><td data-l="観点"><b>加工の例</b></td><td data-l="匿名加工情報">氏名を削除する、年齢を「30代」のように丸める、特異な値（極端に高い年収など）を削除する</td><td data-l="仮名加工情報">氏名を会員IDなどの記号に置き換える。年齢や購買履歴などはそのまま残せる</td></tr>
+  <tr><td data-l="観点"><b>第三者提供</b></td><td data-l="匿名加工情報">本人の同意なしに提供できる。作成したときは含まれる項目を公表し、提供するときは提供する旨などを公表・明示する（43条・44条）</td><td data-l="仮名加工情報">法令に基づく場合などを除き禁止される（41条6項）</td></tr>
+  <tr><td data-l="観点"><b>管理と禁止事項</b></td><td data-l="匿名加工情報">作成に用いた個人情報の本人を識別するために、他の情報と照合してはならない（識別行為の禁止）</td><td data-l="仮名加工情報">削除した記述と加工の方法（削除情報等）を安全に管理する（41条2項）。本人を識別するための照合と、本人に連絡するための連絡先の利用は禁止される（41条7項・8項）</td></tr>
+  <tr><td data-l="観点"><b>主な使い方</b></td><td data-l="匿名加工情報">外部への提供</td><td data-l="仮名加工情報">事業者の内部での分析。利用目的の変更の制限が緩和される</td></tr>
+  </tbody></table></div></figure>
+  <ul class="bl">
+   <li>2つの違い：匿名加工情報は<b>「復元できない」</b>ことまで求められ、外部に提供できる。仮名加工情報は加工の程度が軽く、データの細かさを保てるが、<b>内部での利用</b>が中心になる。</li>
+  </ul>
+  <figure class="il" data-fid="f9bb84c"><svg viewBox="0 0 540 250" role="img" aria-label="個人情報から、氏名をIDに置き換えた仮名加工情報と、氏名を削除し年齢を丸めた匿名加工情報を作る加工の違いを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <text x="75" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">個人情報</text>
+   <rect x="25" y="95" width="110" height="90" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="90" width="110" height="90" rx="8" fill="#fff"/>
+   <text x="75" y="115" text-anchor="middle" font-size="13" fill="#161616" stroke="none">氏名</text>
+   <text x="75" y="137" text-anchor="middle" font-size="13" fill="#161616" stroke="none">年齢</text>
+   <text x="75" y="159" text-anchor="middle" font-size="13" fill="#161616" stroke="none">購買履歴</text>
+   <path d="M130 135 H180 V72 H228"/><path d="M222 67 L228 72 L222 77"/>
+   <path d="M180 135 V200 H228"/><path d="M222 195 L228 200 L222 205"/>
+   <text x="305" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">仮名加工情報</text>
+   <rect x="235" y="37" width="150" height="70" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="230" y="32" width="150" height="70" rx="8" fill="#ffd23f"/>
+   <text x="305" y="53" text-anchor="middle" font-size="13" fill="#161616" stroke="none">ID：A01</text>
+   <text x="305" y="73" text-anchor="middle" font-size="13" fill="#161616" stroke="none">35歳</text>
+   <text x="305" y="93" text-anchor="middle" font-size="13" fill="#161616" stroke="none">購買履歴</text>
+   <path d="M380 67 H408" stroke-dasharray="5 5"/>
+   <rect x="415" y="52" width="110" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="410" y="47" width="110" height="40" rx="8" fill="#fff"/>
+   <text x="465" y="72" text-anchor="middle" font-size="13" fill="#161616" stroke="none">削除情報等</text>
+   <text x="465" y="108" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">分けて管理</text>
+   <text x="305" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">匿名加工情報</text>
+   <rect x="235" y="165" width="150" height="70" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="230" y="160" width="150" height="70" rx="8" fill="#fff"/>
+   <text x="305" y="181" text-anchor="middle" font-size="13" fill="#161616" stroke="none">（削除）</text>
+   <text x="305" y="201" text-anchor="middle" font-size="13" fill="#161616" stroke="none">30代</text>
+   <text x="305" y="221" text-anchor="middle" font-size="13" fill="#161616" stroke="none">購買履歴</text>
+   <text x="455" y="200" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">復元できない</text>
+  </svg><p class="cap"><b></b>仮名加工情報と匿名加工情報の加工の程度の比較</p></figure>
+  <aside class="pt2"><ul>
+   <li>「第三者に提供できるのはどちらか」が問われやすい。匿名加工情報は同意なしで提供できる。仮名加工情報は原則として第三者提供が禁止される。</li>
+   <li>仮名加工情報は「他の情報と照合しない限り」識別できない情報であり、事業者の内部では個人情報に当たる場合が多い。匿名加工情報は個人情報に当たらない。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>仮名加工情報は2020年改正（2020年6月12日公布、2022年4月1日全面施行）で新設された。匿名加工情報はそれより前の2015年改正で導入された制度である。<cite data-ref="gl-ppc-2020amend"></cite></li>
+   <li>仮名加工情報には、利用目的の変更の制限（17条2項）、漏えい等の報告（26条）、開示・利用停止等の請求への対応（32条〜39条）の規定が適用されない（41条9項）。内部分析に限って使う代わりに、事業者の負担を軽くした制度と考えられる。<cite data-ref="law-appi"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="globe">
+  <h4><span class="on">5</span>GDPRが適用される場合</h4>
+  <ul class="bl">
+   <li><b class="k">GDPR</b>（General Data Protection Regulation、EU一般データ保護規則）：EU（欧州連合）の個人データ保護の規則であり、2018年5月25日から適用されている。加盟国の国内法を介さず、直接適用される。<cite data-ref="law-gdpr"></cite></li>
+   <li>GDPRの「個人データ」は、識別された、または識別可能な自然人に関するあらゆる情報である。<b>オンライン識別子</b>（IPアドレスやCookieの識別子など）や位置データも、個人を識別できる場合は含まれる（4条1号）。</li>
+   <li>適用される場合（3条）は次の2つである。
+    <ul>
+     <li>EU域内に拠点がある事業者の処理：<b>処理を行う場所</b>がEU域内か域外かを問わない（3条1項）。</li>
+     <li>EU域内に拠点がない事業者の処理（域外適用、3条2項）：EU域内にいる個人に<b>商品・役務を提供</b>する場合（無償を含む）、またはEU域内での個人の<b>行動を監視</b>する場合に適用される。</li>
+    </ul>
+   </li>
+   <li>日本の事業者への意味：EU域内に拠点がなくても、EU域内の個人向けにAIサービスを提供したり、ウェブ上の行動を追跡して分析したりすると、GDPRが適用される。この場合、原則としてEU域内に<b>代理人</b>を書面で選任する（27条）。</li>
+   <li>域外への移転：EU域内からEU域外へ個人データを移転するには、<b>十分性認定</b>（45条）などの根拠が必要である。</li>
+  </ul>
+  <figure class="il" data-fid="fd69fb1"><svg viewBox="0 0 540 232" role="img" aria-label="EU域内を表す円の中に個人がいて、円の外にある日本などの事業者が、商品・役務を提供するか行動を監視すると、GDPRが適用される" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="155" cy="117" r="96" fill="url(#dt)" stroke="none"/>
+<circle cx="150" cy="112" r="96" fill="#fff6cc"/>
+<text x="150" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">EU域内（EEA）</text>
+<circle cx="125" cy="110.6" r="6.3" fill="url(#dt)" stroke="none"/>
+<path d="M113.3 143 L113.3 130.4 Q113.3 117.8 125 117.8 Q136.7 117.8 136.7 130.4 L136.7 143 Z" fill="url(#dt)" stroke="none"/>
+<path d="M110.3 140 L110.3 127.4 Q110.3 114.8 122 114.8 Q133.7 114.8 133.7 127.4 L133.7 140 Z" fill="#fff"/>
+<circle cx="122" cy="107.6" r="6.3" fill="#fff"/>
+<circle cx="181" cy="110.6" r="6.3" fill="url(#dt)" stroke="none"/>
+<path d="M169.3 143 L169.3 130.4 Q169.3 117.8 181 117.8 Q192.7 117.8 192.7 130.4 L192.7 143 Z" fill="url(#dt)" stroke="none"/>
+<path d="M166.3 140 L166.3 127.4 Q166.3 114.8 178 114.8 Q189.7 114.8 189.7 127.4 L189.7 140 Z" fill="#fff"/>
+<circle cx="178" cy="107.6" r="6.3" fill="#fff"/>
+<text x="150" y="168" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">EU域内にいる個人</text>
+<rect x="425" y="71" width="62" height="72" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="420" y="66" width="62" height="72" rx="2" fill="#ffd23f"/>
+<rect x="428" y="74" width="15" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="428" y="88" width="15" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="428" y="102" width="15" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="455" y="74" width="15" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="455" y="88" width="15" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="455" y="102" width="15" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="445" y="126" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="451" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">EU域外の事業者</text>
+<text x="451" y="175" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">（日本の企業など）</text>
+<path d="M408 92 L206 92"/>
+<path d="M213 88.4 L206 92 L213 95.6"/>
+<text x="310" y="82" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">商品・役務の提供</text>
+<rect x="296" y="98" width="26" height="22" rx="2" fill="#fff"/>
+<path d="M296 106 H322 M309 98 V106" stroke-width="1.5"/>
+<path d="M408 140 L206 140" stroke-dasharray="6 5"/>
+<path d="M213 136.4 L206 140 L213 143.6"/>
+<text x="310" y="168" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">行動の監視</text>
+<path d="M295.6 140 Q310 127.4 324.4 140 Q310 152.6 295.6 140 Z" fill="#fff"/>
+<circle cx="310" cy="140" r="4.5" fill="#161616" stroke="none"/>
+<text x="451" y="206" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">GDPRが適用</text>
+<text x="451" y="222" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">3条2項</text>
+</svg><p class="cap"><b></b>GDPRの域外適用の場合（3条2項）</p></figure>
+  <aside class="pt2"><ul>
+   <li>「GDPRはEU域内に拠点がある企業にだけ適用される」は誤りである。域外の事業者でも、EU域内の個人への商品・役務の提供や行動の監視があれば適用される。</li>
+   <li>GDPRの保護対象は「EU域内にいる個人」であり、国籍は問わない。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>制裁金（83条5項）：基本原則や本人の権利などに違反した場合、最大2,000万ユーロ、または企業の前年度の全世界売上高の4%のいずれか高い方が科されうる。<cite data-ref="law-gdpr"></cite></li>
+   <li>日本とEUは2019年1月23日に相互の十分性認定の枠組みを発効させた。欧州委員会はGDPR 45条に基づき日本に十分性認定を行い、個人情報保護委員会はEUを日本と同等の水準にある地域として指定した。<cite data-ref="gl-ppc-eu2019"></cite></li>
+   <li>GDPRの仮名化（pseudonymisation、4条5号）は、追加の情報を使わなければ特定の本人に結び付けられないように個人データを処理することであり、仮名化したデータも個人データとして扱われる。匿名化された情報にはGDPRが適用されない（前文26項）。<cite data-ref="law-gdpr"></cite></li>
+  </ul></aside>
+ </section>
+</div>
+<div data-body="l2">
+ <section class="ob" data-ic="book">
+  <h4><span class="on">1</span>著作物に当たるかの判断</h4>
+  <ul class="bl">
+   <li><b class="k">著作物</b>：思想または感情を創作的に表現したものであって、文芸・学術・美術・音楽の範囲に属するものである（著作権法2条1項1号）。小説・音楽・絵画・写真・プログラムなどが例である。<cite data-ref="law-copyright"></cite></li>
+   <li>著作物の4つの要件は次のとおりである。
+    <ul>
+     <li>思想または感情：<b>単なる事実やデータ</b>は含まれない（例：気温の測定値、株価の一覧）。</li>
+     <li><b class="k">創作性</b>：作者の個性が何らかの形で表れていることである。高い芸術性は不要である。誰が書いても同じになるありふれた表現には創作性がない。</li>
+     <li>表現：アイデアや作風、画風は表現に当たらず、保護されない（<b>アイデアと表現の二分論</b>）。</li>
+     <li>文芸・学術・美術・音楽の範囲：<b>知的・文化的な成果物</b>であることを示す要件である。</li>
+    </ul>
+   </li>
+   <li><b class="k">著作権</b>：著作物を創作した著作者が、創作と同時に得る権利である。登録などの手続は不要である（無方式主義）。複製権（21条）・公衆送信権など、著作物の利用ごとの権利の束である。</li>
+   <li>AI開発での当てはめ：
+    <ul>
+     <li>学習に使う画像・文章・音楽の多くは<b>著作物</b>である。</li>
+     <li>センサーの測定値や売上の数値データは、それ自体は<b>著作物に当たらない</b>。</li>
+     <li>開発したプログラムのソースコードは<b>「プログラムの著作物」</b>（10条1項9号）として保護される。</li>
+     <li>データベースは、情報の選択または体系的な構成に<b>創作性がある場合</b>に著作物になる（12条の2）。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f8f181c"><svg viewBox="0 0 540 140" role="img" aria-label="思想または感情、創作性、表現、文芸学術美術音楽の範囲の4要件を満たすと著作物になり、事実やありふれた表現やアイデアは当たらないことを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="35" width="88" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="30" width="88" height="56" rx="8" fill="#fff"/>
+   <text x="59" y="63" text-anchor="middle" font-size="13" fill="#161616" stroke="none">思想・感情</text>
+   <text x="110.5" y="63" text-anchor="middle" font-size="14" fill="#161616" stroke="none">＋</text>
+   <rect x="123" y="35" width="88" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="118" y="30" width="88" height="56" rx="8" fill="#fff"/>
+   <text x="162" y="63" text-anchor="middle" font-size="13" fill="#161616" stroke="none">創作性</text>
+   <text x="213.5" y="63" text-anchor="middle" font-size="14" fill="#161616" stroke="none">＋</text>
+   <rect x="226" y="35" width="88" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="221" y="30" width="88" height="56" rx="8" fill="#fff"/>
+   <text x="265" y="63" text-anchor="middle" font-size="13" fill="#161616" stroke="none">表現</text>
+   <text x="316.5" y="63" text-anchor="middle" font-size="14" fill="#161616" stroke="none">＋</text>
+   <rect x="329" y="35" width="88" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="324" y="30" width="88" height="56" rx="8" fill="#fff"/>
+   <text x="368" y="54" text-anchor="middle" font-size="13" fill="#161616" stroke="none">文芸・学術</text>
+   <text x="368" y="74" text-anchor="middle" font-size="13" fill="#161616" stroke="none">美術・音楽</text>
+   <path d="M412 58 H444"/><path d="M438 53 L444 58 L438 63"/>
+   <rect x="455" y="35" width="72" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="450" y="30" width="72" height="56" rx="8" fill="#ffd23f"/>
+   <text x="486" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">著作物</text>
+   <text x="59" y="118" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">×事実・データ</text>
+   <text x="162" y="118" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">×ありふれた表現</text>
+   <text x="265" y="118" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">×アイデア</text>
+  </svg><p class="cap"><b></b>著作物の4つの要件と要件を満たさない例</p></figure>
+  <aside class="pt2"><ul>
+   <li>「作風・画風が似ている」だけでは著作権の問題にならない。作風はアイデアに当たり、表現でないためである。</li>
+   <li>「単なるデータは著作物か」は頻出である。データそのものは著作物に当たらない。データベースは選択・構成に創作性があれば著作物になる。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>職務著作（15条）：法人等の発意に基づき、業務に従事する者が職務上作成したプログラムの著作物は、契約・勤務規則に別段の定めがない限り法人等が著作者になる（15条2項）。プログラム以外の著作物は、法人等の名義で公表するものであることも要件になる（15条1項）。<cite data-ref="law-copyright"></cite></li>
+   <li>保護期間（51条）：著作権は創作の時に始まり、原則として著作者の死後70年を経過するまで存続する。<cite data-ref="law-copyright"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="warn">
+  <h4><span class="on">2</span>著作権侵害となる利用</h4>
+  <ul class="bl">
+   <li><b class="k">著作権侵害</b>：権利者の許諾なく、権利制限規定にも当たらない方法で著作物を利用することである。差止請求・損害賠償請求の対象となり、故意の侵害には刑事罰がある。</li>
+   <li>侵害の成立には、次の2つの<b>両方が必要</b>である。
+    <ul>
+     <li>依拠性：既存の著作物に基づいて作られたこと。既存の著作物を知らずに独自に作り、<b>偶然似た場合</b>は依拠性がない。</li>
+     <li>類似性：既存の著作物の表現上の<b>本質的な特徴</b>を直接感得できること。アイデアや事実など、表現でない部分が共通するだけでは類似性はない。</li>
+    </ul>
+   </li>
+   <li>AI開発での侵害の例：
+    <ul>
+     <li>他社のソースコードを<b>許諾なく複製</b>して自社のAIシステムに組み込む。</li>
+     <li><b>ライセンス条件に違反</b>してオープンソースソフトウェアを使う（例：表示義務を守らずに再配布する）。</li>
+     <li>購入した画像データセットを、<b>契約で許された範囲を超えて</b>第三者に配布する。</li>
+    </ul>
+   </li>
+   <li>保護されない部分：プログラムの著作物の保護は、プログラム言語・規約・<b>解法（アルゴリズム）に及ばない</b>（10条3項）。同じアルゴリズムを独自のコードで実装しても著作権侵害にならない。アルゴリズムを保護するには<b>特許権</b>を検討する。</li>
+  </ul>
+  <figure class="il" data-fid="fbd85e3"><svg viewBox="0 0 540 228" role="img" aria-label="依拠性と類似性の2つの円が重なる部分だけが著作権侵害になるベン図。依拠性だけ、類似性だけの部分は侵害にならない" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="210" cy="115" r="92" fill="url(#dt)" stroke="none"/>
+<circle cx="205" cy="110" r="92" fill="#fff"/>
+<circle cx="335" cy="110" r="92" fill="#fff"/>
+<path d="M270 44.9 A92 92 0 0 1 270 175.1 A92 92 0 0 1 270 44.9 Z" fill="#ffd23f" stroke="none"/>
+<circle cx="205" cy="110" r="92"/>
+<circle cx="335" cy="110" r="92"/>
+<text x="160" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">依拠性</text>
+<text x="380" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">類似性</text>
+<text x="160" y="108" text-anchor="middle" font-size="12" fill="#161616" stroke="none">アイデアだけ</text>
+<text x="160" y="124" text-anchor="middle" font-size="12" fill="#161616" stroke="none">共通</text>
+<text x="160" y="148" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">侵害なし</text>
+<text x="380" y="108" text-anchor="middle" font-size="12" fill="#161616" stroke="none">知らずに</text>
+<text x="380" y="124" text-anchor="middle" font-size="12" fill="#161616" stroke="none">偶然似た</text>
+<text x="380" y="148" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">侵害なし</text>
+<text x="270" y="106" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">著作権</text>
+<text x="270" y="124" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">侵害</text>
+<text x="150" y="218" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">既存の著作物に基づく</text>
+<text x="390" y="218" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">本質的な特徴を感得</text>
+</svg><p class="cap"><b></b>依拠性と類似性による著作権侵害の成立</p></figure>
+  <aside class="pt2"><ul>
+   <li>「似ていれば侵害」は誤りである。依拠性と類似性の両方が必要であり、独自に作って偶然似た場合は侵害にならない。</li>
+   <li>著作権はアルゴリズムを保護しない。「アルゴリズムを真似たら著作権侵害」とする選択肢は誤りである。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>依拠性に関する判例として最判昭和53年9月7日（ワン・レイニー・ナイト・イン・トーキョー事件）、類似性に関する判例として最判平成13年6月28日（江差追分事件）がある。文化庁の「AIと著作権に関する考え方について」も、AI生成物の侵害判断にこれらの判例の枠組みを用いている。<cite data-ref="gl-bunka-ai2024"></cite></li>
+   <li>著作物性がない情報の利用：最判平成23年12月8日（北朝鮮事件）は、「著作物に当たらないものの利用は、著作権法が保護する利益とは異なる法的に保護された利益を侵害するなどの特段の事情がない限り、不法行為にならない」とした。<cite data-ref="gl-bunka-ai2024"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="image">
+  <h4><span class="on">3</span>AI生成物と著作権の論点</h4>
+  <ul class="bl">
+   <li><b class="k">AI生成物</b>：生成AIが出力した文章・画像・音楽・コードなどである。論点は「AIの開発・学習段階」と「生成・利用段階」に分けて考える。この整理は、文化庁の「AIと著作権に関する考え方について」（2024年3月）が採っている。<cite data-ref="gl-bunka-ai2024"></cite>
+    <ul>
+     <li>開発・学習段階：学習のために著作物を複製する行為である。原則として著作権法30条の4により、権利者の<b>許諾なく行える</b>（第6項を参照）。</li>
+     <li>生成・利用段階：AI生成物を生成し、公開・販売する行為である。通常の著作権侵害と同じく、既存の著作物との<b>依拠性と類似性</b>で判断する。
+      <ul>
+       <li>利用者が既存の著作物を認識していた場合（例：既存の画像を入力するImage to Image、作品名の指定）は、<b>依拠性が認められる</b>。</li>
+       <li>利用者が認識していなくても、AIの学習データにその著作物が含まれていた場合は、通常、依拠性があったと<b>推認される</b>。</li>
+       <li><b>作風や画風</b>が似ているだけの場合は、類似性がなく侵害にならない。</li>
+      </ul>
+     </li>
+    </ul>
+   </li>
+   <li>AI生成物の著作物性：AIは法的な人格を持たないため、<b>著作者になれない</b>。AI生成物が著作物になるのは、人がAIを道具として使い、<b>創作的寄与</b>をした場合である。
+    <ul>
+     <li><b>簡単な指示（プロンプト）</b>で生成しただけのものは、著作物性が認められない。</li>
+     <li>創作的表現を具体的に示す詳細な指示、生成物を確認しながら指示を修正して試行を繰り返すこと、<b>人による加筆・修正</b>は、著作物性を認める方向の要素になる。</li>
+     <li>試行回数が多いこと、複数の生成物から選ぶことは、<b>それだけでは創作的寄与にならない</b>。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f7dcee9"><svg viewBox="0 0 540 215" role="img" aria-label="開発学習段階は原則30条の4で許諾なく利用でき、生成利用段階は依拠性と類似性で侵害を判断することを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="17" width="245" height="190" rx="10" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="12" width="245" height="190" rx="10" fill="#fff"/>
+   <rect x="285" y="17" width="245" height="190" rx="10" fill="url(#dt)" stroke="none"/>
+   <rect x="280" y="12" width="245" height="190" rx="10" fill="#fff"/>
+   <text x="137.5" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">開発・学習段階</text>
+   <text x="402.5" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">生成・利用段階</text>
+   <rect x="30" y="62" width="80" height="44" rx="8" fill="#fff"/>
+   <text x="70" y="89" text-anchor="middle" font-size="13" fill="#161616" stroke="none">著作物</text>
+   <rect x="165" y="62" width="80" height="44" rx="8" fill="#fff"/>
+   <text x="205" y="89" text-anchor="middle" font-size="13" fill="#161616" stroke="none">AIモデル</text>
+   <path d="M110 84 H163"/><path d="M157 79 L163 84 L157 89"/>
+   <text x="137" y="74" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">学習</text>
+   <rect x="295" y="62" width="80" height="44" rx="8" fill="#fff"/>
+   <text x="335" y="89" text-anchor="middle" font-size="13" fill="#161616" stroke="none">AIモデル</text>
+   <rect x="430" y="62" width="80" height="44" rx="8" fill="#fff"/>
+   <text x="470" y="89" text-anchor="middle" font-size="13" fill="#161616" stroke="none">生成物</text>
+   <path d="M375 84 H428"/><path d="M422 79 L428 84 L422 89"/>
+   <text x="402" y="74" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">生成</text>
+   <rect x="30" y="130" width="215" height="52" rx="8" fill="#ffd23f"/>
+   <text x="137.5" y="152" text-anchor="middle" font-size="13" fill="#161616" stroke="none">原則：30条の4により</text>
+   <text x="137.5" y="172" text-anchor="middle" font-size="13" fill="#161616" stroke="none">許諾なく利用できる</text>
+   <rect x="295" y="130" width="215" height="52" rx="8" fill="#ffd23f"/>
+   <text x="402.5" y="152" text-anchor="middle" font-size="13" fill="#161616" stroke="none">依拠性・類似性で</text>
+   <text x="402.5" y="172" text-anchor="middle" font-size="13" fill="#161616" stroke="none">侵害を判断する</text>
+  </svg><p class="cap"><b></b>段階ごとの生成AIと著作権の関係</p></figure>
+  <figure class="il" data-fid="f65da99"><svg viewBox="0 0 540 170" role="img" aria-label="人の創作的寄与が小さい簡単な指示では著作物性がなく、具体的な指示と修正や加筆があると著作物性が認められうることを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <text x="140" y="38" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">簡単な指示のみ・単なる選択</text>
+   <text x="400" y="38" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">具体的な指示と修正・加筆</text>
+   <rect x="25" y="55" width="240" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="50" width="240" height="44" rx="8" fill="#fff"/>
+   <text x="140" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">著作物性なし</text>
+   <rect x="285" y="55" width="240" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="280" y="50" width="240" height="44" rx="8" fill="#ffd23f"/>
+   <text x="400" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">著作物性あり（人が著作者）</text>
+   <path d="M20 125 H514"/><path d="M508 120 L514 125 L508 130"/>
+   <text x="20" y="150" font-size="12" fill="#5d5d5d" stroke="none">小</text>
+   <text x="514" y="150" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none">大</text>
+   <text x="270" y="150" text-anchor="middle" font-size="13" fill="#161616" stroke="none">人の創作的寄与</text>
+  </svg><p class="cap"><b></b>人の創作的寄与の大きさとAI生成物の著作物性</p></figure>
+  <aside class="pt2"><ul>
+   <li>「AI生成物の著作者はAIである」は誤りである。AIは著作者になれず、著作物になる場合の著作者はAIを使って創作した人である。</li>
+   <li>「プロンプトが長ければ著作物になる」も誤りである。長い指示でも、表現に至らないアイデアを示すだけなら創作的寄与にならない。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>文化庁の「AIと著作権に関する考え方について」は、文化審議会著作権分科会法制度小委員会が2024年3月15日に取りまとめた文書であり、法的な拘束力はない。判断の要素として、指示・入力の分量と内容、生成の試行回数、複数の生成物からの選択を挙げている。<cite data-ref="gl-bunka-ai2024"></cite></li>
+   <li>同文書は、「学習に用いた著作物の創作的表現が出力されないよう技術的に担保されている場合（例：出力段階でのフィルタリング）は、学習データに含まれていても依拠性がないと判断される場合がありうる」としている。開発事業者も、侵害の規範的な主体として責任を負う場合がある。<cite data-ref="gl-bunka-ai2024"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="doc">
+  <h4><span class="on">4</span>ライセンスとライセンス契約</h4>
+  <ul class="bl">
+   <li>ライセンス（利用許諾）：著作権者が他者に著作物の利用を許すことである（63条）。許諾を受けた者は、許諾された方法と条件の範囲内で利用できる。<b>条件を外れた利用</b>は著作権侵害になる。
+    <ul>
+     <li>ライセンスが必要な理由：AI開発では、学習用データ・既存のプログラム・学習済みモデルなど、他者が権利を持つものを多く使う。権利制限規定（30条の4など）に当たらない利用には、<b>権利者の許諾が必要</b>である。</li>
+     <li>ライセンス契約で定める主な事項：許諾の対象、利用の目的と方法、期間、地域、独占か非独占か、再許諾（サブライセンス）の可否、対価、改変の可否、表示義務である。</li>
+    </ul>
+   </li>
+   <li><b class="k">利用規約</b>：サービスの提供者が多数の利用者に共通して示す契約条件である。データセットや生成AIサービスの利用規約は、出力の商用利用の可否、出力の権利の帰属、入力データの扱いなどを定める。著作権法上は利用できる場合でも、利用規約に同意した者は契約上の制限を受ける。</li>
+   <li>オープンソースソフトウェア（OSS）のライセンス：<b>ソースコードを公開</b>し、条件を守れば誰でも利用・改変・再配布できるようにしたライセンスである。
+    <ul>
+     <li>寛容型：MIT License、Apache License 2.0など。著作権表示やライセンス文の保持を条件に、自社製品への組込みや<b>非公開での改変</b>を認める。</li>
+     <li>コピーレフト型：GNU GPL（General Public License）など。改変したものを頒布するときは、<b>同じライセンスでソースコードを提供する義務</b>を負う。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="fd9f6fa"><svg viewBox="0 0 540 165" role="img" aria-label="MITとApache 2.0は寛容型、GPLv3とAGPLv3はコピーレフト型であることと、それぞれの主な条件を示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="35" width="120" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="30" width="120" height="44" rx="8" fill="#fff"/>
+   <text x="75" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">MIT</text>
+   <rect x="150" y="35" width="120" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="145" y="30" width="120" height="44" rx="8" fill="#fff"/>
+   <text x="205" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">Apache 2.0</text>
+   <rect x="280" y="35" width="120" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="275" y="30" width="120" height="44" rx="8" fill="#ffd23f"/>
+   <text x="335" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">GPLv3</text>
+   <rect x="410" y="35" width="120" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="405" y="30" width="120" height="44" rx="8" fill="#ffd23f"/>
+   <text x="465" y="57" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">AGPLv3</text>
+   <text x="75" y="98" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">著作権表示を残す</text>
+   <text x="205" y="98" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">特許の許諾を含む</text>
+   <text x="335" y="98" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">頒布時にソース開示</text>
+   <text x="465" y="98" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">ネット提供でも開示</text>
+   <path d="M15 115 V125 H265 V115"/><path d="M140 125 V133"/>
+   <text x="140" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">寛容型</text>
+   <path d="M275 115 V125 H525 V115"/><path d="M400 125 V133"/>
+   <text x="400" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">コピーレフト型</text>
+  </svg><p class="cap"><b></b>寛容型とコピーレフト型のOSSライセンス</p></figure>
+  <aside class="pt2"><ul>
+   <li>「OSSは無料で自由に使えるため、契約上の義務はない」は誤りである。OSSもライセンス条件を守ることを前提に利用が許されており、違反すれば著作権侵害になりうる。</li>
+   <li>コピーレフト型のライブラリを組み込んだ製品を配布すると、製品のソースコードの開示を求められる場合がある。製品開発では、使うOSSのライセンスの種類を確認する。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>GPL第3版（GPLv3）は2007年6月29日に、Free Software Foundationが公表した。<cite data-ref="fsf2007gnu"></cite></li>
+   <li>AGPL第3版（GNU Affero GPL、2007年11月19日公表）の13条は、改変したプログラムをネットワーク経由で利用させる場合にも、利用者にソースコードを入手する機会を与えるよう求める。GPLでは、ソフトウェアを配布せずにサーバ上でサービスとして提供するだけなら、ソースコードの開示義務が生じないためである。<cite data-ref="fsf2007gnuaffero"></cite></li>
+   <li>Apache License 2.0（2004年1月）は3条で、貢献者が持つ特許のライセンスを利用者に許諾する。MIT Licenseには特許の許諾を明示する条項がない。<cite data-ref="asf2004apache"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="data">
+  <h4><span class="on">5</span>データ利活用での著作権法上の留意点</h4>
+  <ul class="bl">
+   <li>データの権利の確認：学習用データを集めるときは、<b>データごと</b>に著作物か、どの法律や契約の制約を受けるかを確かめる。
+    <ul>
+     <li>著作権：文章・画像・音声などの著作物、創作性のあるデータベースが対象になる。</li>
+     <li>契約・利用規約：ウェブサイトやデータ提供サービスの利用規約が、収集や利用の方法を制限する場合がある。</li>
+     <li>不正競争防止法：営業秘密や限定提供データに当たるデータの不正な取得・使用は禁止される（l4を参照）。</li>
+     <li>個人情報保護法：個人情報を含むデータは、利用目的や第三者提供の規律を受ける（l1を参照）。</li>
+    </ul>
+   </li>
+   <li>著作権法上の主な留意点：
+    <ul>
+     <li>AIの学習のための複製は30条の4で認められる場合が多い。学習済みモデルを使って既存の著作物に類似した物を生成・公開することは、<b>別に侵害の判断</b>を受ける。</li>
+     <li><b>海賊版</b>など権利を侵害して掲載された複製物であると知りながら学習データを収集する行為は、AI開発事業者が侵害について責任を問われる可能性を高める要素になる。</li>
+     <li>検索拡張生成（RAG：Retrieval-Augmented Generation）のように、既存の著作物を検索して回答に含める処理は、生成物に既存の著作物の創作的表現が含まれる場合、<b>30条の4の対象外</b>になりうる。</li>
+    </ul>
+   </li>
+   <li>ウェブサイトのクローラ対策：権利者が、robots.txtの記述やID・パスワードによる認証で、AI学習用のクローラによる収集を制限している場合がある。こうした<b>技術的な措置を回避</b>して収集する行為は、30条の4ただし書に当たる可能性がある（第6項の発展を参照）。</li>
+  </ul>
+  <figure class="il" data-fid="f403dd4"><svg viewBox="0 0 540 225" role="img" aria-label="学習用データには著作権、契約と利用規約、不正競争防止法、個人情報保護法の4つの規律が重なることを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M200 98 L180 62"/><path d="M340 98 L360 62"/><path d="M200 132 L180 168"/><path d="M340 132 L360 168"/>
+   <rect x="205" y="95" width="140" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="200" y="90" width="140" height="50" rx="8" fill="#ffd23f"/>
+   <text x="270" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">学習用データ</text>
+   <rect x="20" y="20" width="165" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="15" width="165" height="50" rx="8" fill="#fff"/>
+   <text x="97.5" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">著作権</text>
+   <text x="97.5" y="55" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">創作性があるもの</text>
+   <rect x="365" y="20" width="165" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="360" y="15" width="165" height="50" rx="8" fill="#fff"/>
+   <text x="442.5" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">契約・利用規約</text>
+   <text x="442.5" y="55" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">利用条件の制約</text>
+   <rect x="20" y="170" width="165" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="165" width="165" height="50" rx="8" fill="#fff"/>
+   <text x="97.5" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">不正競争防止法</text>
+   <text x="97.5" y="205" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">営業秘密など</text>
+   <rect x="365" y="170" width="165" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="360" y="165" width="165" height="50" rx="8" fill="#fff"/>
+   <text x="442.5" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">個人情報保護法</text>
+   <text x="442.5" y="205" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">個人データ</text>
+  </svg><p class="cap"><b></b>学習用データの利用に重なって適用される4つの規律</p></figure>
+  <aside class="pt2"><ul>
+   <li>「30条の4で学習が許されるなら、利用規約で禁止されていても問題ない」とは言えない。利用規約に同意した者は、契約違反の責任を負う可能性がある。著作権法と契約は別々に検討する。</li>
+   <li>著作権法上問題がないことと、個人情報保護法上問題がないことは別である。顔画像を学習に使う場合は両方を確認する。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>軽微利用（47条の5）：コンピュータによる情報解析を行い、その結果を提供する際に、必要な限度で既存の著作物を軽微に利用することを認める規定である。文化庁の考え方は、「RAGによる回答で既存の著作物を利用する場合に、この規定が適用されうる」としている。<cite data-ref="law-copyright"></cite><cite data-ref="gl-bunka-ai2024"></cite></li>
+   <li>文化庁の考え方は、「権利者が反対の意思を示したことのみでは30条の4ただし書に当たらない」とする。一方で、「AI学習のための複製を防ぐ技術的な措置（robots.txtによるクローラの拒否など）が講じられ、情報解析用のデータベースの著作物が将来販売される予定があると推認される場合に、その措置を回避して複製する行為は、ただし書に当たり30条の4の対象外となることが考えられる」としている。<cite data-ref="gl-bunka-ai2024"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="scale">
+  <h4><span class="on">6</span>著作権法30条の4の趣旨と概要</h4>
+  <ul class="bl">
+   <li>30条の4（著作物に表現された思想又は感情の享受を目的としない利用）：著作物を見る・聴くなどして楽しむ（<b>享受する</b>）ことを目的としない場合に、<b>必要と認められる限度</b>で、方法を問わず著作物を利用できるとする規定である。<cite data-ref="law-copyright"></cite></li>
+   <li>制度の趣旨：享受を目的としない利用は、著作物の<b>本来の市場と競合せず</b>、権利者の利益を通常害さないと考えられる。そのため、許諾なしの利用を認めて、AI開発などの技術革新を進める。</li>
+   <li>対象となる利用の例（各号）：
+    <ul>
+     <li>録音・録画などの技術の開発や実用化のための試験（1号）。</li>
+     <li>情報解析：多数の著作物などから要素の情報を抽出し、比較・分類などの解析を行うこと（2号）。<b>AIの学習はこれに当たる</b>。</li>
+     <li>人が知覚して認識することを伴わない、コンピュータによる情報処理の過程での利用（3号）。</li>
+    </ul>
+   </li>
+   <li>適用されない場合：
+    <ul>
+     <li>享受目的が併存する場合：例として、学習データの著作物の創作的表現を出力させることを目的とした追加学習（<b>意図的な過学習</b>）がある。</li>
+     <li>必要と認められる限度を超える場合。</li>
+     <li>ただし書：著作物の種類・用途、利用の態様に照らし、著作権者の利益を<b>不当に害する</b>こととなる場合である。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f051275"><svg viewBox="0 0 540 285" role="img" aria-label="享受目的か、必要な限度を超えるか、著作権者の利益を不当に害するかを順に確認し、すべていいえなら30条の4で許諾なく利用できることを示す流れ図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="25" y="25" width="250" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="20" width="250" height="40" rx="8" fill="#fff"/>
+   <text x="145" y="45" text-anchor="middle" font-size="13" fill="#161616" stroke="none">思想・感情の享受が目的か</text>
+   <rect x="25" y="95" width="250" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="90" width="250" height="40" rx="8" fill="#fff"/>
+   <text x="145" y="115" text-anchor="middle" font-size="13" fill="#161616" stroke="none">必要と認められる限度を超えるか</text>
+   <rect x="25" y="165" width="250" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="160" width="250" height="50" rx="8" fill="#fff"/>
+   <text x="145" y="181" text-anchor="middle" font-size="13" fill="#161616" stroke="none">著作権者の利益を不当に害するか</text>
+   <text x="145" y="200" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">（ただし書）</text>
+   <rect x="345" y="25" width="180" height="190" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="340" y="20" width="180" height="190" rx="8" fill="#fff"/>
+   <text x="430" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">30条の4は</text>
+   <text x="430" y="127" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">適用されない</text>
+   <text x="430" y="152" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">許諾が必要</text>
+   <path d="M270 40 H338"/><path d="M332 35 L338 40 L332 45"/>
+   <text x="304" y="32" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">はい</text>
+   <path d="M270 110 H338"/><path d="M332 105 L338 110 L332 115"/>
+   <text x="304" y="102" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">はい</text>
+   <path d="M270 185 H338"/><path d="M332 180 L338 185 L332 190"/>
+   <text x="304" y="177" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">はい</text>
+   <path d="M145 60 V88"/><path d="M140 82 L145 88 L150 82"/>
+   <text x="155" y="79" font-size="12" fill="#5d5d5d" stroke="none">いいえ</text>
+   <path d="M145 130 V158"/><path d="M140 152 L145 158 L150 152"/>
+   <text x="155" y="149" font-size="12" fill="#5d5d5d" stroke="none">いいえ</text>
+   <path d="M145 210 V230"/><path d="M140 224 L145 230 L150 224"/>
+   <text x="155" y="225" font-size="12" fill="#5d5d5d" stroke="none">いいえ</text>
+   <rect x="25" y="237" width="250" height="38" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="232" width="250" height="38" rx="8" fill="#ffd23f"/>
+   <text x="145" y="256" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">許諾なく利用できる</text>
+  </svg><p class="cap"><b></b>30条の4の適用の判断の流れ</p></figure>
+  <aside class="pt2"><ul>
+   <li>「30条の4があるため、AIの学習なら常に許諾は不要」は誤りである。享受目的の併存、必要な限度の超過、ただし書の3点で適用が外れる。</li>
+   <li>30条の4は、営利目的の学習にも適用される。「非営利の場合に限る」とする選択肢は誤りである。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>30条の4は、2018年の著作権法改正（平成30年法律第30号、2018年5月25日公布）で「柔軟な権利制限規定」の一つとして設けられ、2019年1月1日に施行された。それ以前は、旧47条の7がコンピュータによる情報解析のための記録を認めていた。<cite data-ref="gl-bunka-ai2024"></cite></li>
+   <li>ただし書に当たる例：大量の情報を情報解析に活用しやすい形に整理したデータベースの著作物が販売されている場合に、そのデータベースを情報解析目的で複製する行為である。文化庁の考え方は、「情報解析用のデータを有償のAPIで提供しているウェブサイトから、APIを使わずに同じデータを複製する行為もこれに当たる場合がありうる」としている。<cite data-ref="gl-bunka-ai2024"></cite></li>
+   <li>作風の模倣と享受目的：特定のクリエイターの作品群だけを使った追加学習は、作風の共通にとどまらず創作的表現の共通した生成物を出力させる目的と評価される場合、享受目的が併存するとされている。<cite data-ref="gl-bunka-ai2024"></cite></li>
+  </ul></aside>
+ </section>
+</div>
+<div data-body="l3">
+ <section class="ob" data-ic="layers">
+  <h4><span class="on">1</span>特許権と著作権のすみ分け</h4>
+  <ul class="bl">
+   <li><b class="k">知的財産権</b>：人の知的な創作活動の成果などを保護する権利の総称である。特許権・実用新案権・意匠権・商標権（以上は産業財産権）と著作権などがある。不正競争防止法による営業秘密の保護も、知的財産の保護の一つである。</li>
+   <li><b class="k">特許権</b>：特許を受けた発明を、業として独占的に実施できる権利である（特許法68条）。特許庁への出願と審査を経て、設定登録により発生する。<cite data-ref="law-patent"></cite></li>
+   <li>特許権と著作権の違い：
+    <ul>
+     <li>保護の対象：特許権は<b>技術的なアイデア（発明）</b>を保護する。著作権はアイデアを保護せず、<b>具体的な表現</b>を保護する。</li>
+     <li>発生：特許権は出願・審査・登録が必要である。著作権は<b>創作と同時に発生</b>する。</li>
+     <li>効力：特許権は、<b>独自に同じ発明をした他者の実施にも及ぶ</b>。著作権は、依拠せずに独自に作られた類似の作品には及ばない。</li>
+     <li>期間：特許権は原則として<b>出願から20年</b>、著作権は原則として著作者の<b>死後70年</b>である。</li>
+    </ul>
+   </li>
+   <li>AIでのすみ分け：
+    <ul>
+     <li>新しい学習の手法や、AIを使った装置・処理方法：要件を満たせば特許権で保護できる。</li>
+     <li>AIプログラムのソースコード：プログラムの著作物として著作権で保護される。同じ処理を<b>別のコード</b>で書けば、著作権の侵害にはならない。</li>
+     <li>学習済みパラメータ（重み）：数値の集まりであり、著作物や発明としての<b>保護を受けにくい</b>。契約で利用条件を定めて守る（l6を参照）。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f9cbbd5"><svg viewBox="0 0 540 225" role="img" aria-label="AIの手法は特許権、ソースコードは著作権で保護され、学習済みパラメータは契約で利用条件を定めることを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="25" y="25" width="190" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="20" width="190" height="44" rx="8" fill="#fff"/>
+   <text x="115" y="47" text-anchor="middle" font-size="13" fill="#161616" stroke="none">アルゴリズム・手法</text>
+   <rect x="25" y="95" width="190" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="90" width="190" height="44" rx="8" fill="#fff"/>
+   <text x="115" y="117" text-anchor="middle" font-size="13" fill="#161616" stroke="none">ソースコード</text>
+   <rect x="25" y="165" width="190" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="160" width="190" height="44" rx="8" fill="#fff"/>
+   <text x="115" y="187" text-anchor="middle" font-size="13" fill="#161616" stroke="none">学習済みパラメータ</text>
+   <path d="M210 42 H318"/><path d="M312 37 L318 42 L312 47"/>
+   <path d="M210 112 H318"/><path d="M312 107 L318 112 L312 117"/>
+   <path d="M210 182 H318"/><path d="M312 177 L318 182 L312 187"/>
+   <text x="264" y="33" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">要件を満たせば</text>
+   <text x="264" y="103" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">表現として</text>
+   <text x="264" y="173" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">保護されにくい</text>
+   <rect x="325" y="25" width="200" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="320" y="20" width="200" height="44" rx="8" fill="#ffd23f"/>
+   <text x="420" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">特許権（発明）</text>
+   <rect x="325" y="95" width="200" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="320" y="90" width="200" height="44" rx="8" fill="#ffd23f"/>
+   <text x="420" y="117" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">著作権（プログラム）</text>
+   <rect x="325" y="165" width="200" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="320" y="160" width="200" height="44" rx="8" fill="#fff"/>
+   <text x="420" y="187" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">契約で利用条件を定める</text>
+  </svg><p class="cap"><b></b>AIシステムの構成要素ごとの保護の手段</p></figure>
+  <aside class="pt2"><ul>
+   <li>「アルゴリズムは著作権で保護される」は誤りである。アルゴリズム（解法）は著作権の保護対象外であり（著作権法10条3項）、保護するには特許を検討する。</li>
+   <li>同じソフトウェアが、特許権（技術的な仕組み）と著作権（ソースコードの表現）の両方で保護されることがある。両者は排他的な関係ではない。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>特許法は、プログラムや「電子計算機による処理の用に供する情報であってプログラムに準ずるもの」を「プログラム等」と定め（2条4項）、物の発明として扱う。ネットワークを通じたプログラムの提供も「実施」に含まれる（2条3項1号）。<cite data-ref="law-patent"></cite></li>
+   <li>特許庁は、AI関連発明の審査の考え方を示すため、特許・実用新案審査ハンドブックにAI関連技術の事例を追加してきた。2017年3月には「宿泊施設の評判を分析するための学習済みモデル」の発明該当性の事例、2019年1月には記載要件と進歩性に関する10事例を追加した。<cite data-ref="gl-jpo-ai2019"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="people">
+  <h4><span class="on">2</span>職務発明</h4>
+  <ul class="bl">
+   <li><b class="k">発明者</b>：発明を実際に創作した自然人である。特許を受ける権利は、原則として発明者に発生する（29条1項柱書）。会社などの法人は発明者になれない。</li>
+   <li><b class="k">職務発明</b>：従業者等がした発明のうち、使用者等の業務範囲に属し、かつ従業者等の現在または過去の職務に属する発明である（35条1項）。<cite data-ref="law-patent"></cite>
+    <ul>
+     <li>職務発明の権利の帰属：
+      <ul>
+       <li>契約・勤務規則などであらかじめ定めた場合：特許を受ける権利は、<b>発生した時から使用者等に帰属</b>する（35条3項）。</li>
+       <li>あらかじめの定めがない場合：特許を受ける権利は発明者である従業者に帰属する。使用者等は、その特許権について<b>通常実施権</b>（無償で実施できる権利）を持つ（35条1項）。</li>
+      </ul>
+     </li>
+     <li>相当の利益：使用者等に特許を受ける権利を取得させた従業者等は、相当の金銭その他の経済上の利益（相当の利益）を受ける権利を持つ（35条4項）。</li>
+     <li>職務発明でない発明（自由発明）について、あらかじめ使用者等に権利を取得させる定めは<b>無効</b>である（35条2項）。</li>
+    </ul>
+   </li>
+   <li>AI開発での意味：社員がAI関連の発明をした場合の権利の帰属は、<b>職務発明規程</b>の有無で変わる。企業は規程を整え、相当の利益の決め方を定めておく。</li>
+  </ul>
+  <figure class="il" data-fid="f87b757"><svg viewBox="0 0 540 215" role="img" aria-label="職務発明は事前の定めがあれば使用者に原始帰属し従業者は相当の利益を受け、定めがなければ従業者に帰属し使用者は通常実施権を持つことを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="90" width="130" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="85" width="130" height="50" rx="8" fill="#ffd23f"/>
+   <text x="80" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">従業者の</text>
+   <text x="80" y="126" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">職務発明</text>
+   <path d="M145 110 H175 V47 H228"/><path d="M222 42 L228 47 L222 52"/>
+   <path d="M175 110 V172 H228"/><path d="M222 167 L228 172 L222 177"/>
+   <text x="184" y="93" font-size="12" fill="#5d5d5d" stroke="none">事前の定めあり</text>
+   <text x="184" y="139" font-size="12" fill="#5d5d5d" stroke="none">定めなし</text>
+   <rect x="235" y="30" width="150" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="230" y="25" width="150" height="44" rx="8" fill="#fff"/>
+   <text x="305" y="52" text-anchor="middle" font-size="13" fill="#161616" stroke="none">使用者に原始帰属</text>
+   <rect x="235" y="155" width="150" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="230" y="150" width="150" height="44" rx="8" fill="#fff"/>
+   <text x="305" y="177" text-anchor="middle" font-size="13" fill="#161616" stroke="none">従業者に帰属</text>
+   <path d="M380 47 H398"/><path d="M392 42 L398 47 L392 52"/>
+   <path d="M380 172 H398"/><path d="M392 167 L398 172 L392 177"/>
+   <rect x="405" y="25" width="125" height="54" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="400" y="20" width="125" height="54" rx="8" fill="#ffd23f"/>
+   <text x="462.5" y="43" text-anchor="middle" font-size="13" fill="#161616" stroke="none">従業者は</text>
+   <text x="462.5" y="63" text-anchor="middle" font-size="13" fill="#161616" stroke="none">相当の利益</text>
+   <rect x="405" y="150" width="125" height="54" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="400" y="145" width="125" height="54" rx="8" fill="#fff"/>
+   <text x="462.5" y="168" text-anchor="middle" font-size="13" fill="#161616" stroke="none">使用者は</text>
+   <text x="462.5" y="188" text-anchor="middle" font-size="13" fill="#161616" stroke="none">通常実施権</text>
+  </svg><p class="cap"><b></b>事前の定めの有無による職務発明の権利の帰属</p></figure>
+  <aside class="pt2"><ul>
+   <li>「職務発明の権利は常に会社に帰属する」は誤りである。契約・勤務規則などであらかじめ定めた場合に限り、発生時から会社に帰属する。</li>
+   <li>職務発明の要件は「使用者等の業務範囲に属する」と「従業者等の職務に属する」の両方である。業務範囲内でも職務外の発明は職務発明に当たらない。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>使用者等への原始帰属（35条3項）は、2015年の特許法改正（平成27年法律第55号）で導入され、2016年4月1日に施行された。改正前は、特許を受ける権利は必ず発明者に発生し、使用者は承継を受けて取得していた。従業者の権利も「相当の対価」から金銭以外を含む「相当の利益」に改められた。<cite data-ref="law-patent"></cite></li>
+   <li>相当の利益の内容を定める手続：基準の策定時の協議、基準の開示、従業者等からの意見の聴取の状況などを考慮して、不合理でないことが求められる（35条5項）。経済産業大臣はその考慮事項について指針を公表する（35条6項）。<cite data-ref="law-patent"></cite></li>
+   <li>AIは発明者になれない：AI（DABUS）を発明者として記載した国際特許出願の国内手続が却下された事件で、東京地方裁判所は2024年5月16日、「特許法上の発明者は自然人に限られる」として請求を棄却した（令和5年（行ウ）第5001号）。知的財産高等裁判所も2025年1月30日に控訴を棄却した（令和6年（行コ）第10006号）。<cite data-ref="law-dabus-tokyo2024"></cite><cite data-ref="law-dabus-ip2025"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="bulb">
+  <h4><span class="on">3</span>発明・新規性・進歩性</h4>
+  <ul class="bl">
+   <li><b class="k">発明</b>：自然法則を利用した技術的思想の創作のうち高度のものである（2条1項）。
+    <ul>
+     <li>発明に当たらない例：<b>自然法則そのもの</b>（例：万有引力の法則）、人為的な取決め（例：ゲームのルール、計算方法そのもの）、単なる情報の提示である。</li>
+     <li>AIやソフトウェアの場合：ソフトウェアによる情報処理が<b>ハードウェア資源を用いて具体的に実現</b>されていれば、発明に当たる。</li>
+    </ul>
+   </li>
+   <li>特許を受けるための主な要件（29条）：
+    <ul>
+     <li>産業上の利用可能性：産業で利用できる発明であること（29条1項柱書）。</li>
+     <li><b class="k">新規性</b>：出願前に公然知られた発明、公然実施された発明、刊行物に記載されたかインターネットで公開された発明でないこと（29条1項各号）。</li>
+     <li><b class="k">進歩性</b>：その技術分野の通常の知識を持つ者（当業者）が、出願前の技術から容易に発明できたものでないこと（29条2項）。
+      <ul>
+       <li>AI関連発明の進歩性：既存のAIの手法を別の分野に<b>単に適用しただけ</b>の発明や、人が行っていた業務を単にAIに置き換えただけの発明は、進歩性が否定されやすいと考えられる。</li>
+      </ul>
+     </li>
+     <li>要件の趣旨：特許制度は、発明を公開した者に<b>一定期間の独占権</b>を与え、技術の進歩と産業の発達を図る。すでに知られた技術（新規性なし）や、誰でも容易に思い付く技術（進歩性なし）に独占権を与えると、社会の利益を損なうため、これらは特許を受けられない。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f571ed9"><svg viewBox="0 0 540 135" role="img" aria-label="発明であること、産業上の利用可能性、新規性、進歩性の要件を順に満たすと特許を受けられることを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="17" y="30" width="88" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="12" y="25" width="88" height="50" rx="8" fill="#fff"/>
+   <text x="56" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">発明</text>
+   <rect x="122" y="30" width="88" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="117" y="25" width="88" height="50" rx="8" fill="#fff"/>
+   <text x="161" y="46" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">産業上の</text>
+   <text x="161" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">利用可能性</text>
+   <rect x="227" y="30" width="88" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="222" y="25" width="88" height="50" rx="8" fill="#fff"/>
+   <text x="266" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">新規性</text>
+   <rect x="332" y="30" width="88" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="327" y="25" width="88" height="50" rx="8" fill="#fff"/>
+   <text x="371" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">進歩性</text>
+   <rect x="437" y="30" width="91" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="432" y="25" width="91" height="50" rx="8" fill="#ffd23f"/>
+   <text x="477.5" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">特許</text>
+   <path d="M100 50 H115"/><path d="M109 45 L115 50 L109 55"/>
+   <path d="M205 50 H220"/><path d="M214 45 L220 50 L214 55"/>
+   <path d="M310 50 H325"/><path d="M319 45 L325 50 L319 55"/>
+   <path d="M415 50 H430"/><path d="M424 45 L430 50 L424 55"/>
+   <text x="56" y="98" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">2条1項</text>
+   <text x="161" y="98" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">29条1項柱書</text>
+   <text x="266" y="98" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">29条1項</text>
+   <text x="371" y="98" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">29条2項</text>
+   <text x="56" y="118" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">自然法則の利用</text>
+   <text x="161" y="118" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">産業で使える</text>
+   <text x="266" y="118" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">公知でない</text>
+   <text x="371" y="118" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">容易でない</text>
+  </svg><p class="cap"><b></b>特許を受けるための主な要件の確認の順序</p></figure>
+  <aside class="pt2"><ul>
+   <li>新規性と進歩性の違いが問われる。新規性は「同じものがすでにあるか」、進歩性は「既存の技術から容易に考え付くか」である。新規性があっても、進歩性がなければ特許を受けられない。</li>
+   <li>自分で学会発表した発明も、出願前に公開すれば原則として新規性を失う。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>新規性喪失の例外（30条）：特許を受ける権利を持つ者の意に反して公開された場合や、その者の行為に起因して公開された場合は、所定の期間内に出願すれば新規性・進歩性の判断で公開がなかったものとみなされる。意に反する公開の場合、期間は公開から1年以内である（30条1項）。<cite data-ref="law-patent"></cite></li>
+   <li>特許出願では、願書に発明者の氏名を記載し（36条1項2号）、明細書には当業者が実施できる程度に明確かつ十分に発明を記載する（36条4項1号、実施可能要件）。AI関連発明では、学習データと出力の相関関係などの記載が不十分であると、この要件を満たさないとされる場合がある。<cite data-ref="law-patent"></cite><cite data-ref="gl-jpo-ai2019"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="lock">
+  <h4><span class="on">4</span>特許権と営業秘密の違い</h4>
+  <ul class="bl">
+   <li>技術を守る2つの方法：特許として出願して<b>公開</b>する方法と、営業秘密として社内で<b>秘匿</b>する方法がある（営業秘密の要件はl4を参照）。</li>
+   <li>特許権の特徴：
+    <ul>
+     <li>出願から<b>1年6か月</b>で出願の内容が公開される（64条、出願公開）。</li>
+     <li>存続期間は原則として出願から20年である（67条1項）。期間の満了後は<b>誰でも自由に使える</b>。</li>
+     <li>他者が<b>独自に同じ技術を開発しても</b>、その実施を止められる。</li>
+    </ul>
+   </li>
+   <li>営業秘密の特徴：
+    <ul>
+     <li>内容を公開しない。秘密として管理を続ける限り、保護に<b>期間の制限はない</b>。</li>
+     <li>不正な取得・使用・開示を止められるが、他者が独自に開発した場合や<b>リバースエンジニアリング</b>で正当に知った場合は止められない。</li>
+     <li>一度漏えいして<b>公然と知られる</b>と、営業秘密として保護されなくなる。</li>
+    </ul>
+   </li>
+   <li>選び方：製品から<b>容易に解析される技術</b>は特許に向く。外から分からない技術（例：製造条件、学習用データの作り方、学習済みモデルのパラメータ）は営業秘密に向くと考えられる。</li>
+  </ul>
+  <figure class="il" data-fid="fe880f3"><svg viewBox="0 0 540 140" role="img" aria-label="特許権は出願から1年6月で公開され、出願から20年で存続期間が満了することを示す時間軸の図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="45" y="30" width="460" height="28" rx="6" fill="url(#dt)" stroke="none"/>
+   <rect x="40" y="25" width="460" height="28" rx="6" fill="#ffd23f"/>
+   <text x="270" y="44" text-anchor="middle" font-size="13" fill="#161616" stroke="none">存続期間：出願から20年（67条）</text>
+   <path d="M40 80 H500"/>
+   <path d="M40 72 V88"/><path d="M74.5 72 V88"/><path d="M500 72 V88"/>
+   <text x="40" y="106" text-anchor="middle" font-size="13" fill="#161616" stroke="none">出願</text>
+   <text x="68" y="126" font-size="12" fill="#5d5d5d" stroke="none">出願公開（1年6月）</text>
+   <text x="500" y="106" text-anchor="middle" font-size="13" fill="#161616" stroke="none">満了</text>
+   <text x="340" y="126" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">公開後は誰でも内容を読める</text>
+  </svg><p class="cap"><b></b>特許出願から存続期間の満了までの時間軸</p></figure>
+  <figure class="il" data-fid="fe5d1e5"><svg viewBox="0 0 540 270" role="img" aria-label="新しい技術を、左は特許として出願して公開し、右は営業秘密として金庫にしまうように秘匿する。公開の有無、保護の期間、独自開発への効力を同じ位置に並べて比べる" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="273" cy="43" r="15.4" fill="url(#dt)" stroke="none"/>
+<path d="M262.3 52.1 A15.4 15.4 0 1 1 277.7 52.1 V59.8 H262.3 Z" fill="#ffd23f"/>
+<path d="M263.4 64.2 H276.6" stroke-width="2"/>
+<text x="270" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">新しい技術</text>
+<path d="M250 60 L150 96"/>
+<path d="M155.4 90.2 L150 96 L157.8 97"/>
+<path d="M290 60 L390 96"/>
+<path d="M382.2 97 L390 96 L384.6 90.2"/>
+<text x="140" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">特許を出願</text>
+<text x="400" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">営業秘密で秘匿</text>
+<path d="M144 144 Q129.6 136 115.2 144 V178 Q129.6 170 144 178 Q158.4 170 172.8 178 V144 Q158.4 136 144 144 Z" fill="url(#dt)" stroke="none"/>
+<path d="M140 140 Q125.6 132 111.2 140 V174 Q125.6 166 140 174 Z" fill="#fff"/>
+<path d="M140 140 Q154.4 132 168.8 140 V174 Q154.4 166 140 174 Z" fill="#fff"/>
+<path d="M116.2 148 H135 M145 148 H163.8" stroke-width="1.4"/>
+<path d="M116.2 155 H135 M145 155 H163.8" stroke-width="1.4"/>
+<path d="M116.2 162 H135 M145 162 H163.8" stroke-width="1.4"/>
+<rect x="383" y="141" width="44" height="40" rx="3" fill="url(#dt)" stroke="none"/>
+<rect x="378" y="136" width="44" height="40" rx="3" fill="#fff"/>
+<circle cx="400" cy="156" r="9" fill="#ffd23f" stroke-width="2"/>
+<path d="M400 156 L405 151" stroke-width="1.8"/>
+<path d="M383 176 v4 M417 176 v4" stroke-width="2.2"/>
+<path d="M270 104 L270 262" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="140" y="200" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">内容を公開する</text>
+<text x="400" y="200" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">公開しない</text>
+<text x="140" y="222" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">出願から20年で消滅</text>
+<text x="400" y="222" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">管理を続ける限り保護</text>
+<text x="140" y="244" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">独自開発にも効力</text>
+<text x="400" y="244" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">独自開発は止められない</text>
+</svg><p class="cap"><b></b>特許と営業秘密による技術の保護の比較</p></figure>
+  <aside class="pt2"><ul>
+   <li>「営業秘密は特許と同じく存続期間が20年である」は誤りである。営業秘密は、要件を満たす限り期間の制限なく保護される。</li>
+   <li>「営業秘密の保有者は、独自に同じ技術を開発した他社を訴えられる」も誤りである。不正競争防止法は不正な行為を規制するもので、独自開発は不正な行為に当たらない。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>先使用権（79条）：他者の特許出願の時に、その発明の内容を知らずに自ら発明し、すでに国内で実施または実施の準備をしていた者は、その特許権について通常実施権を持つ。技術を営業秘密として秘匿していた企業が、他社の特許権の行使を受けた場合の対抗手段になる。<cite data-ref="law-patent"></cite></li>
+   <li>特許権の存続期間は、審査の遅れなどにより設定登録が「出願から5年」または「審査請求から3年」のいずれか遅い日以後になった場合、延長登録の出願により延長できる（67条2項）。<cite data-ref="law-patent"></cite></li>
+  </ul></aside>
+ </section>
+</div>
+<div data-body="l4">
+ <section class="ob" data-ic="shield">
+  <h4><span class="on">1</span>不正競争防止法による保護と特許権の違い</h4>
+  <ul class="bl">
+   <li>不正競争防止法：事業者間の公正な競争を確保するため、<b>「不正競争」に当たる行為</b>を定めて規制する法律である（1993年制定）。<cite data-ref="law-ucpa"></cite></li>
+   <li>保護の仕組みの違い：
+    <ul>
+     <li>特許権（権利付与型）：特許庁の審査を経て独占権を与える。権利の範囲内なら、誰の実施でも止められる。</li>
+     <li>不正競争防止法（行為規制型）：権利の登録はない。窃取・詐欺などの不正な手段での取得や、不正な目的での使用・開示など、法律が列挙した行為だけを規制する。</li>
+    </ul>
+   </li>
+   <li>不正競争に対する救済：
+    <ul>
+     <li>差止請求（3条）：侵害の停止・予防、侵害行為を組成した物の廃棄などを請求できる。</li>
+     <li>損害賠償請求（4条）：故意または過失による侵害で生じた損害の賠償を請求できる。</li>
+     <li>刑事罰（21条）：営業秘密の不正取得・使用・開示のうち<b>悪質なもの</b>には刑事罰がある。</li>
+    </ul>
+   </li>
+   <li>AIでの意味：特許の要件（新規性・進歩性）を満たさない情報や、<b>公開したくない</b>学習用データ・ノウハウも、要件を満たせば不正競争防止法で保護される。</li>
+  </ul>
+  <figure class="il" data-fid="f217906"><svg viewBox="0 0 540 195" role="img" aria-label="営業秘密などの不正な取得、使用、開示が不正競争に当たり、差止請求、損害賠償、刑事罰の対象になることを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="25" width="120" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="20" width="120" height="40" rx="8" fill="#fff"/>
+   <text x="75" y="45" text-anchor="middle" font-size="13" fill="#161616" stroke="none">不正な取得</text>
+   <rect x="20" y="85" width="120" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="80" width="120" height="40" rx="8" fill="#fff"/>
+   <text x="75" y="105" text-anchor="middle" font-size="13" fill="#161616" stroke="none">不正な使用</text>
+   <rect x="20" y="145" width="120" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="140" width="120" height="40" rx="8" fill="#fff"/>
+   <text x="75" y="165" text-anchor="middle" font-size="13" fill="#161616" stroke="none">不正な開示</text>
+   <path d="M135 40 H165 V100"/><path d="M135 160 H165 V100"/><path d="M135 100 H198"/><path d="M192 95 L198 100 L192 105"/>
+   <rect x="205" y="65" width="140" height="80" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="200" y="60" width="140" height="80" rx="8" fill="#ffd23f"/>
+   <text x="270" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">不正競争</text>
+   <text x="270" y="118" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">（2条1項）</text>
+   <path d="M340 100 H370"/><path d="M370 40 V160"/>
+   <path d="M370 40 H398"/><path d="M392 35 L398 40 L392 45"/>
+   <path d="M370 100 H398"/><path d="M392 95 L398 100 L392 105"/>
+   <path d="M370 160 H398"/><path d="M392 155 L398 160 L392 165"/>
+   <rect x="405" y="25" width="125" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="400" y="20" width="125" height="40" rx="8" fill="#fff"/>
+   <text x="462.5" y="45" text-anchor="middle" font-size="13" fill="#161616" stroke="none">差止請求（3条）</text>
+   <rect x="405" y="85" width="125" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="400" y="80" width="125" height="40" rx="8" fill="#fff"/>
+   <text x="462.5" y="105" text-anchor="middle" font-size="13" fill="#161616" stroke="none">損害賠償（4条）</text>
+   <rect x="405" y="145" width="125" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="400" y="140" width="125" height="40" rx="8" fill="#fff"/>
+   <text x="462.5" y="165" text-anchor="middle" font-size="13" fill="#161616" stroke="none">刑事罰（21条）</text>
+  </svg><p class="cap"><b></b>不正競争防止法が規制する行為と救済の手段</p></figure>
+  <aside class="pt2"><ul>
+   <li>「営業秘密は登録すれば保護される」は誤りである。不正競争防止法には登録制度がなく、要件を満たす情報が不正な行為から保護される。</li>
+   <li>特許権は「独占権」、不正競争防止法は「不正な行為の禁止」である。この性質の違いから、独自開発や正当な解析に対する効力の有無が分かれる。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>営業秘密の侵害罪（21条1項）：不正の利益を得る目的などで営業秘密を不正に取得・使用・開示した者は、10年以下の拘禁刑もしくは2,000万円以下の罰金、またはその両方に処される。日本国外で使用する目的の取得などは、罰金の上限が3,000万円に引き上げられる（21条4項）。<cite data-ref="law-ucpa"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="lock">
+  <h4><span class="on">2</span>営業秘密の三要件</h4>
+  <ul class="bl">
+   <li><b class="k">営業秘密</b>：秘密として管理されている生産方法、販売方法その他の事業活動に有用な技術上または営業上の情報であって、公然と知られていないものである（2条6項）。<cite data-ref="law-ucpa"></cite></li>
+   <li>三要件：
+    <ul>
+     <li>秘密管理性：秘密として管理されていること。保有者の秘密管理の意思が、<b>アクセス制限</b>や「社外秘」の表示などの措置で従業員に明確に示されている必要がある。</li>
+     <li>有用性：事業活動に役立つ技術上または営業上の情報であること。失敗した実験のデータ（<b>ネガティブ・インフォメーション</b>）も含まれうる。脱税などの反社会的な情報は含まれない。</li>
+     <li>非公知性：保有者の管理下以外では<b>一般に入手できない</b>こと。刊行物やウェブで公開された情報は当たらない。</li>
+    </ul>
+   </li>
+   <li>AI開発での例：独自に収集・加工した学習用データセット、学習済みモデルのパラメータ、ハイパーパラメータの調整のノウハウなどが営業秘密になりうる。保護を受けるには、アクセス権限の設定やNDA（秘密保持契約）などで<b>秘密管理性</b>を確保する。</li>
+  </ul>
+  <figure class="il" data-fid="f7bd718"><svg viewBox="0 0 540 260" role="img" aria-label="秘密管理性・有用性・非公知性の3つの円が重なる中心の部分だけが営業秘密になるベン図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="275" cy="89" r="74" fill="url(#dt)" stroke="none"/>
+<circle cx="270" cy="84" r="74" fill="#fff"/>
+<circle cx="233" cy="161" r="74" fill="url(#dt)" stroke="none"/>
+<circle cx="228" cy="156" r="74" fill="#fff"/>
+<circle cx="317" cy="161" r="74" fill="url(#dt)" stroke="none"/>
+<circle cx="312" cy="156" r="74" fill="#fff"/>
+<path d="M270 95.1 A74 74 0 0 1 301.8 150.8 A74 74 0 0 1 238.2 150.8 A74 74 0 0 1 270 95.1 Z" fill="#ffd23f" stroke="none"/>
+<circle cx="270" cy="84" r="74"/>
+<circle cx="228" cy="156" r="74"/>
+<circle cx="312" cy="156" r="74"/>
+<text x="270" y="52" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">秘密管理性</text>
+<text x="270" y="68" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">秘密として管理</text>
+<text x="206" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">有用性</text>
+<text x="200" y="250" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">事業に役立つ</text>
+<text x="334" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">非公知性</text>
+<text x="340" y="250" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">知られていない</text>
+<path d="M400 118 L282 128"/>
+<path d="M288.7 123.8 L282 128 L289.3 131"/>
+<text x="410" y="114" text-anchor="start" font-size="14" font-weight="700" fill="#161616" stroke="none">営業秘密</text>
+<text x="410" y="132" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">3つすべて</text>
+</svg><p class="cap"><b></b>営業秘密の3つの要件</p></figure>
+  <aside class="pt2"><ul>
+   <li>三要件の名称（秘密管理性・有用性・非公知性）を正確に覚える。「新規性」「進歩性」は特許の要件であり、営業秘密の要件ではない。</li>
+   <li>重要な情報でも、誰でも閲覧できる共有フォルダに置いていれば秘密管理性を欠き、営業秘密として保護されない。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>営業秘密の不正競争の類型（2条1項4号〜10号）には、不正取得とその後の使用・開示（4号）、保有者から示された者が不正の利益を得る目的などで使用・開示すること（7号）、不正使用により生じた物の譲渡など（10号）がある。退職者が在職中に示された学習用データを持ち出して競合で使う行為は7号に当たりうる。<cite data-ref="law-ucpa"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="data">
+  <h4><span class="on">3</span>限定提供データの制度</h4>
+  <ul class="bl">
+   <li><b class="k">限定提供データ</b>：業として特定の者に提供する情報として、電磁的方法により相当量蓄積され、管理されている技術上または営業上の情報（営業秘密を除く）である（2条7項）。<cite data-ref="law-ucpa"></cite></li>
+   <li>制度の趣旨：データは複製・提供が容易で、不正に流通すると被害が急速に広がる。一方で、契約した相手に提供するデータは秘密として管理されていないことが多く、<b>営業秘密として保護しにくい</b>。そこで、対価を得て提供される価値あるデータを、不正な取得・使用・開示から保護する。</li>
+   <li>三要件：
+    <ul>
+     <li>限定提供性：業として、<b>特定の者に提供</b>すること（例：会員契約を結んだ事業者にだけ提供する）。</li>
+     <li>相当蓄積性：電磁的方法により<b>相当量が蓄積</b>され、価値を持つこと。</li>
+     <li>電磁的管理性：<b>ID・パスワード</b>などの電磁的な方法で、特定の者に限って提供するよう管理されていること。</li>
+    </ul>
+   </li>
+   <li>保護される例：自動走行用の3次元地図データ、POSシステムで集めた商品別の売上データ、気象データなどを、契約者に提供するサービスである。誰でも無償で利用できるデータ（<b>オープンデータ</b>）と同一のものは対象外である。</li>
+   <li>救済：不正競争に当たる行為に対して、差止請求・損害賠償請求ができる。営業秘密と異なり、<b>刑事罰はない</b>。</li>
+  </ul>
+  <figure class="il" data-fid="fc8af7e"><svg viewBox="0 0 540 210" role="img" aria-label="相当量蓄積したデータをID・パスワードで管理し、契約者だけに提供するという限定提供データの三要件を示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="65" width="150" height="80" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="60" width="150" height="80" rx="8" fill="#ffd23f"/>
+   <text x="90" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">提供者のデータ</text>
+   <text x="90" y="120" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">① 相当蓄積性</text>
+   <path d="M165 100 H223"/><path d="M217 95 L223 100 L217 105"/>
+   <rect x="230" y="80" width="120" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="225" y="75" width="120" height="50" rx="8" fill="#fff"/>
+   <text x="285" y="105" text-anchor="middle" font-size="13" fill="#161616" stroke="none">ID・PW認証</text>
+   <text x="285" y="150" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">② 電磁的管理性</text>
+   <path d="M345 100 H375 V50 H408"/><path d="M402 45 L408 50 L402 55"/>
+   <path d="M375 100 V150 H408"/><path d="M402 145 L408 150 L402 155"/>
+   <rect x="415" y="35" width="115" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="410" y="30" width="115" height="40" rx="8" fill="#fff"/>
+   <text x="467.5" y="55" text-anchor="middle" font-size="13" fill="#161616" stroke="none">契約者A</text>
+   <rect x="415" y="135" width="115" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="410" y="130" width="115" height="40" rx="8" fill="#fff"/>
+   <text x="467.5" y="155" text-anchor="middle" font-size="13" fill="#161616" stroke="none">契約者B</text>
+   <text x="467.5" y="196" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">③ 限定提供性</text>
+  </svg><p class="cap"><b></b>限定提供データの三要件とデータ提供サービスの構成</p></figure>
+  <figure class="il" data-fid="f1eb895"><svg viewBox="0 0 540 145" role="img" aria-label="誰でも利用できるオープンデータ、特定の者に提供する限定提供データ、秘密として管理する営業秘密を管理の程度の順に並べた図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="30" width="160" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="25" width="160" height="56" rx="8" fill="#fff"/>
+   <text x="95" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">オープンデータ</text>
+   <text x="95" y="70" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">誰でも利用できる</text>
+   <rect x="195" y="30" width="160" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="190" y="25" width="160" height="56" rx="8" fill="#ffd23f"/>
+   <text x="270" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">限定提供データ</text>
+   <text x="270" y="70" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">特定の者に提供</text>
+   <rect x="370" y="30" width="160" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="365" y="25" width="160" height="56" rx="8" fill="#fff"/>
+   <text x="445" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">営業秘密</text>
+   <text x="445" y="70" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">秘密として管理</text>
+   <path d="M15 110 H519"/><path d="M513 105 L519 110 L513 115"/>
+   <text x="270" y="134" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">管理・限定の程度が強くなる</text>
+  </svg><p class="cap"><b></b>オープンデータ・限定提供データ・営業秘密の管理の程度</p></figure>
+  <aside class="pt2"><ul>
+   <li>限定提供データの三要件（限定提供性・相当蓄積性・電磁的管理性）と、営業秘密の三要件（秘密管理性・有用性・非公知性）を入れ替えたひっかけに注意する。</li>
+   <li>「限定提供データの不正取得には刑事罰がある」は誤りである。民事上の差止請求・損害賠償請求に限られる。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>限定提供データは、2018年の不正競争防止法改正（2018年5月30日公布）で創設され、2019年7月1日に施行された。経済産業省は要件の考え方を示す「限定提供データに関する指針」を2019年1月に策定した。<cite data-ref="gl-meti-gentei"></cite></li>
+   <li>2023年改正（2024年4月1日施行）で、2条7項の除外部分が「秘密として管理されているものを除く」から「営業秘密を除く」に改められた。秘密として管理されていても営業秘密の他の要件を満たさないデータも、限定提供データとして保護されうるようになった。<cite data-ref="gl-meti-ucpa2023"></cite><cite data-ref="law-ucpa"></cite></li>
+   <li>限定提供データに関する不正競争の類型は2条1項11号〜16号に定められている。取得時に不正な行為の介在を知らなかった者が取引で得た権原の範囲内で開示する行為などは、適用除外とされる（19条1項9号）。<cite data-ref="law-ucpa"></cite></li>
+  </ul></aside>
+ </section>
+</div>
+<div data-body="l5">
+ <section class="ob" data-ic="scale">
+  <h4><span class="on">1</span>AIと独占禁止法の論点</h4>
+  <ul class="bl">
+   <li>独占禁止法（私的独占の禁止及び公正取引の確保に関する法律、1947年制定）：公正かつ自由な競争を促進するため、私的独占、不当な取引制限、不公正な取引方法などを禁止する法律である。運用は<b>公正取引委員会</b>が行う。<cite data-ref="law-antimonopoly"></cite></li>
+   <li>主な規制と要件：
+    <ul>
+     <li>私的独占（2条5項）：他の事業者の事業活動を<b>排除・支配</b>し、一定の取引分野における競争を実質的に制限することである。</li>
+     <li>不当な取引制限（2条6項）：事業者が<b>共同して価格などを決め</b>、競争を実質的に制限することである（カルテル・入札談合）。</li>
+     <li>不公正な取引方法（2条9項・19条）：取引拒絶、抱き合わせ、優越的地位の濫用など、<b>公正な競争を阻害するおそれ</b>がある行為である。</li>
+    </ul>
+   </li>
+   <li><b class="k">競争制限</b>：競争の実質的制限のことであり、市場支配力を形成・維持・強化して、価格や品質などをある程度自由に左右できる状態にすることである。私的独占と不当な取引制限の要件である。</li>
+   <li><b class="k">公正競争阻害性</b>：公正な競争を阻害するおそれのことである。不公正な取引方法の要件であり、競争の実質的制限よりも低い程度で違法になりうる。</li>
+   <li>AI・データに関する主な論点：
+    <ul>
+     <li>データの囲い込み：大量のデータを集めた事業者が、競争者によるデータへの<b>アクセスを不当に拒み</b>、新規参入を難しくする行為は、私的独占や取引拒絶に当たりうる。</li>
+     <li>アルゴリズムによる協調：複数の事業者が同じ価格設定アルゴリズムを使い、価格が同じ水準にそろう問題である。事業者間に<b>意思の連絡</b>があれば不当な取引制限に当たる。各社が独自に判断した結果として価格がそろっただけでは、直ちに違法にはならない。</li>
+     <li>優越的地位の濫用：デジタル・プラットフォーム事業者が、取引先や消費者に対して、利用目的を超えたデータの提供を強いるなど、<b>不当に不利益を与える</b>行為である（2条9項5号）。</li>
+     <li>データやAIの企業結合：データを多く持つ企業どうしの<b>合併・買収</b>が、競争を実質的に制限しないかも審査の対象になる。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="fbae644"><svg viewBox="0 0 540 200" role="img" aria-label="私的独占と不当な取引制限は3条で禁止され競争の実質的制限が要件であり、不公正な取引方法は19条で禁止され公正競争阻害性が要件であることを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="25" y="25" width="170" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="20" width="170" height="44" rx="8" fill="#fff"/>
+   <text x="105" y="47" text-anchor="middle" font-size="13" fill="#161616" stroke="none">私的独占</text>
+   <rect x="25" y="85" width="170" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="80" width="170" height="44" rx="8" fill="#fff"/>
+   <text x="105" y="107" text-anchor="middle" font-size="13" fill="#161616" stroke="none">不当な取引制限</text>
+   <rect x="25" y="145" width="170" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="20" y="140" width="170" height="44" rx="8" fill="#fff"/>
+   <text x="105" y="167" text-anchor="middle" font-size="13" fill="#161616" stroke="none">不公正な取引方法</text>
+   <path d="M190 42 H328"/><path d="M322 37 L328 42 L322 47"/>
+   <path d="M190 102 H328"/><path d="M322 97 L328 102 L322 107"/>
+   <path d="M190 162 H328"/><path d="M322 157 L328 162 L322 167"/>
+   <text x="259" y="34" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">3条で禁止</text>
+   <text x="259" y="154" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">19条で禁止</text>
+   <rect x="335" y="25" width="190" height="104" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="330" y="20" width="190" height="104" rx="8" fill="#ffd23f"/>
+   <text x="425" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">競争の実質的制限</text>
+   <text x="425" y="91" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">（競争制限）</text>
+   <rect x="335" y="145" width="190" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="330" y="140" width="190" height="44" rx="8" fill="#ffd23f"/>
+   <text x="425" y="167" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">公正競争阻害性</text>
+  </svg><p class="cap"><b></b>独占禁止法の3つの主な規制と違法性の要件</p></figure>
+  <figure class="il" data-fid="f629090"><svg viewBox="0 0 540 232" role="img" aria-label="3つの枠。左は大企業がデータを抱えて新規参入者を壁で締め出す。中央はA社とB社の価格の札が同じ額にそろう。右は大きなプラットフォームが下の取引先・消費者に条件を押し付ける" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="13" y="15" width="166" height="214" rx="10" fill="url(#dt)" stroke="none"/>
+<rect x="8" y="10" width="166" height="214" rx="10" fill="#fff"/>
+<text x="91" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">データの囲い込み</text>
+<text x="91" y="210" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">アクセスを拒む</text>
+<rect x="190" y="15" width="166" height="214" rx="10" fill="url(#dt)" stroke="none"/>
+<rect x="185" y="10" width="166" height="214" rx="10" fill="#fff"/>
+<text x="268" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">アルゴリズムによる協調</text>
+<text x="268" y="210" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">意思の連絡の有無</text>
+<rect x="367" y="15" width="166" height="214" rx="10" fill="url(#dt)" stroke="none"/>
+<rect x="362" y="10" width="166" height="214" rx="10" fill="#fff"/>
+<text x="445" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">優越的地位の濫用</text>
+<text x="445" y="210" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">不利益な条件を課す</text>
+<rect x="25" y="83" width="42" height="64" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="20" y="78" width="42" height="64" rx="2" fill="#fff"/>
+<rect x="28" y="86" width="5" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="28" y="100" width="5" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="28" y="114" width="5" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="45" y="86" width="5" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="45" y="100" width="5" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="45" y="114" width="5" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="35" y="130" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<path d="M73 90 V114 A15 6 0 0 0 103 114 V90 Z" fill="url(#dt)" stroke="none"/>
+<path d="M69 86 V110 A15 6 0 0 0 99 110 V86" fill="#ffd23f"/>
+<ellipse cx="84" cy="86" rx="15" ry="6" fill="#ffd23f"/>
+<path d="M69 98 A15 6 0 0 0 99 98" stroke-width="1.8"/>
+<path d="M73 118 V142 A15 6 0 0 0 103 142 V118 Z" fill="url(#dt)" stroke="none"/>
+<path d="M69 114 V138 A15 6 0 0 0 99 138 V114" fill="#ffd23f"/>
+<ellipse cx="84" cy="114" rx="15" ry="6" fill="#ffd23f"/>
+<path d="M69 126 A15 6 0 0 0 99 126" stroke-width="1.8"/>
+<text x="60" y="166" text-anchor="middle" font-size="12" fill="#161616" stroke="none">大量のデータ</text>
+<path d="M112 70 L112 146" stroke-width="4"/>
+<rect x="131" y="105" width="34" height="42" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="126" y="100" width="34" height="42" rx="2" fill="#fff"/>
+<rect x="134" y="108" width="1" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="147" y="108" width="1" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="137" y="130" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="140" y="186" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">新規参入者</text>
+<path d="M140 96 L120 84"/>
+<path d="M127.9 84.5 L120 84 L124.2 90.7"/>
+<path d="M125 60 l10 10 m0 -10 l-10 10" stroke-width="2.6"/>
+<rect x="208" y="67" width="44" height="56" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="203" y="62" width="44" height="56" rx="2" fill="#fff"/>
+<rect x="211" y="70" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="211" y="84" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="229" y="70" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="229" y="84" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="219" y="106" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="294" y="67" width="44" height="56" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="289" y="62" width="44" height="56" rx="2" fill="#fff"/>
+<rect x="297" y="70" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="297" y="84" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="315" y="70" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="315" y="84" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="305" y="106" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="225" y="136" text-anchor="middle" font-size="12" fill="#161616" stroke="none">A社</text>
+<text x="311" y="136" text-anchor="middle" font-size="12" fill="#161616" stroke="none">B社</text>
+<path d="M210 153 H242 L250 164 L242 175 H210 Z" fill="url(#dt)" stroke="none"/>
+<path d="M207 150 H239 L247 161 L239 172 H207 Z" fill="#ffd23f"/>
+<circle cx="238" cy="161" r="2" fill="#161616" stroke="none"/>
+<path d="M296 153 H328 L336 164 L328 175 H296 Z" fill="url(#dt)" stroke="none"/>
+<path d="M293 150 H325 L333 161 L325 172 H293 Z" fill="#ffd23f"/>
+<circle cx="324" cy="161" r="2" fill="#161616" stroke="none"/>
+<text x="223" y="165.5" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">同額</text>
+<text x="309" y="165.5" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">同額</text>
+<rect x="418" y="77.3" width="64" height="39.7" rx="3" fill="url(#dt)" stroke="none"/>
+<rect x="413" y="72.3" width="64" height="39.7" rx="3" fill="#ffd23f"/>
+<rect x="418" y="77.3" width="54" height="29.7" rx="1" fill="#fff" stroke-width="1.6"/>
+<path d="M406 112 H484 L479 118 H411 Z" fill="#fff"/>
+<text x="445" y="62" text-anchor="middle" font-size="12" fill="#161616" stroke="none">プラットフォーム</text>
+<circle cx="403" cy="159.8" r="4.9" fill="url(#dt)" stroke="none"/>
+<path d="M393.9 185 L393.9 175.2 Q393.9 165.4 403 165.4 Q412.1 165.4 412.1 175.2 L412.1 185 Z" fill="url(#dt)" stroke="none"/>
+<path d="M390.9 182 L390.9 172.2 Q390.9 162.4 400 162.4 Q409.1 162.4 409.1 172.2 L409.1 182 Z" fill="#fff"/>
+<circle cx="400" cy="156.8" r="4.9" fill="#fff"/>
+<path d="M445 122 L400 148" stroke-width="1.8"/>
+<path d="M404.3 141.4 L400 148 L407.9 147.6" stroke-width="1.8"/>
+<circle cx="448" cy="159.8" r="4.9" fill="url(#dt)" stroke="none"/>
+<path d="M438.9 185 L438.9 175.2 Q438.9 165.4 448 165.4 Q457.1 165.4 457.1 175.2 L457.1 185 Z" fill="url(#dt)" stroke="none"/>
+<path d="M435.9 182 L435.9 172.2 Q435.9 162.4 445 162.4 Q454.1 162.4 454.1 172.2 L454.1 182 Z" fill="#fff"/>
+<circle cx="445" cy="156.8" r="4.9" fill="#fff"/>
+<path d="M445 122 L445 148" stroke-width="1.8"/>
+<path d="M441.4 141 L445 148 L448.6 141" stroke-width="1.8"/>
+<circle cx="493" cy="159.8" r="4.9" fill="url(#dt)" stroke="none"/>
+<path d="M483.9 185 L483.9 175.2 Q483.9 165.4 493 165.4 Q502.1 165.4 502.1 175.2 L502.1 185 Z" fill="url(#dt)" stroke="none"/>
+<path d="M480.9 182 L480.9 172.2 Q480.9 162.4 490 162.4 Q499.1 162.4 499.1 172.2 L499.1 182 Z" fill="#fff"/>
+<circle cx="490" cy="156.8" r="4.9" fill="#fff"/>
+<path d="M445 122 L490 148" stroke-width="1.8"/>
+<path d="M482.1 147.6 L490 148 L485.7 141.4" stroke-width="1.8"/>
+<text x="445" y="196" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">取引先・消費者</text>
+</svg><p class="cap"><b></b>AI・データをめぐる独占禁止法上の主な問題行為</p></figure>
+  <aside class="pt2"><ul>
+   <li>「競争制限」は私的独占・不当な取引制限の要件、「公正競争阻害性」は不公正な取引方法の要件である。この対応を入れ替えた選択肢に注意する。</li>
+   <li>アルゴリズムを使ったことだけで違法になるわけではない。価格がそろった結果について、事業者間の意思の連絡（合意）があったかが不当な取引制限の判断の中心になる。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>公正取引委員会の競争政策研究センターは、2017年6月6日に「データと競争政策に関する検討会」報告書を公表し、データの収集・利活用に関する独占禁止法上の考え方を整理した。<cite data-ref="jftc2017data"></cite></li>
+   <li>公正取引委員会は、2021年3月31日にデジタル市場における競争政策に関する研究会の報告書「アルゴリズム/AIと競争政策」を公表した。価格設定のアルゴリズムによる協調、ランキングの操作、パーソナライゼーションを主な論点として取り上げている。<cite data-ref="jftc2021algorithm"></cite></li>
+   <li>公正取引委員会は、2019年12月17日に「デジタル・プラットフォーム事業者と個人情報等を提供する消費者との取引における優越的地位の濫用に関する独占禁止法上の考え方」を公表した。「消費者が無料サービスの対価として個人情報等を提供する場合も、『取引』に当たる」としている。<cite data-ref="jftc2019digital"></cite></li>
+   <li>公正取引委員会は、2024年10月2日にディスカッションペーパー「生成AIを巡る競争」を公表した。市場をインフラストラクチャー・モデル・アプリケーションの3層に分け、アクセス制限・他社排除、自社優遇、抱き合わせ、生成AIを用いた並行行為、パートナーシップによる高度専門人材の獲得を論点として挙げた。<cite data-ref="jftc2024generative"></cite></li>
+  </ul></aside>
+ </section>
+</div>
+<div data-body="l6">
+ <section class="ob" data-ic="flow">
+  <h4><span class="on">1</span>AI開発の各フェーズとその趣旨</h4>
+  <ul class="bl">
+   <li><b class="k">AI・データの利用に関する契約ガイドライン</b>：経済産業省が2018年6月に公表した、AI開発とデータ利用の契約の考え方とモデル契約書をまとめた指針である。「データ編」と「AI編」からなる。<cite data-ref="gl-meti-contract2018"></cite></li>
+   <li>AI開発の特性（課題）：学習済みモデルの性能は学習用データセットに依存し、契約を結ぶ時点では、<b>どの程度の性能が出るかが分からない</b>ことが多い。ユーザとベンダの間で、性能の期待や責任の範囲をめぐる紛争が起きやすい。
+    <ul>
+     <li>原因：同じ学習用プログラムを使っても、<b>データの量・質・偏り</b>によって学習済みモデルの性能が変わる。未知のデータに対する出力も、事前に完全には予測できない。</li>
+    </ul>
+   </li>
+   <li>対策（探索的段階型の開発方式）：開発を次の段階に分け、各段階の結果を見て<b>次に進むか中止するか</b>を判断する。
+    <ol class="bl">
+     <li>アセスメント：一定量のデータで、学習済みモデルを作れる<b>可能性を事前に検証</b>する。成果物はレポートなどである。</li>
+     <li><b class="k">PoC</b>（Proof of Concept、概念実証）：学習用データセットを使い、ユーザが望む精度の学習済みモデルを作れるかを検証する。成果物はレポートやパイロット版の学習済みモデルなどである。</li>
+     <li>開発：実際に使う学習済みモデルを作る。成果物は学習済みモデルなどである。</li>
+     <li>追加学習：納品した学習済みモデルに、新たなデータで追加の学習をする。成果物は再利用モデルなどである。</li>
+    </ol>
+    <ul>
+     <li>段階を分ける意味：初期の段階で成果物を確定させず、<b>試行錯誤しながら仕様を固め</b>られる。見込みがないと分かった時点で中止でき、ユーザとベンダの双方の損失を小さくできる。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="fb77c1c"><svg viewBox="0 0 540 200" role="img" aria-label="同じ学習用プログラムでもデータAとデータBで異なるモデルができ、性能は学習するまで分からないことを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="85" width="110" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="80" width="110" height="50" rx="8" fill="#fff"/>
+   <text x="70" y="101" text-anchor="middle" font-size="13" fill="#161616" stroke="none">同じ学習用</text>
+   <text x="70" y="121" text-anchor="middle" font-size="13" fill="#161616" stroke="none">プログラム</text>
+   <rect x="175" y="25" width="100" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="170" y="20" width="100" height="40" rx="8" fill="#fff"/>
+   <text x="220" y="45" text-anchor="middle" font-size="13" fill="#161616" stroke="none">データA</text>
+   <rect x="175" y="155" width="100" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="170" y="150" width="100" height="40" rx="8" fill="#fff"/>
+   <text x="220" y="175" text-anchor="middle" font-size="13" fill="#161616" stroke="none">データB</text>
+   <path d="M270 40 H328"/><path d="M322 35 L328 40 L322 45"/>
+   <path d="M270 170 H328"/><path d="M322 165 L328 170 L322 175"/>
+   <path d="M125 105 H300"/><path d="M300 40 V170"/>
+   <rect x="335" y="25" width="100" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="330" y="20" width="100" height="40" rx="8" fill="#ffd23f"/>
+   <text x="380" y="45" text-anchor="middle" font-size="13" fill="#161616" stroke="none">モデルA</text>
+   <rect x="335" y="155" width="100" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="330" y="150" width="100" height="40" rx="8" fill="#ffd23f"/>
+   <text x="380" y="175" text-anchor="middle" font-size="13" fill="#161616" stroke="none">モデルB</text>
+   <text x="485" y="88" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">性能は</text>
+   <text x="485" y="108" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">学習するまで</text>
+   <text x="485" y="128" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">分からない</text>
+  </svg><p class="cap"><b></b>学習用データで変わる学習済みモデルの性能</p></figure>
+  <aside class="pt2"><ul>
+   <li>4段階の順序（アセスメント → PoC → 開発 → 追加学習）と、各段階の目的・成果物の対応が問われる。PoCは「目的の精度のモデルが作れるかの検証」、アセスメントは「作れる可能性の事前検証」である。</li>
+   <li>探索的段階型を採る理由は「性能が事前に分からないこと」である。「開発費を安くするため」などの理由を選ばない。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>同ガイドラインは、学習済みモデルの特徴として、契約締結時に内容・性能が不明瞭な場合が多いこと、性能が学習用データセットに依存すること、ノウハウの重要性が高いこと、生成物に再利用の価値があることを挙げている。<cite data-ref="gl-meti-contract2018"></cite></li>
+   <li>経済産業省は2025年2月18日に「AIの利用・開発に関する契約チェックリスト」を公表した。生成AIの普及を受け、AIサービスの利用契約や開発契約で確認すべき事項（入力・出力の扱い、個人情報、セキュリティ、規約の改定など）を整理している。<cite data-ref="gl-meti-checklist2025"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="doc">
+  <h4><span class="on">2</span>各フェーズに適した契約</h4>
+  <ul class="bl">
+   <li>各段階のモデル契約（契約ガイドラインAI編）：
+    <ul>
+     <li>アセスメント段階：<b>秘密保持</b>契約（NDA）。データを開示して検討するため、秘密保持を中心に定める。</li>
+     <li>PoC段階：<b>導入検証契約</b>。検証の内容・期間・報告書の扱いを定める。</li>
+     <li>開発段階：<b>ソフトウェア開発契約</b>。</li>
+     <li>追加学習段階：保守運用契約の中で定めるか、学習支援契約や新たな開発契約を結ぶ。</li>
+    </ul>
+   </li>
+   <li><b class="k">請負契約</b>：請負人が仕事の完成を約束し、注文者がその結果に報酬を支払う契約である（民法632条）。完成した成果物に欠陥があれば、請負人は契約不適合責任を負う。<cite data-ref="law-civil"></cite></li>
+   <li><b class="k">準委任契約</b>：法律行為でない事務（作業）を委託する契約である（民法656条）。受任者は、善良な管理者の注意をもって事務を処理する義務（善管注意義務、644条）を負い、仕事の完成義務は負わない。</li>
+   <li>AI開発に適した契約：学習済みモデルの性能は事前に保証できないため、どの段階でも<b>準委任型</b>の契約が親和的であるとされる。仕事の完成を約束する<b>請負型</b>の契約は、AI開発にはなじみにくい。</li>
+   <li><b class="k">精度保証</b>：学習済みモデルが一定の精度を達成することをベンダが保証することである。未知のデータへの精度は事前に保証できないため、ベンダは精度を保証しないことが多い。ユーザは、PoCの結果で精度の見込みを確かめ、目標値を「努力目標」として定めるなどの方法を取る。</li>
+   <li><b class="k">保守契約</b>：納品後の学習済みモデルやシステムの運用・保守を定める契約である。運用中に入力データの傾向が変わると精度が下がるため、精度の監視、追加学習の実施、その費用と成果物の扱いを定めておく。</li>
+  </ul>
+  <figure class="il" data-fid="f83d906"><svg viewBox="0 0 540 200" role="img" aria-label="納品後にデータの傾向が変わって精度が要求水準を下回り、追加学習で回復することを示す概念図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M50 25 V165 H515"/><path d="M45 31 L50 25 L55 31"/><path d="M509 160 L515 165 L509 170"/>
+   <text x="42" y="40" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none">精度</text>
+   <text x="515" y="188" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none">時間</text>
+   <path d="M50 100 H505" stroke="#5d5d5d" stroke-width="2" stroke-dasharray="6 6"/>
+   <text x="505" y="92" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none">要求水準</text>
+   <path d="M60 60 H200 C250 60 290 120 330 135 V65 H480"/>
+   <circle cx="330" cy="65" r="6" fill="#ffd23f"/>
+   <circle cx="60" cy="60" r="6" fill="#fff"/>
+   <text x="60" y="186" text-anchor="middle" font-size="12" fill="#161616" stroke="none">納品</text>
+   <text x="262" y="186" text-anchor="middle" font-size="12" fill="#161616" stroke="none">傾向の変化</text>
+   <text x="345" y="186" text-anchor="middle" font-size="12" fill="#161616" stroke="none">追加学習</text>
+   <text x="230" y="140" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">精度が低下</text>
+  </svg><p class="cap"><b></b>運用中の精度の低下と追加学習による回復（概念図）</p></figure>
+  <aside class="pt2"><ul>
+   <li>「AI開発は成果物を納品するため請負契約が適する」は誤りである。契約ガイドラインは、「性能の不確実性から準委任型が親和的である」としている。</li>
+   <li>請負は「完成」に対して報酬を払い、準委任は「事務の処理」に対して報酬を払う。完成義務の有無が両者を見分ける要点である。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>契約ガイドラインAI編は、「従来型のシステム開発では企画・要件定義段階に準委任、設計・開発段階に請負が親和的であるのに対し、学習済みモデルの生成ではどの段階でも準委任型の契約が親和的である」としている。<cite data-ref="gl-meti-contract2018"></cite></li>
+   <li>2017年の民法改正（平成29年法律第44号、2020年4月1日施行）で、成果に対して報酬を払う準委任（成果完成型）が明文化された（648条の2）。また、請負の瑕疵担保責任は契約不適合責任に改められた。<cite data-ref="law-civil"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="gear">
+  <h4><span class="on">3</span>知的財産の帰属と利用条件</h4>
+  <ul class="bl">
+   <li>AI開発の成果物と用語（契約ガイドラインAI編の定義）：
+    <ul>
+     <li>生データ：ユーザやベンダなどが一次的に取得したデータである。</li>
+     <li>学習用データセット：生データに前処理やラベル付けなどをして、学習に使いやすくした<b>二次的な加工データ</b>である。</li>
+     <li>学習用プログラム：学習用データセットを使って学習を実行するプログラムである。</li>
+     <li>学習済みパラメータ：学習の結果として得られたパラメータ（係数）である。</li>
+     <li>推論プログラム：学習済みパラメータを組み込み、入力に対して結果を出力するプログラムである。</li>
+     <li>学習済みモデル：<b>学習済みパラメータを組み込んだ推論プログラム</b>である。</li>
+    </ul>
+   </li>
+   <li>権利の帰属の考え方：
+    <ul>
+     <li>知的財産権の対象になるもの（例：プログラムの著作物、発明）：<b>法律上の原則</b>で最初の権利者が決まる。契約で、権利の帰属と利用条件を定める。</li>
+     <li>知的財産権の対象になりにくいもの（例：学習済みパラメータ、ノウハウ）：法律上の明確な利用のルールがなく、事実上アクセスできる者が自由に使えてしまう。契約で<b>利用条件を直接定める</b>。</li>
+    </ul>
+   </li>
+   <li>利用条件で調整する：権利の帰属だけを争うと交渉がまとまりにくい。利用の目的・期間・地域、独占か非独占か、第三者への提供の可否などの<b>利用条件を細かく定めて</b>、双方の利益を調整する。
+    <ul>
+     <li>ベンダに帰属させる例：ユーザには自社事業での利用を許し、ベンダには競合他社への提供を制限する。</li>
+     <li>ユーザに帰属させる例：ベンダには、他の開発に生かすための一定の利用を許す。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="fa84e00"><svg viewBox="0 0 540 215" role="img" aria-label="生データから学習用データセットを作り、学習用プログラムで学習して学習済みパラメータを得て、推論プログラムに組み込んだものが学習済みモデルであることを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="30" width="100" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="25" width="100" height="44" rx="8" fill="#fff"/>
+   <text x="65" y="52" text-anchor="middle" font-size="13" fill="#161616" stroke="none">生データ</text>
+   <rect x="155" y="30" width="150" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="150" y="25" width="150" height="44" rx="8" fill="#fff"/>
+   <text x="225" y="52" text-anchor="middle" font-size="13" fill="#161616" stroke="none">学習用データセット</text>
+   <rect x="365" y="30" width="165" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="360" y="25" width="165" height="44" rx="8" fill="#fff"/>
+   <text x="442.5" y="52" text-anchor="middle" font-size="13" fill="#161616" stroke="none">学習済みパラメータ</text>
+   <path d="M115 47 H148"/><path d="M142 42 L148 47 L142 52"/>
+   <path d="M300 47 H358"/><path d="M352 42 L358 47 L352 52"/>
+   <text x="347" y="88" font-size="12" fill="#5d5d5d" stroke="none">学習</text>
+   <rect x="65" y="115" width="170" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="60" y="110" width="170" height="44" rx="8" fill="#fff"/>
+   <text x="145" y="137" text-anchor="middle" font-size="13" fill="#161616" stroke="none">学習用プログラム</text>
+   <path d="M145 110 V90 H329 V53"/><path d="M324 59 L329 53 L334 59"/>
+   <path d="M442 69 V108"/><path d="M437 102 L442 108 L447 102"/>
+   <rect x="255" y="115" width="275" height="90" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="250" y="110" width="275" height="90" rx="8" fill="#ffd23f"/>
+   <text x="387.5" y="137" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">学習済みモデル</text>
+   <rect x="265" y="152" width="245" height="36" rx="6" fill="#fff"/>
+   <text x="387.5" y="175" text-anchor="middle" font-size="12" fill="#161616" stroke="none">推論プログラム＋学習済みパラメータ</text>
+  </svg><p class="cap"><b></b>AI開発の主な成果物とその関係</p></figure>
+  <figure class="il" data-fid="fac27fc"><svg viewBox="0 0 540 215" role="img" aria-label="2つの枠。例1はベンダが成果物の権利を持ち、ユーザに条件付きで利用を許諾する。例2はユーザが権利を持ち、ベンダに条件付きで許諾する" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="15" y="15" width="250" height="196" rx="10" fill="url(#dt)" stroke="none"/>
+<rect x="10" y="10" width="250" height="196" rx="10" fill="#fff"/>
+<text x="135" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">例1：ベンダに帰属</text>
+<rect x="45" y="83" width="44" height="54" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="40" y="78" width="44" height="54" rx="2" fill="#fff"/>
+<rect x="48" y="86" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="48" y="100" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="66" y="86" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="66" y="100" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="56" y="120" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="62" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">ベンダ</text>
+<text x="62" y="170" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">権利者</text>
+<path d="M88 62 H107 L116 71 V98 H88 Z" fill="url(#dt)" stroke="none"/>
+<path d="M84 58 H103 L112 67 V94 H84 Z" fill="#ffd23f"/>
+<path d="M103 58 V67 H112" stroke-width="1.8"/>
+<path d="M91 74 H105" stroke-width="1.8"/>
+<path d="M91 82 H105" stroke-width="1.8"/>
+<path d="M91 90 H99" stroke-width="1.8"/>
+<circle cx="213" cy="95.4" r="7.7" fill="url(#dt)" stroke="none"/>
+<path d="M198.7 135 L198.7 119.6 Q198.7 104.2 213 104.2 Q227.3 104.2 227.3 119.6 L227.3 135 Z" fill="url(#dt)" stroke="none"/>
+<path d="M195.7 132 L195.7 116.6 Q195.7 101.2 210 101.2 Q224.3 101.2 224.3 116.6 L224.3 132 Z" fill="#fff"/>
+<circle cx="210" cy="92.4" r="7.7" fill="#fff"/>
+<text x="210" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">ユーザ</text>
+<text x="210" y="170" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">利用者</text>
+<path d="M118 108 L182 108" stroke-dasharray="6 5"/>
+<path d="M175 111.6 L182 108 L175 104.4"/>
+<text x="148" y="126" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">条件付きで許諾</text>
+<text x="135" y="194" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">例：自社事業での利用</text>
+<rect x="280" y="15" width="250" height="196" rx="10" fill="url(#dt)" stroke="none"/>
+<rect x="275" y="10" width="250" height="196" rx="10" fill="#fff"/>
+<text x="400" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">例2：ユーザに帰属</text>
+<circle cx="330" cy="95.4" r="7.7" fill="url(#dt)" stroke="none"/>
+<path d="M315.7 135 L315.7 119.6 Q315.7 104.2 330 104.2 Q344.3 104.2 344.3 119.6 L344.3 135 Z" fill="url(#dt)" stroke="none"/>
+<path d="M312.7 132 L312.7 116.6 Q312.7 101.2 327 101.2 Q341.3 101.2 341.3 116.6 L341.3 132 Z" fill="#fff"/>
+<circle cx="327" cy="92.4" r="7.7" fill="#fff"/>
+<text x="327" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">ユーザ</text>
+<text x="327" y="170" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">権利者</text>
+<path d="M353 62 H372 L381 71 V98 H353 Z" fill="url(#dt)" stroke="none"/>
+<path d="M349 58 H368 L377 67 V94 H349 Z" fill="#ffd23f"/>
+<path d="M368 58 V67 H377" stroke-width="1.8"/>
+<path d="M356 74 H370" stroke-width="1.8"/>
+<path d="M356 82 H370" stroke-width="1.8"/>
+<path d="M356 90 H364" stroke-width="1.8"/>
+<rect x="458" y="83" width="44" height="54" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="453" y="78" width="44" height="54" rx="2" fill="#fff"/>
+<rect x="461" y="86" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="461" y="100" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="479" y="86" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="479" y="100" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="469" y="120" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="475" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">ベンダ</text>
+<text x="475" y="170" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">利用者</text>
+<path d="M383 108 L447 108" stroke-dasharray="6 5"/>
+<path d="M440 111.6 L447 108 L440 104.4"/>
+<text x="413" y="126" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">条件付きで許諾</text>
+<text x="400" y="194" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">例：他の開発への一定の利用</text>
+</svg><p class="cap"><b></b>成果物の権利の帰属と条件付きの利用許諾</p></figure>
+  <aside class="pt2"><ul>
+   <li>「学習済みモデル＝推論プログラム＋学習済みパラメータ」の関係が問われる。学習用プログラムは学習を実行するものであり、学習済みモデルとは別物である。</li>
+   <li>契約ガイドラインは、権利の帰属を決めるだけでなく、利用条件を細かく定めることを勧めている。「帰属さえ決めれば十分」とする選択肢は誤りである。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>契約ガイドラインAI編は、学習済みモデルから派生するものとして、追加学習で得た新たな学習済みパラメータを組み込んだ「再利用モデル」と、既存のモデルの入出力を学習用データとして新たに生成した「蒸留モデル」を定義している。派生モデルの扱いも契約で定める対象になる。<cite data-ref="gl-meti-contract2018"></cite></li>
+   <li>ユーザが提供したデータでベンダが作った学習用データセットや学習済みモデルを、ベンダが他の顧客向けの開発に使えるかは、双方の利害が対立しやすい論点である。ガイドラインは、目的・期間・地域・独占性・第三者提供の可否などの利用条件で調整する方法を示している。<cite data-ref="gl-meti-contract2018"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="lock">
+  <h4><span class="on">4</span>秘密保持契約（NDA）の基本</h4>
+  <ul class="bl">
+   <li><b class="k">NDA</b>（Non-Disclosure Agreement、秘密保持契約）：取引の検討や実施のために開示した秘密情報を、相手方が目的外に使わず、第三者に漏らさないことを約束する契約である。</li>
+   <li>AI開発での役割：アセスメント段階では、ユーザがベンダにデータを渡して開発の可能性を検討する。本契約を結ぶ前にデータを開示するため、<b>まずNDAを結ぶ</b>。</li>
+   <li>主な条項：
+    <ul>
+     <li>秘密情報の定義：どの情報が秘密情報に当たるかを定める。公知の情報、受領前から持っていた情報、独自に開発した情報などは<b>除外</b>することが多い。</li>
+     <li>目的外使用の禁止：<b>開示の目的</b>（例：AI開発の可能性の検討）以外に秘密情報を使うことを禁止する。</li>
+     <li>第三者への開示の禁止：<b>相手方の承諾なく</b>第三者に開示することを禁止する。開示できる者（役員・従業員・委託先など）と、その者への義務の課し方を定める。</li>
+     <li>返還・廃棄：契約の終了時や開示者の求めがあった時に、秘密情報を<b>返還または廃棄</b>する。</li>
+     <li>有効期間：契約の期間と、<b>終了後も秘密保持義務が続く期間</b>を定める。</li>
+    </ul>
+   </li>
+   <li>NDAと営業秘密の関係：NDAで秘密として扱うことを約束し、開示する情報を特定することは、営業秘密の要件である<b>秘密管理性</b>を満たすための手段にもなる。</li>
+   <li>個人情報を含むデータの開示：NDAを結んでも、個人データを相手方に提供することは個人情報保護法上の第三者提供や委託に当たる。<b>NDAとは別に</b>、個人情報保護法の規律を満たす必要がある。</li>
+  </ul>
+  <figure class="il" data-fid="fdb5b9c"><svg viewBox="0 0 540 235" role="img" aria-label="秘密保持契約の主な条項として、秘密情報の定義、目的外使用の禁止、第三者への開示の禁止、返還と廃棄、有効期間を示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M25 25 H195 L225 55 V220 H25 Z" fill="url(#dt)" stroke="none"/>
+   <path d="M20 20 H190 L220 50 V215 H20 Z" fill="#fff"/>
+   <path d="M190 20 V50 H220"/>
+   <text x="105" y="48" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">秘密保持契約</text>
+   <path d="M40 80 H200" stroke="#5d5d5d" stroke-width="2"/>
+   <path d="M40 102 H200" stroke="#5d5d5d" stroke-width="2"/>
+   <path d="M40 124 H200" stroke="#5d5d5d" stroke-width="2"/>
+   <path d="M40 146 H200" stroke="#5d5d5d" stroke-width="2"/>
+   <path d="M40 168 H200" stroke="#5d5d5d" stroke-width="2"/>
+   <path d="M40 190 H160" stroke="#5d5d5d" stroke-width="2"/>
+   <rect x="265" y="25" width="265" height="32" rx="6" fill="url(#dt)" stroke="none"/>
+   <rect x="260" y="20" width="265" height="32" rx="6" fill="#fff"/>
+   <text x="392.5" y="41" text-anchor="middle" font-size="13" fill="#161616" stroke="none">秘密情報の定義</text>
+   <rect x="265" y="67" width="265" height="32" rx="6" fill="url(#dt)" stroke="none"/>
+   <rect x="260" y="62" width="265" height="32" rx="6" fill="#ffd23f"/>
+   <text x="392.5" y="83" text-anchor="middle" font-size="13" fill="#161616" stroke="none">目的外使用の禁止</text>
+   <rect x="265" y="109" width="265" height="32" rx="6" fill="url(#dt)" stroke="none"/>
+   <rect x="260" y="104" width="265" height="32" rx="6" fill="#fff"/>
+   <text x="392.5" y="125" text-anchor="middle" font-size="13" fill="#161616" stroke="none">第三者への開示の禁止</text>
+   <rect x="265" y="151" width="265" height="32" rx="6" fill="url(#dt)" stroke="none"/>
+   <rect x="260" y="146" width="265" height="32" rx="6" fill="#fff"/>
+   <text x="392.5" y="167" text-anchor="middle" font-size="13" fill="#161616" stroke="none">返還・廃棄</text>
+   <rect x="265" y="193" width="265" height="32" rx="6" fill="url(#dt)" stroke="none"/>
+   <rect x="260" y="188" width="265" height="32" rx="6" fill="#fff"/>
+   <text x="392.5" y="209" text-anchor="middle" font-size="13" fill="#161616" stroke="none">有効期間</text>
+   <path d="M228 78 H258"/><path d="M228 120 H258"/><path d="M228 162 H258"/><path d="M228 204 H258"/>
+   <path d="M210 36 H258"/>
+  </svg><p class="cap"><b></b>秘密保持契約（NDA）の主な条項</p></figure>
+  <aside class="pt2"><ul>
+   <li>NDAを結ぶ時期は、探索的段階型ではアセスメント段階（データを初めて開示する前）である。</li>
+   <li>「NDAを結べば個人データを同意なく渡せる」は誤りである。NDAは当事者間の約束であり、個人情報保護法上の義務を免除しない。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>契約ガイドラインAI編は、アセスメント段階のモデル契約書として秘密保持契約書を、PoC段階のモデル契約書として導入検証契約書を、開発段階のモデル契約書としてソフトウェア開発契約書を示している。<cite data-ref="gl-meti-contract2018"></cite></li>
+  </ul></aside>
+ </section>
+</div>
+<div data-body="l7">
+ <section class="ob" data-ic="globe">
+  <h4><span class="on">1</span>SaaS型の特殊性</h4>
+  <ul class="bl">
+   <li><b class="k">SaaS</b>（Software as a Service）：提供者がサーバ上でソフトウェアを動かし、利用者がインターネット経由でその機能を使う提供形態である。AIサービスでは、提供者の学習済みモデルに利用者がデータを入力し、出力を受け取る。</li>
+   <li>開発型との違い：
+    <ul>
+     <li>相手方の数：開発型は、ユーザとベンダが<b>1対1</b>で個別に契約を交渉する。SaaS型は、1つのサービスを<b>多数の利用者</b>に提供する。</li>
+     <li>契約の形：SaaS型では、提供者が定めた<b class="k">利用規約</b>に利用者が同意する形が一般的であり、個別の交渉の余地が小さい。</li>
+     <li>成果物：開発型では学習済みモデルなどを納品する。SaaS型では学習済みモデルは<b>提供者の手元に残り</b>、利用者は機能を使う権利を得る。</li>
+     <li>変更：SaaS型では、提供者がモデルや機能を全利用者に対して<b>一律に更新</b>する。利用者の業務に影響する変更も起こりうる。</li>
+    </ul>
+   </li>
+   <li>SaaS型に特有の課題：
+    <ul>
+     <li>入力データの扱い：利用者が入力したデータ（顧客情報や社内の機密情報など）が、提供者のサーバに送られる。提供者がそのデータを<b>サービス改善のための学習</b>に使うかどうかが問題になる。</li>
+     <li>出力の扱い：AIの出力の権利の帰属、利用できる範囲、出力が<b>第三者の権利を侵害した場合の責任</b>が問題になる。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="fa2118e"><svg viewBox="0 0 540 220" role="img" aria-label="利用者が入力データを提供者のサーバのAIモデルに送り出力を受け取り、入力データがサービス改善の学習に二次利用されうることを示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="20" y="70" width="150" height="70" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="65" width="150" height="70" rx="8" fill="#fff"/>
+   <text x="90" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">利用者</text>
+   <text x="90" y="117" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">（ユーザ企業）</text>
+   <rect x="275" y="20" width="255" height="190" rx="10" fill="url(#dt)" stroke="none"/>
+   <rect x="270" y="15" width="255" height="190" rx="10" fill="#fff"/>
+   <text x="397.5" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">提供者のサーバ</text>
+   <rect x="320" y="60" width="155" height="50" rx="8" fill="#ffd23f"/>
+   <text x="397.5" y="90" text-anchor="middle" font-size="13" fill="#161616" stroke="none">AIモデル</text>
+   <rect x="320" y="145" width="155" height="40" rx="8" fill="#fff"/>
+   <text x="397.5" y="170" text-anchor="middle" font-size="13" fill="#161616" stroke="none">サービス改善の学習</text>
+   <path d="M165 78 H318"/><path d="M312 73 L318 78 L312 83"/>
+   <text x="217" y="70" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">入力データ</text>
+   <path d="M318 100 H167"/><path d="M173 95 L167 100 L173 105"/>
+   <text x="217" y="118" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">出力</text>
+   <path d="M397.5 110 V143" stroke-dasharray="5 5"/><path d="M392.5 137 L397.5 143 L402.5 137"/>
+   <text x="410" y="131" font-size="12" fill="#5d5d5d" stroke="none">二次利用</text>
+  </svg><p class="cap"><b></b>SaaS型AIサービスの利用者・提供者・データの関係</p></figure>
+  <figure class="il" data-fid="f8b7f7e"><svg viewBox="0 0 540 225" role="img" aria-label="左の開発型では、ベンダとユーザが1通の契約書を挟んで1対1で向き合う。右のSaaS型では、雲で表した提供者から多数の利用者へ線が伸びる" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="15" y="15" width="250" height="206" rx="10" fill="url(#dt)" stroke="none"/>
+<rect x="10" y="10" width="250" height="206" rx="10" fill="#fff"/>
+<text x="135" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">開発型</text>
+<rect x="280" y="15" width="250" height="206" rx="10" fill="url(#dt)" stroke="none"/>
+<rect x="275" y="10" width="250" height="206" rx="10" fill="#fff"/>
+<text x="400" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">SaaS型</text>
+<rect x="41" y="77" width="48" height="58" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="36" y="72" width="48" height="58" rx="2" fill="#fff"/>
+<rect x="44" y="80" width="8" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="44" y="94" width="8" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="64" y="80" width="8" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="64" y="94" width="8" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="54" y="118" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="60" y="150" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">ベンダ</text>
+<rect x="191" y="77" width="48" height="58" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="186" y="72" width="48" height="58" rx="2" fill="#fff"/>
+<rect x="194" y="80" width="8" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="194" y="94" width="8" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="214" y="80" width="8" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="214" y="94" width="8" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="204" y="118" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="210" y="150" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">ユーザ</text>
+<path d="M122 76 H147 L156 85 V120 H122 Z" fill="url(#dt)" stroke="none"/>
+<path d="M118 72 H143 L152 81 V116 H118 Z" fill="#fff"/>
+<path d="M143 72 V81 H152" stroke-width="1.8"/>
+<path d="M125 88 H145" stroke-width="1.8"/>
+<path d="M125 96 H145" stroke-width="1.8"/>
+<path d="M125 104 H139" stroke-width="1.8"/>
+<path d="M94 104 L114 104"/>
+<path d="M107 107.6 L114 104 L107 100.4"/>
+<path d="M101 100.4 L94 104 L101 107.6"/>
+<path d="M158 104 L178 104"/>
+<path d="M171 107.6 L178 104 L171 100.4"/>
+<path d="M165 100.4 L158 104 L165 107.6"/>
+<text x="135" y="180" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">1対1で個別に交渉</text>
+<text x="135" y="198" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">成果物を納品</text>
+<path d="M372 90.8 C358.2 90.8 358.2 71.5 372 71.5 C373.1 56.1 394 52.2 402.2 63.2 C410.5 49.5 435.2 53.9 435.2 70.4 C451.8 70.4 451.8 90.8 438 90.8 Z" fill="url(#dt)" stroke="none"/>
+<path d="M367 85.8 C353.2 85.8 353.2 66.5 367 66.5 C368.1 51.1 389 47.2 397.2 58.2 C405.5 44.5 430.2 48.9 430.2 65.4 C446.8 65.4 446.8 85.8 433 85.8 Z" fill="#ffd23f"/>
+<text x="400" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">提供者</text>
+<path d="M400 92 L313 138" stroke-width="1.8"/>
+<circle cx="316" cy="150.2" r="5.6" fill="url(#dt)" stroke="none"/>
+<path d="M305.6 179 L305.6 167.8 Q305.6 156.6 316 156.6 Q326.4 156.6 326.4 167.8 L326.4 179 Z" fill="url(#dt)" stroke="none"/>
+<path d="M302.6 176 L302.6 164.8 Q302.6 153.6 313 153.6 Q323.4 153.6 323.4 164.8 L323.4 176 Z" fill="#fff"/>
+<circle cx="313" cy="147.2" r="5.6" fill="#fff"/>
+<path d="M400 92 L371 138" stroke-width="1.8"/>
+<circle cx="374" cy="150.2" r="5.6" fill="url(#dt)" stroke="none"/>
+<path d="M363.6 179 L363.6 167.8 Q363.6 156.6 374 156.6 Q384.4 156.6 384.4 167.8 L384.4 179 Z" fill="url(#dt)" stroke="none"/>
+<path d="M360.6 176 L360.6 164.8 Q360.6 153.6 371 153.6 Q381.4 153.6 381.4 164.8 L381.4 176 Z" fill="#fff"/>
+<circle cx="371" cy="147.2" r="5.6" fill="#fff"/>
+<path d="M400 92 L429 138" stroke-width="1.8"/>
+<circle cx="432" cy="150.2" r="5.6" fill="url(#dt)" stroke="none"/>
+<path d="M421.6 179 L421.6 167.8 Q421.6 156.6 432 156.6 Q442.4 156.6 442.4 167.8 L442.4 179 Z" fill="url(#dt)" stroke="none"/>
+<path d="M418.6 176 L418.6 164.8 Q418.6 153.6 429 153.6 Q439.4 153.6 439.4 164.8 L439.4 176 Z" fill="#fff"/>
+<circle cx="429" cy="147.2" r="5.6" fill="#fff"/>
+<path d="M400 92 L487 138" stroke-width="1.8"/>
+<circle cx="490" cy="150.2" r="5.6" fill="url(#dt)" stroke="none"/>
+<path d="M479.6 179 L479.6 167.8 Q479.6 156.6 490 156.6 Q500.4 156.6 500.4 167.8 L500.4 179 Z" fill="url(#dt)" stroke="none"/>
+<path d="M476.6 176 L476.6 164.8 Q476.6 153.6 487 153.6 Q497.4 153.6 497.4 164.8 L497.4 176 Z" fill="#fff"/>
+<circle cx="487" cy="147.2" r="5.6" fill="#fff"/>
+<text x="400" y="198" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">1対多で共通の利用規約</text>
+</svg><p class="cap"><b></b>開発型の1対1の契約とSaaS型の1対多の契約の比較</p></figure>
+  <aside class="pt2"><ul>
+   <li>SaaS型の特殊性として「1対多」「利用規約による画一的な契約」「成果物は納品されない」「入力データが提供者側に渡る」の4点を押さえる。</li>
+   <li>SaaS型で利用者が得るのは、学習済みモデルの権利ではなく、サービスを利用する権利である。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>定型約款（民法548条の2）：特定の者が不特定多数の者を相手に行う画一的な取引（定型取引）で使う契約条項の総体である。定型取引を行う合意をし、定型約款を契約の内容とする旨の合意または表示があれば、個別の条項にも合意したものとみなされる。相手方の利益を一方的に害する条項は、合意しなかったものとみなされる（548条の2第2項）。2017年の民法改正で新設され、2020年4月1日に施行された。<cite data-ref="law-civil"></cite></li>
+   <li>契約ガイドラインAI編は、契約の類型として、開発型と並んで、AI技術を利用したサービスを提供する「サービス利用」型を想定している。<cite data-ref="gl-meti-contract2018"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="doc">
+  <h4><span class="on">2</span>SaaS型の契約条項</h4>
+  <ul class="bl">
+   <li>保守・サービスレベル：
+    <ul>
+     <li>SLA（Service Level Agreement、サービスレベル合意）：<b>稼働率</b>、障害時の復旧時間、問い合わせへの対応時間などの水準を定める。水準を下回った場合の利用料の減額などを定めることもある。</li>
+     <li>保守と仕様の変更：提供者がモデルを更新すると、出力の傾向が変わることがある。<b>変更の事前通知</b>の有無や、旧バージョンの提供期間を確認する。</li>
+     <li>利用規約の変更：提供者が利用規約を<b>一方的に変更</b>できる条項が置かれることが多い。変更の手続と通知の方法を確認する。</li>
+    </ul>
+   </li>
+   <li>知的財産とデータ：
+    <ul>
+     <li><b class="k">データ利用権</b>：入力データや利用の記録を、誰がどの範囲で利用できるかの権限である。提供者が入力データをサービス改善の学習などに二次利用できるか、利用者が二次利用を拒否できるか（オプトアウト）を定める。</li>
+     <li>出力の権利：出力の権利を利用者に帰属させるか、利用者がどの範囲で出力を利用できるか（<b>商用利用の可否</b>など）を定める。</li>
+     <li>学習済みモデルの権利：SaaS型では学習済みモデルの権利は<b>提供者に残る</b>のが一般的である。利用者のデータで追加学習した部分の扱いを確認する。</li>
+    </ul>
+   </li>
+   <li><b class="k">精度保証</b>と免責：AIの出力は統計的な推定であり、提供者は出力の正確性を保証しないとする条項が多い。出力を業務に使うかどうかは、利用者が判断し、その結果に責任を負う前提になる。</li>
+   <li>個人情報：利用者が個人データを入力する場合、提供者への提供は第三者提供または委託に当たりうる。提供者が入力データを自らの目的（サービス改善の学習など）に使う場合は、<b>委託の範囲を超える</b>ため、委託として整理できなくなる。</li>
+  </ul>
+  <figure class="il" data-fid="f512dab"><svg viewBox="0 0 540 225" role="img" aria-label="SaaS利用規約で確認する条項として、稼働率、保守と仕様の変更、規約の変更、入力データの利用、出力の権利、精度保証と免責を示す図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M200 100 L175 40"/><path d="M200 115 H175"/><path d="M200 130 L175 190"/>
+   <path d="M340 100 L365 40"/><path d="M340 115 H365"/><path d="M340 130 L365 190"/>
+   <rect x="205" y="95" width="140" height="50" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="200" y="90" width="140" height="50" rx="8" fill="#ffd23f"/>
+   <text x="270" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">SaaS利用規約</text>
+   <rect x="20" y="25" width="160" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="20" width="160" height="40" rx="8" fill="#fff"/>
+   <text x="95" y="45" text-anchor="middle" font-size="13" fill="#161616" stroke="none">稼働率（SLA）</text>
+   <rect x="20" y="100" width="160" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="95" width="160" height="40" rx="8" fill="#fff"/>
+   <text x="95" y="120" text-anchor="middle" font-size="13" fill="#161616" stroke="none">保守・仕様の変更</text>
+   <rect x="20" y="175" width="160" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="15" y="170" width="160" height="40" rx="8" fill="#fff"/>
+   <text x="95" y="195" text-anchor="middle" font-size="13" fill="#161616" stroke="none">規約の変更</text>
+   <rect x="370" y="25" width="160" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="365" y="20" width="160" height="40" rx="8" fill="#fff"/>
+   <text x="445" y="45" text-anchor="middle" font-size="13" fill="#161616" stroke="none">入力データの利用</text>
+   <rect x="370" y="100" width="160" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="365" y="95" width="160" height="40" rx="8" fill="#fff"/>
+   <text x="445" y="120" text-anchor="middle" font-size="13" fill="#161616" stroke="none">出力の権利</text>
+   <rect x="370" y="175" width="160" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+   <rect x="365" y="170" width="160" height="40" rx="8" fill="#fff"/>
+   <text x="445" y="195" text-anchor="middle" font-size="13" fill="#161616" stroke="none">精度保証・免責</text>
+  </svg><p class="cap"><b></b>SaaS型の利用規約で確認する主な条項</p></figure>
+  <aside class="pt2"><ul>
+   <li>「SaaS型では、入力データは常に利用者だけが使える」は誤りである。利用規約で、提供者がサービス改善などに利用できると定められていることがあり、データ利用権の条項を確認する。</li>
+   <li>「提供者は出力の精度を保証する義務を負う」も誤りである。精度保証は契約で定めるものであり、SaaS型では保証しない旨の条項が一般的である。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>定型約款の変更（民法548条の4）：変更が相手方の一般の利益に適合する場合、または契約の目的に反せず、変更の必要性・内容の相当性などに照らして合理的な場合に、個別の合意なく変更できる。変更の効力発生時期を定め、インターネットなどで周知しなければならない。<cite data-ref="law-civil"></cite></li>
+   <li>契約ガイドラインAI編は、「学習済みモデルを利用したサービスは本質的に統計的な事業支援であることが多く、出力結果の採否は基本的にユーザの判断に委ねられる」としている。<cite data-ref="gl-meti-contract2018"></cite></li>
+   <li>「AIの利用・開発に関する契約チェックリスト」（2025年2月）は、AIサービスの利用時に、入力データが提供者に学習目的で利用されるか、出力の利用条件、規約の改定などを確認するよう整理している。<cite data-ref="gl-meti-checklist2025"></cite></li>
+  </ul></aside>
+ </section>
+</div>

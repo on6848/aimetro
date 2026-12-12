@@ -1,0 +1,731 @@
+[
+ {
+  "ja": "アラン・チューリング",
+  "img": "img/people/alan-turing.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg",
+  "author": "Possibly Arthur Reginald Chaffin",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": null,
+  "crop": true
+ },
+ {
+  "ja": "アロン・ハレヴィ",
+  "img": "img/people/alon-halevy.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Alon_Halevy_during_keynote_at_AKBC_2026.jpg",
+  "author": "Denny",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2026,
+  "crop": true
+ },
+ {
+  "ja": "アンドリュー・ン",
+  "img": "img/people/andrew-ng.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Andrew_Ng_at_TechCrunch_Disrupt_SF_2017.jpg",
+  "author": "TechCrunch",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2017,
+  "crop": true
+ },
+ {
+  "ja": "アン・カブキアン",
+  "img": "img/people/ann-cavoukian.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ann_Cavoukian,_Information_and_Privacy_Commissioner_of_Ontario.jpeg",
+  "author": "Laurelrusswurm",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "year": 2013,
+  "crop": true
+ },
+ {
+  "ja": "アーヴィンド・ナラヤナン",
+  "img": "img/people/arvind-narayanan.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Stanford's_privacy_guy_-_Arvind_Narayana.jpg",
+  "author": "Robert Scoble",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2010,
+  "crop": true
+ },
+ {
+  "ja": "イアン・グッドフェロー",
+  "img": "img/people/ian-goodfellow.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Ian_Goodfellow.jpg",
+  "author": "Ian Goodfellow",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2017,
+  "crop": true
+ },
+ {
+  "ja": "イェジ・ネイマン",
+  "img": "img/people/jerzy-neyman.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Jerzy_Neyman2.jpg",
+  "author": "Konrad Jacobs, Erlangen, Copyright is MFO",
+  "license": "CC BY-SA 2.0 de",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+  "year": 1969,
+  "crop": true
+ },
+ {
+  "ja": "イリヤ・サツケバー",
+  "img": "img/people/ilya-sutskever.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Democratizing_Deep_Learning_with_Nervana_and_Google_Brain_(15105407149)_(cropped).jpg",
+  "author": "Steve Jurvetson from Los Altos, USA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2014,
+  "crop": true
+ },
+ {
+  "ja": "イーライ・パリサー",
+  "img": "img/people/eli-pariser.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:EliPariser.jpg",
+  "author": "Kris Krug",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "year": 2010,
+  "crop": true
+ },
+ {
+  "ja": "ウィンストン・ロイス",
+  "img": "img/people/winston-royce.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:WWRoyce.jpg",
+  "author": "Winston Royce",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": 1990,
+  "crop": true
+ },
+ {
+  "ja": "エドワード・ファイゲンバウム",
+  "img": "img/people/edward-feigenbaum.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:27._Dr._Edward_A._Feigenbaum_1994-1997.jpg",
+  "author": "United States Air Force",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": 1994,
+  "crop": true
+ },
+ {
+  "ja": "カレン・スパーク・ジョーンズ",
+  "img": "img/people/karen-sparck-jones.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Karen_Sp%C3%A4rck.jpg",
+  "author": "en:user:Markus Kuhn",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5/",
+  "year": 2007,
+  "crop": true
+ },
+ {
+  "ja": "カール・ピアソン",
+  "img": "img/people/karl-pearson.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Karl_Pearson.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": 1910,
+  "crop": true
+ },
+ {
+  "ja": "カール・ベネディクト・フレイ",
+  "img": "img/people/carl-benedikt-frey.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Carl_Benedikt.png",
+  "author": "Adam Blomfield",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2016,
+  "crop": true
+ },
+ {
+  "ja": "ガルリ・カスパロフ",
+  "img": "img/people/garry-kasparov.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Garry_Kasparov_European_Union_2023_(cropped).jpg",
+  "author": "Lukasz Kobus",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "year": 2023
+ },
+ {
+  "ja": "クリストファー・シムズ",
+  "img": "img/people/christopher-a-sims.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Christopher_A._Sims_close-up_(cropped).jpg",
+  "author": "Holger Motzkau",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "year": 2011
+ },
+ {
+  "ja": "クロード・シャノン",
+  "img": "img/people/claude-shannon.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Claude_Shannon_1958_MIT_portrait_cropped.jpg",
+  "author": "MIT Photo Service",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": 1958,
+  "crop": true
+ },
+ {
+  "ja": "クロード・モネ",
+  "img": "img/people/claude-monet.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg",
+  "author": "Nadar",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": 1899,
+  "crop": true
+ },
+ {
+  "ja": "サンドラ・ワクター",
+  "img": "img/people/sandra-wachter.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sandra_Wachter_at_Berkman_Klein_Center_for_Internet_%26_Society.jpg",
+  "author": "The Berkman Klein Center for Internet & Society",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "year": 2018,
+  "crop": true
+ },
+ {
+  "ja": "シンシア・ドワーク",
+  "img": "img/people/cynthia-dwork.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Cynthia_Dwork_lectures_at_Harvard_Kennedy_School.jpg",
+  "author": "Edmond J. Safra Center for Ethics",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2018,
+  "crop": true
+ },
+ {
+  "ja": "シーモア・パパート",
+  "img": "img/people/seymour-papert.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Seymour_Papert.png",
+  "author": "Rodrigo Mesquita",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "year": null,
+  "crop": true
+ },
+ {
+  "ja": "ジェフリー・ヒントン",
+  "img": "img/people/geoffrey-hinton.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg",
+  "author": "Cmichel67",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2026,
+  "crop": true
+ },
+ {
+  "ja": "ジョシュア・レーダーバーグ",
+  "img": "img/people/joshua-lederberg.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Joshua_Lederberg_crop.jpg",
+  "author": "http://profiles.nlm.nih.gov/BB/B/B/Q/C/",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": null
+ },
+ {
+  "ja": "ジョセフ・ワイゼンバウム",
+  "img": "img/people/joseph-weizenbaum.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Joseph_Weizenbaum.jpg",
+  "author": "Ulrich Hansen",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "year": 2005
+ },
+ {
+  "ja": "ジョン・サール",
+  "img": "img/people/john-searle.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:John_Searle_speaking_at_Google_1.jpg",
+  "author": "FranksValli",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2015,
+  "crop": true
+ },
+ {
+  "ja": "ジョン・マッカーシー",
+  "img": "img/people/john-mccarthy.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg",
+  "author": "\"null0\"",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "year": 2006
+ },
+ {
+  "ja": "スタニスワフ・ウラム",
+  "img": "img/people/stanislaw-ulam.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:STAN_ULAM_HOLDING_THE_FERMIAC.jpg",
+  "author": "Los Alamos National Laboratory",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": null,
+  "crop": true
+ },
+ {
+  "ja": "スチュアート・ラッセル",
+  "img": "img/people/stuart-russell.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Stuart_Russell_01.jpg",
+  "author": "Bengt Oberger",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2019
+ },
+ {
+  "ja": "スティーブン・ハルナッド",
+  "img": "img/people/stevan-harnad.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Stevan_HarnardWSSF2013_02.JPG",
+  "author": "Simon Villeneuve",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "year": 2013,
+  "crop": true
+ },
+ {
+  "ja": "ゼップ・ホッホライター",
+  "img": "img/people/sepp-hochreiter.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Sepp_Hochreiter_-_Buch_Wien_2025.JPG",
+  "author": "C.Stadler/Bwag",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2025,
+  "crop": true
+ },
+ {
+  "ja": "ダグラス・レナート",
+  "img": "img/people/douglas-lenat.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Dbl-smiling.jpg",
+  "author": "LordRedthorn",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2015,
+  "crop": true
+ },
+ {
+  "ja": "ダニエル・デネット",
+  "img": "img/people/daniel-dennett.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Daniel_dennett_Oct2008_(portrait).JPG",
+  "author": "Mathias Schindler",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "year": 2008
+ },
+ {
+  "ja": "チョ・ギョンヒョン",
+  "img": "img/people/kyunghyun-cho.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:SD_2025_-_Kyunghyun_Cho_02_(cropped).jpg",
+  "author": "Xuthoria",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2025,
+  "crop": true
+ },
+ {
+  "ja": "ティムニット・ゲブル",
+  "img": "img/people/timnit-gebru.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Timnit_Gebru_crop.jpg",
+  "author": "TechCrunch",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2018,
+  "crop": true
+ },
+ {
+  "ja": "ティム・バーナーズ＝リー",
+  "img": "img/people/tim-berners-lee.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:LS3_4919_(cropped).jpg",
+  "author": "Web Summit",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2024,
+  "crop": true
+ },
+ {
+  "ja": "テリー・ウィノグラード",
+  "img": "img/people/terry-winograd.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:WinogradSkeleton.jpg",
+  "author": "boltron",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "year": 2006,
+  "crop": true
+ },
+ {
+  "ja": "デイヴィッド・パターソン",
+  "img": "img/people/david-patterson.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:David_A_Patterson.jpg",
+  "author": "Peg Skorpinski",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "year": null,
+  "crop": true
+ },
+ {
+  "ja": "デイヴィッド・フェルッチ",
+  "img": "img/people/david-ferrucci.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:David_Ferrucci_speaks_at_TEDx_Binghamton_University.jpg",
+  "author": "Jonathan Heisler",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2013,
+  "crop": true
+ },
+ {
+  "ja": "デビッド・ヒューベル",
+  "img": "img/people/david-hubel.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:DHUBEL.jpg",
+  "author": "Joey cantod",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 1992,
+  "crop": true
+ },
+ {
+  "ja": "デビッド・ラメルハート",
+  "img": "img/people/david-rumelhart.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:DavidRumelhart-IJCNNseattle1991-07-08.jpg",
+  "author": "Rolf Kickuth",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 1991,
+  "crop": true
+ },
+ {
+  "ja": "トマス・ミコロフ",
+  "img": "img/people/tomas-mikolov.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Tomáš_Mikolov_(2020).jpg",
+  "author": "Jindřich Nosek (NoJin)",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2020,
+  "crop": true
+ },
+ {
+  "ja": "トム・ミッチェル",
+  "img": "img/people/tom-m-mitchell.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:ASSA_2025_-_Tom_Mitchell_01.jpg",
+  "author": "Xuthoria",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2025,
+  "crop": true
+ },
+ {
+  "ja": "トルステン・ウィーゼル",
+  "img": "img/people/torsten-wiesel.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Torsten_Wiesel-7Nov2006.jpg",
+  "author": "Festival della Scienza",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "year": 2006,
+  "crop": true
+ },
+ {
+  "ja": "トレヴァー・ヘイスティ",
+  "img": "img/people/trevor-hastie.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:TrevorHastiePic.jpg",
+  "author": "Trevor Hastie",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "year": null
+ },
+ {
+  "ja": "ドナルド・クヌース",
+  "img": "img/people/donald-knuth.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Donald_Ervin_Knuth_(cropped).jpg",
+  "author": "Alex Handy",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "year": 2011
+ },
+ {
+  "ja": "ニコラス・メトロポリス",
+  "img": "img/people/nicholas-metropolis.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Nicholas_Metropolis_cropped.PNG",
+  "author": "Los Alamos National Laboratory (derivative work: Avi)",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": null,
+  "crop": true
+ },
+ {
+  "ja": "ニルス・ニルソン",
+  "img": "img/people/nils-nilsson.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Nils_John_Nilsson.jpg",
+  "author": "Dougfairbairn",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2017
+ },
+ {
+  "ja": "ヒュー・ローブナー",
+  "img": "img/people/hugh-loebner.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Hugh_Loebner.jpg",
+  "author": "Hugh Loebner",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "year": 2004
+ },
+ {
+  "ja": "ピーター・ダヤン",
+  "img": "img/people/peter-dayan.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_Dayan_Royal_Society.jpg",
+  "author": "Duncan.Hull",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2018,
+  "crop": true
+ },
+ {
+  "ja": "ピーター・ノーヴィグ",
+  "img": "img/people/peter-norvig.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_Norvig_in_2019_(cropped).jpg",
+  "author": "Christopher Michel",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2019
+ },
+ {
+  "ja": "フェイフェイ・リー",
+  "img": "img/people/fei-fei-li.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Fei-Fei_Li_at_AI_for_Good_2017.jpg",
+  "author": "ITU Pictures",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2017,
+  "crop": true
+ },
+ {
+  "ja": "フランク・ローゼンブラット",
+  "img": "img/people/frank-rosenblatt.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Frank_Rosenblatt.jpg",
+  "author": "Anonymous (Heinz Nixdorf MuseumsForum)",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 1950
+ },
+ {
+  "ja": "フランソワ・ショレ",
+  "img": "img/people/francois-chollet.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Fchollet.jpg",
+  "author": "Ramosset",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2020
+ },
+ {
+  "ja": "ブラッドリー・エフロン",
+  "img": "img/people/bradley-efron.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Bradley_Efron_National_Medal_of_Science_2007_(cropped).jpg",
+  "author": "Ryan K. Morris, National Science and Technology Medals Foundation",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": 2007
+ },
+ {
+  "ja": "プラサンタ・チャンドラ・マハラノビス",
+  "img": "img/people/prasanta-chandra-mahalanobis.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:P._C._Mahalanobis.jpg",
+  "author": "Unknown author",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": null
+ },
+ {
+  "ja": "ヘンリー・チェスブロウ",
+  "img": "img/people/henry-chesbrough.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Henry_Chesbrough_at_Open_Innovation_2.0_Conference_2016_02.jpg",
+  "author": "Sebastiaan ter Burg",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2016,
+  "crop": true
+ },
+ {
+  "ja": "ポール・ワーボス",
+  "img": "img/people/paul-werbos.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:PaulWerbos-IJCNNseattle1991-07-08.jpg",
+  "author": "Rolf Kickuth",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 1991,
+  "crop": true
+ },
+ {
+  "ja": "マーガレット・ミッチェル",
+  "img": "img/people/margaret-mitchell.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:MargaretMitchell2022.jpg",
+  "author": "AI4LAM",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "year": 2022,
+  "crop": true
+ },
+ {
+  "ja": "マービン・ミンスキー",
+  "img": "img/people/marvin-minsky.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Marvin_Minsky_at_OLPCb.jpg",
+  "author": "Sethwoodworth",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "year": 2008,
+  "crop": true
+ },
+ {
+  "ja": "メヘラン・サハミ",
+  "img": "img/people/mehran-sahami.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Mehran_Sahami_Stanford_October_2024_(cropped).jpg",
+  "author": "King of Hearts",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2024,
+  "crop": true
+ },
+ {
+  "ja": "ヤン・ルカン",
+  "img": "img/people/yann-lecun.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Yann_LeCun_-_2018_(cropped).jpg",
+  "author": "Jérémy Barande / Ecole polytechnique Université Paris-Saclay",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "year": 2018,
+  "crop": true
+ },
+ {
+  "ja": "ユルゲン・シュミットフーバー",
+  "img": "img/people/jurgen-schmidhuber.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:J%C3%BCrgen_Schmidhuber,_2017_(cropped).jpg",
+  "author": "ITU/R.Farrell",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2017
+ },
+ {
+  "ja": "ヨアフ・フロイント",
+  "img": "img/people/yoav-freund.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:YoavFreund2018.png",
+  "author": "Yoav Freund",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "year": 2018
+ },
+ {
+  "ja": "ヨシュア・ベンジオ",
+  "img": "img/people/yoshua-bengio.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Yoshua_Bengio_2019_cropped.jpg",
+  "author": "Maryse Boyce",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "year": 2019,
+  "crop": true
+ },
+ {
+  "ja": "リチャード・サットン",
+  "img": "img/people/richard-s-sutton.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:SD_2025_-_Richard_Sutton_01_(cropped).jpg",
+  "author": "Xuthoria",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2025
+ },
+ {
+  "ja": "リチャード・ファイクス",
+  "img": "img/people/richard-fikes.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Richard_Fikes_with_IEEE_Shakey_Team.jpg",
+  "author": "Dougfairbairn",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": 2017,
+  "crop": true
+ },
+ {
+  "ja": "ルスラン・サラフトディノフ",
+  "img": "img/people/ruslan-salakhutdinov.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Russ_Salakhutdinov.jpg",
+  "author": "Steve Jurvetson from Menlo Park, USA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2016,
+  "crop": true
+ },
+ {
+  "ja": "レイ・カーツワイル",
+  "img": "img/people/ray-kurzweil.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Raymond_Kurzweil,_Stanford_2006_(square_crop).jpg",
+  "author": "null0",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "year": 2006,
+  "crop": true
+ },
+ {
+  "ja": "ロナルド・フィッシャー",
+  "img": "img/people/ronald-fisher.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Youngronaldfisher2.JPG",
+  "author": "Unknown author（出典：adelaide.edu.au）",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "year": 1913,
+  "crop": true
+ },
+ {
+  "ja": "ロバート・ティブシラニ",
+  "img": "img/people/robert-tibshirani.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Robert_tibshirani.jpg",
+  "author": "Tibshirani",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "year": 2012,
+  "crop": true
+ },
+ {
+  "ja": "ヴァーナー・ヴィンジ",
+  "img": "img/people/vernor-vinge.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Vernor_Vinge_small.jpg",
+  "author": "Raul654, Maarten1980, Zanaq",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "year": 2007
+ },
+ {
+  "ja": "李世乭",
+  "img": "img/people/lee-sedol.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Lee_Se-Dol_-_2016_(cropped).jpg",
+  "author": "LG Electronics",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "year": 2016
+ },
+ {
+  "ja": "松尾豊",
+  "img": "img/people/yutaka-matsuo.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Yutaka_Matsuo_20180601.jpg",
+  "author": "関東総合通信局（総務省）",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "year": 2018,
+  "crop": true
+ },
+ {
+  "ja": "樊麾",
+  "img": "img/people/fan-hui.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:FanHui.jpg",
+  "author": "Gofrance",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "year": 2005,
+  "crop": true
+ },
+ {
+  "ja": "赤池弘次",
+  "img": "img/people/hirotugu-akaike.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Akaike.jpg",
+  "author": "The Institute of Statistical Mathematics",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "year": null,
+  "crop": true
+ }
+]

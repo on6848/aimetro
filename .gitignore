@@ -1,0 +1,6 @@
+dist/
+_site/
+*.zip
+__pycache__/
+index.html
+quiz.json

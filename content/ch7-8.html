@@ -1,0 +1,1603 @@
+<div data-body="t35">
+ <section class="ob" data-ic="flow">
+  <h4><span class="on">1</span>AIプロジェクトの全体像と各段階の注意点</h4>
+  <ul class="bl">
+   <li><b class="k">AIプロジェクトの進め方</b>：AIプロジェクトは、一般に企画・PoC・開発・運用の4段階で進める。運用の結果に応じて、前の段階へ戻ることがある。
+    <ul><li>理由：機械学習の精度は、<b>実際のデータで学習させるまで分からない</b>。このため、小さく検証してから投資を増やす<b>段階的</b>な進め方をとる。</li></ul>
+    <ol>
+     <li><b class="k">企画</b>：解決する業務課題、目標とする評価指標、AIを使う必然性を決める。AIを使わずに解決できる課題には、AIを使わない判断もありうる。</li>
+     <li><b class="k">PoC</b>（Proof of Concept、概念実証）：小規模なデータとモデルで、目標の精度や効果が得られるかを検証する。
+      <ul><li>注意点：PoCの<b>合格基準を事前に決めておく</b>。基準がないと検証を繰り返して本番開発に進めない状態（いわゆる「PoC止まり」）になる。</li></ul>
+     </li>
+     <li><b class="k">開発</b>：本番のシステムとして、データの取り込み、モデル、画面やAPIを実装し、テストする。</li>
+     <li><b class="k">運用</b>：稼働後の精度を監視し、劣化したら再学習する。AIシステムは運用開始後も改修が続く点が、通常のシステムと異なる。</li>
+    </ol>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f02eb6a"><svg viewBox="0 0 540 200" role="img" aria-label="AIプロジェクトの4段階と、運用から企画へ戻る流れ" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="25" y="45" width="100" height="62" rx="8" fill="url(#dt)" stroke="none"/><rect x="20" y="40" width="100" height="62" rx="8" fill="#fff"/><text x="70" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">企画</text><text x="70" y="84.5" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">課題・目標の設定</text>
+<path d="M120 71 L153 71"/><path d="M146.9 74.5 L153 71 L146.9 67.5"/>
+<rect x="160" y="45" width="100" height="62" rx="8" fill="url(#dt)" stroke="none"/><rect x="155" y="40" width="100" height="62" rx="8" fill="#ffd23f"/><text x="205" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">PoC</text><text x="205" y="84.5" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">実現可能性の検証</text>
+<path d="M255 71 L288 71"/><path d="M281.9 74.5 L288 71 L281.9 67.5"/>
+<rect x="295" y="45" width="100" height="62" rx="8" fill="url(#dt)" stroke="none"/><rect x="290" y="40" width="100" height="62" rx="8" fill="#fff"/><text x="340" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">開発</text><text x="340" y="84.5" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">実装・テスト</text>
+<path d="M390 71 L423 71"/><path d="M416.9 74.5 L423 71 L416.9 67.5"/>
+<rect x="430" y="45" width="100" height="62" rx="8" fill="url(#dt)" stroke="none"/><rect x="425" y="40" width="100" height="62" rx="8" fill="#fff"/><text x="475" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">運用</text><text x="475" y="84.5" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">監視・改善</text>
+<path d="M475 102 V150 H70 V110" fill="none" stroke-dasharray="6 5"/>
+<path d="M73.5 114.1 L70 108 L66.5 114.1"/>
+<text x="270" y="175" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">結果に応じて前の段階へ戻る</text>
+</svg><p class="cap"><b></b>AIプロジェクトの4段階と、前の段階への戻り</p></figure>
+  <ul class="bl">
+   <li><b class="k">CRISP-DM</b>（CRoss-Industry Standard Process for Data Mining）：データ分析プロジェクトの標準的な進め方を、業種によらず使える形でまとめたプロセスモデルである。
+    <ul>
+     <li>6段階：ビジネスの理解 → データの理解 → データの準備 → モデリング → 評価 → 展開。</li>
+     <li>特徴：各段階は一方向に進むとは限らず、<b>前の段階へ戻りながら繰り返す</b>。評価の結果がビジネス目標を満たさない場合は、ビジネスの理解に戻る。データの理解とモデリングでは、1つ前の段階へ戻ることがある。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f0658ab"><svg viewBox="0 0 540 290" role="img" aria-label="CRISP-DMの6段階を楕円の周上に並べた循環図。ビジネスの理解からデータの理解・準備・モデリング・評価へ進み、評価で目標に届かなければビジネスの理解へ戻る。中心にデータがある" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M237 41.7 L239.2 41.5 L241.4 41.3 L243.6 41.1 L245.7 40.9 L247.9 40.8 L250.1 40.6 L252.3 40.5 L254.5 40.4 L256.7 40.3 L259 40.2 L261.2 40.1 L263.4 40.1 L265.6 40 L267.8 40 L270 40 L272.2 40 L274.4 40 L276.6 40.1 L278.8 40.1 L281 40.2 L283.3 40.3 L285.5 40.4 L287.7 40.5 L289.9 40.6 L292.1 40.8 L294.3 40.9 L296.4 41.1 L298.6 41.3 L300.8 41.5 L303 41.7 L305.2 41.9"/>
+<path d="M297.8 44.8 L305.2 41.9 L298.6 37.6"/>
+<path d="M412.7 78 L414.1 79 L415.5 80 L417 81 L418.4 82 L419.7 83 L421.1 84.1 L422.4 85.1 L423.7 86.2 L425 87.2 L426.3 88.3 L427.5 89.4 L428.7 90.5 L429.9 91.5 L431.1 92.6 L432.3 93.8 L433.4 94.9 L434.5 96 L435.6 97.1 L436.7 98.3 L437.8 99.4 L438.8 100.6 L439.8 101.7 L440.8 102.9 L441.7 104.1 L442.7 105.3 L443.6 106.4 L444.5 107.6 L445.3 108.8 L446.2 110 L447 111.3 L447.8 112.5 L448.5 113.7 L449.3 114.9 L450 116.2 L450.7 117.4 L451.4 118.6 L452 119.9 L452.6 121.1 L453.2 122.4 L453.8 123.6 L454.4 124.9 L454.9 126.2 L455.4 127.4 L455.8 128.7"/>
+<path d="M450 123.4 L455.8 128.7 L456.8 120.9"/>
+<path d="M455.8 175.3 L455.4 176.6 L454.9 177.8 L454.4 179.1 L453.8 180.4 L453.2 181.6 L452.6 182.9 L452 184.1 L451.4 185.4 L450.7 186.6 L450 187.8 L449.3 189.1 L448.5 190.3 L447.8 191.5 L447 192.7 L446.2 194 L445.3 195.2 L444.5 196.4 L443.6 197.6 L442.7 198.7 L441.7 199.9 L440.8 201.1 L439.8 202.3 L438.8 203.4 L437.8 204.6 L436.7 205.7 L435.6 206.9 L434.5 208 L433.4 209.1 L432.3 210.2 L431.1 211.4 L429.9 212.5 L428.7 213.5 L427.5 214.6 L426.3 215.7 L425 216.8 L423.7 217.8 L422.4 218.9 L421.1 219.9 L419.7 221 L418.4 222 L417 223 L415.5 224 L414.1 225 L412.7 226"/>
+<path d="M416.4 219.1 L412.7 226 L420.5 225"/>
+<path d="M309.5 261.6 L307.3 261.8 L305.2 262.1 L303 262.3 L300.8 262.5 L298.6 262.7 L296.4 262.9 L294.3 263.1 L292.1 263.2 L289.9 263.4 L287.7 263.5 L285.5 263.6 L283.3 263.7 L281 263.8 L278.8 263.9 L276.6 263.9 L274.4 264 L272.2 264 L270 264 L267.8 264 L265.6 264 L263.4 263.9 L261.2 263.9 L259 263.8 L256.7 263.7 L254.5 263.6 L252.3 263.5 L250.1 263.4 L247.9 263.2 L245.7 263.1 L243.6 262.9 L241.4 262.7 L239.2 262.5 L237 262.3 L234.8 262.1 L232.7 261.8 L230.5 261.6 L228.3 261.3 L226.2 261 L224 260.7 L221.9 260.4 L219.8 260 L217.6 259.7 L215.5 259.3 L213.4 258.9"/>
+<path d="M220.9 256.6 L213.4 258.9 L219.6 263.7"/>
+<path d="M136.4 231.7 L134.9 230.7 L133.3 229.8 L131.8 228.9 L130.3 227.9 L128.8 226.9 L127.3 226 L125.9 225 L124.5 224 L123 223 L121.6 222 L120.3 221 L118.9 219.9 L117.6 218.9 L116.3 217.8 L115 216.8 L113.7 215.7 L112.5 214.6 L111.3 213.5 L110.1 212.5 L108.9 211.4 L107.7 210.2 L106.6 209.1 L105.5 208 L104.4 206.9 L103.3 205.7 L102.2 204.6 L101.2 203.4 L100.2 202.3 L99.2 201.1 L98.3 199.9 L97.3 198.7 L96.4 197.6 L95.5 196.4 L94.7 195.2 L93.8 194 L93 192.7 L92.2 191.5 L91.5 190.3 L90.7 189.1 L90 187.8 L89.3 186.6 L88.6 185.4 L88 184.1 L87.4 182.9 L86.8 181.6 L86.2 180.4 L85.6 179.1 L85.1 177.8 L84.6 176.6 L84.2 175.3"/>
+<path d="M90 180.6 L84.2 175.3 L83.2 183.1"/>
+<path d="M350 81 L348.4 80.5 L346.8 80.1 L345.1 79.6 L343.5 79.2 L341.8 78.7 L340.1 78.3 L306.9 72.2 L305.1 72 L303.3 71.8 L301.4 71.6 L299.6 71.4 L297.8 71.2 L295.9 71.1 L294.1 70.9 L292.3 70.8 L290.4 70.7 L288.6 70.6 L286.7 70.4 L284.9 70.4 L283 70.3 L281.2 70.2 L279.3 70.1 L277.4 70.1 L275.6 70 L273.7 70 L271.9 70 L270 70 L268.1 70 L266.3 70 L264.4 70 L262.6 70.1 L260.7 70.1 L258.8 70.2 L257 70.3 L255.1 70.4 L253.3 70.4 L251.4 70.6 L249.6 70.7 L247.7 70.8 L245.9 70.9 L244.1 71.1 L242.2 71.2 L240.4 71.4 L238.6 71.6 L199.9 78.3 L198.2 78.7 L196.5 79.2 L194.9 79.6 L193.2 80.1 L191.6 80.5 L190 81" stroke-width="1.8"/>
+<path d="M195.7 75.6 L190 81 L197.7 82.5" stroke-width="1.8"/>
+<path d="M350 223 L351.6 222.5 L353.2 222 L354.8 221.5 L356.4 221 L357.9 220.5 L359.5 220 L361 219.4 L362.5 218.9 L364 218.3 L365.5 217.8 L367 217.2 L368.5 216.6 L370 216 L371.4 215.4 L372.8 214.8 L374.3 214.2 L375.7 213.6 L377.1 212.9 L378.4 212.3 L379.8 211.6 L381.1 211 L382.5 210.3 L383.8 209.6 L385.1 209 L386.4 208.3 L387.6 207.6 L388.9 206.9 L390.1 206.2 L391.4 205.4 L392.6 204.7 L393.8 204 L394.9 203.2 L396.1 202.5 L397.2 201.7 L398.3 201 L399.4 200.2 L400.5 199.4 L401.6 198.6 L402.6 197.9 L403.7 197.1 L404.7 196.3 L405.7 195.5 L406.7 194.6 L407.6 193.8 L408.6 193 L409.5 192.2 L410.4 191.3 L411.3 190.5 L412.1 189.7 L413 188.8 L413.8 187.9 L414.6 187.1 L415.4 186.2 L416.2 185.4 L416.9 184.5 L417.6 183.6 L418.3 182.7 L419 181.8 L419.7 180.9 L420.4 180 L421 179.1 L421.6 178.2 L422.2 177.3 L422.7 176.4 L423.3 175.5" stroke-width="1.8"/>
+<path d="M422.8 183.4 L423.3 175.5 L416.6 179.7" stroke-width="1.8"/>
+<path d="M192.9 201 L191.8 200.5 L190.7 200.1 L189.7 199.6 L188.7 199.1 L187.7 198.6 L186.6 198 L185.6 197.5 L184.7 197 L183.7 196.5 L182.7 195.9 L181.8 195.4 L180.8 194.8 L179.9 194.3 L179 193.7 L178.1 193.1 L177.2 192.6 L176.3 192 L175.4 191.4 L174.6 190.8 L173.7 190.2 L172.9 189.6 L172.1 189 L171.3 188.4 L170.5 187.8 L169.7 187.2 L169 186.5 L168.2 185.9 L167.5 185.3 L166.8 184.6 L166.1 184 L165.4 183.4 L164.7 182.7 L164 182 L163.4 181.4 L162.8 180.7 L162.1 180.1 L161.5 179.4 L160.9 178.7 L160.4 178 L159.8 177.3 L159.3 176.7 L158.7 176 L158.2 175.3 L157.7 174.6 L157.2 173.9 L156.8 173.2 L156.3 172.5 L155.9 171.8 L155.4 171.1 L155 170.4 L154.6 169.6 L154.3 168.9 L153.9 168.2 L153.6 167.5 L153.2 166.8 L152.9 166 L152.6 165.3 L152.3 164.6 L152.1 163.8 L151.8 163.1 L151.6 162.4 L151.4 161.6 L151.2 160.9 L151 160.2 L150.8 159.4 L150.7 158.7 L150.5 157.9 L150.4 157.2 L150.3 156.5 L150.2 155.7 L150.1 155 L150.1 154.2 L150 153.5 L150 152.7 L150 152 L150 151.3 L150 150.5 L150.1 149.8 L150.1 149 L150.2 148.3 L150.3 147.5 L150.4 146.8 L150.5 146.1 L150.7 145.3 L150.8 144.6 L151 143.8 L151.2 143.1 L151.4 142.4 L151.6 141.6 L151.8 140.9 L152.1 140.2 L152.3 139.4 L152.6 138.7 L152.9 138 L153.2 137.2 L153.6 136.5 L153.9 135.8 L154.3 135.1 L154.6 134.4 L155 133.6 L155.4 132.9 L155.9 132.2 L156.3 131.5 L156.8 130.8 L157.2 130.1 L157.7 129.4 L158.2 128.7 L158.7 128 L159.3 127.3 L159.8 126.7 L160.4 126 L160.9 125.3 L161.5 124.6 L162.1 123.9 L162.8 123.3 L163.4 122.6 L164 122 L164.7 121.3 L165.4 120.6 L166.1 120 L166.8 119.4 L167.5 118.7 L168.2 118.1 L169 117.5 L169.7 116.8 L170.5 116.2 L171.3 115.6 L172.1 115 L172.9 114.4 L173.7 113.8 L174.6 113.2 L175.4 112.6 L176.3 112 L177.2 111.4 L178.1 110.9 L179 110.3 L179.9 109.7 L180.8 109.2 L181.8 108.6 L182.7 108.1 L183.7 107.5 L184.7 107 L185.6 106.5 L186.6 106 L187.7 105.4 L188.7 104.9 L189.7 104.4 L190.7 103.9 L191.8 103.5 L192.9 103" stroke-dasharray="6 5"/>
+<path d="M188 109.1 L192.9 103 L185 102.6"/>
+<text x="154" y="157" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">戻る</text>
+<path d="M246 125 V171 A28 6 0 0 0 302 171 V125 Z" fill="url(#dt)" stroke="none"/>
+<path d="M242 121 V167 A28 6 0 0 0 298 167 V121" fill="#ffd23f"/>
+<ellipse cx="270" cy="121" rx="28" ry="6" fill="#ffd23f"/>
+<path d="M242 144 A28 6 0 0 0 298 144" stroke-width="1.8"/>
+<text x="270" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">データ</text>
+
+<rect x="124" y="43" width="112" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="119" y="38" width="112" height="34" rx="8" fill="#ffd23f"/>
+<text x="175" y="59.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">ビジネスの理解</text>
+<rect x="318" y="43" width="104" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="313" y="38" width="104" height="34" rx="8" fill="#fff"/>
+<text x="365" y="59.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">データの理解</text>
+<rect x="413" y="140" width="104" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="408" y="135" width="104" height="34" rx="8" fill="#fff"/>
+<text x="460" y="156.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">データの準備</text>
+<rect x="322" y="237" width="96" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="317" y="232" width="96" height="34" rx="8" fill="#fff"/>
+<text x="365" y="253.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">モデリング</text>
+<rect x="148" y="237" width="64" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="143" y="232" width="64" height="34" rx="8" fill="#fff"/>
+<text x="175" y="253.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">評価</text>
+<rect x="53" y="140" width="64" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="48" y="135" width="64" height="34" rx="8" fill="#fff"/>
+<text x="80" y="156.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">展開</text>
+</svg><p class="cap"><b></b>データを中心に6段階を回るCRISP-DMの流れ</p></figure>
+  <ul class="bl">
+   <li><b class="k">CRISP-ML</b>：CRISP-DMを機械学習向けに拡張したプロセスモデルである。正式な名称はCRISP-ML(Q)で、Qは品質保証（Quality assurance）を表す。
+    <ul><li>CRISP-DMとの違い：展開の後に<b>「監視と保守」</b>の段階を加え、各段階にリスクの特定と品質保証の手順を組み込んでいる。運用中のモデルの劣化に対応するためである。</li></ul>
+   </li>
+   <li><b class="k">ウォーターフォール</b>：要件定義・設計・実装・テスト・運用の工程を、上流から下流へ順に一度ずつ進める開発手法である。要件が開発前に確定している場合に計画を立てやすい。</li>
+   <li><b class="k">アジャイル</b>：短い期間（数週間程度）の反復を繰り返し、反復ごとに動く成果物を作って計画を見直す開発手法である。要件が途中で変わる場合に対応しやすい。
+    <ul><li>AI開発との相性：AI開発では、データを見るまで達成できる精度が分からないため、<b>要件を開発前に確定しにくい</b>。このため、反復を前提とするアジャイル型の進め方が適していると考えられる。</li></ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f78567a"><svg viewBox="0 0 540 250" role="img" aria-label="ウォーターフォールは工程を階段状に一方向へ進め、アジャイルは計画・実装・テスト・評価の輪を繰り返して反復ごとに成果物を出す" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<text x="135" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">ウォーターフォール</text>
+<text x="405" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">アジャイル</text>
+<path d="M270 15 L270 245" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="27" y="45" width="90" height="28" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="22" y="40" width="90" height="28" rx="8" fill="#fff"/>
+<text x="67" y="58.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">要件定義</text>
+<path d="M112 54 L130 54 L130 92"/>
+<path d="M126.4 85 L130 92 L133.6 85"/>
+<rect x="63" y="85" width="90" height="28" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="58" y="80" width="90" height="28" rx="8" fill="#fff"/>
+<text x="103" y="98.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">設計</text>
+<path d="M148 94 L166 94 L166 132"/>
+<path d="M162.4 125 L166 132 L169.6 125"/>
+<rect x="99" y="125" width="90" height="28" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="94" y="120" width="90" height="28" rx="8" fill="#fff"/>
+<text x="139" y="138.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">実装</text>
+<path d="M184 134 L202 134 L202 172"/>
+<path d="M198.4 165 L202 172 L205.6 165"/>
+<rect x="135" y="165" width="90" height="28" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="130" y="160" width="90" height="28" rx="8" fill="#fff"/>
+<text x="175" y="178.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">テスト</text>
+<path d="M220 174 L238 174 L238 212"/>
+<path d="M234.4 205 L238 212 L241.6 205"/>
+<rect x="171" y="205" width="90" height="28" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="166" y="200" width="90" height="28" rx="8" fill="#fff"/>
+<text x="211" y="218.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">運用</text>
+<text x="135" y="242" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">上流から下流へ一度ずつ</text>
+<path d="M404.3 75.1 A62 62 0 0 1 430.8 108.3"/>
+<path d="M425.2 102.8 L430.8 108.3 L432 100.6"/>
+<path d="M430.8 147.7 A62 62 0 0 1 404.3 180.9"/>
+<path d="M408.4 174.2 L404.3 180.9 L412.2 180.3"/>
+<path d="M339.7 180.9 A62 62 0 0 1 313.2 147.7"/>
+<path d="M318.8 153.2 L313.2 147.7 L312 155.4"/>
+<path d="M313.2 108.3 A62 62 0 0 1 339.7 75.1"/>
+<path d="M335.6 81.8 L339.7 75.1 L331.8 75.7"/>
+<rect x="350" y="58" width="54" height="26" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="345" y="53" width="54" height="26" rx="8" fill="#fff"/>
+<text x="372" y="70.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">計画</text>
+<rect x="412" y="120" width="54" height="26" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="407" y="115" width="54" height="26" rx="8" fill="#fff"/>
+<text x="434" y="132.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">実装</text>
+<rect x="350" y="182" width="54" height="26" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="345" y="177" width="54" height="26" rx="8" fill="#fff"/>
+<text x="372" y="194.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">テスト</text>
+<rect x="288" y="120" width="54" height="26" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="283" y="115" width="54" height="26" rx="8" fill="#fff"/>
+<text x="310" y="132.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">評価</text>
+<text x="372" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">反復</text>
+
+<rect x="491" y="87" width="22" height="20" rx="3" fill="url(#dt)" stroke="none"/>
+<rect x="486" y="82" width="22" height="20" rx="3" fill="#ffd23f"/>
+<path d="M486 89 H508 M497 82 V89" stroke-width="1.6"/>
+<rect x="491" y="117" width="22" height="20" rx="3" fill="url(#dt)" stroke="none"/>
+<rect x="486" y="112" width="22" height="20" rx="3" fill="#ffd23f"/>
+<path d="M486 119 H508 M497 112 V119" stroke-width="1.6"/>
+<rect x="491" y="147" width="22" height="20" rx="3" fill="url(#dt)" stroke="none"/>
+<rect x="486" y="142" width="22" height="20" rx="3" fill="#ffd23f"/>
+<path d="M486 149 H508 M497 142 V149" stroke-width="1.6"/>
+<path d="M462 128 L478 128"/>
+<path d="M471 131.6 L478 128 L471 124.4"/>
+<text x="497" y="188" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">成果物</text>
+<text x="372" y="222" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">反復ごとに計画を見直す</text>
+</svg><p class="cap"><b></b>ウォーターフォールの一方向の工程と、アジャイルの反復の比較</p></figure>
+  <aside class="pt2"><ul>
+   <li>PoCは「本番システムの開発」ではなく、実現可能性を確かめる検証の段階である。選択肢で「PoCの段階で本番運用を始める」とあれば誤りと判断する。</li>
+   <li>CRISP-DMの6段階の順番が問われる。「ビジネスの理解」が最初、「展開」が最後である。最初に来るのはデータではなくビジネスである点に注意する。</li>
+   <li>CRISP-ML(Q)とCRISP-DMの違いは「監視と保守」の段階と品質保証の有無である。</li>
+   <li>AIの開発契約は、この段階的な進め方に合わせて段階ごとに結ぶ考え方がある（第9章の契約の節を参照）。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>CRISP-DM 1.0の手引書は2000年に公開され、6段階の英語名はBusiness Understanding、Data Understanding、Data Preparation、Modeling、Evaluation、Deploymentである。<cite data-ref="chapman2000crisp"></cite></li>
+   <li>CRISP-ML(Q)は、ビジネスの理解とデータの理解を1つの段階にまとめ、「Business and Data Understanding」「Data Engineering」「Machine Learning Model Engineering」「Quality Assurance for Machine Learning Applications」「Deployment」「Monitoring and Maintenance」の6段階とした。<cite data-ref="studer2021towards"></cite></li>
+   <li>ウォーターフォール型の説明に使われるRoyceの1970年の論文は、「工程を一度ずつ順に進める方法は危険である」と指摘し、工程間の反復を推奨していた。<cite data-ref="royce1970managing"></cite></li>
+   <li>アジャイルソフトウェア開発宣言（2001年）は、「プロセスやツールよりも個人と対話を」「包括的なドキュメントよりも動くソフトウェアを」「契約交渉よりも顧客との協調を」「計画に従うことよりも変化への対応を」の4つの価値を掲げた。<cite data-ref="beck2001manifesto"></cite></li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Royceの1970年の論文"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>ウィンストン・ロイス（Winston W. Royce, 1929–1995）：米国のソフトウェア工学者。1970年の論文「Managing the Development of Large Software Systems」で、大規模ソフトウェアの開発工程を論じた。この論文の工程図が、ウォーターフォール型の起源として引用される。</li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="people">
+  <h4><span class="on">2</span>AIプロジェクトで考えるべき論点と連携</h4>
+  <ul class="bl">
+   <li><b class="k">AIのビジネス活用</b>：AI導入の目的は業務課題の解決であり、AIの導入そのものは目的ではない。
+    <ul>
+     <li>活用の例：需要予測による在庫の削減、画像認識による外観検査の自動化、チャットボットによる問い合わせ対応。</li>
+     <li>注意点：効果は売上・コスト・時間などの<b>業務指標</b>で測る。モデルの精度が高くても、業務指標が改善しなければ導入の効果はない。</li>
+    </ul>
+   </li>
+   <li><b class="k">BPR</b>（Business Process Re-engineering、業務改革）：業務プロセスを根本から見直し、工程・組織・情報システムを再設計することである。
+    <ul><li>AIとの関係：既存の業務の一部をAIに置き換える方法では、前後の工程が手作業のまま残り、効果が小さい。AIの導入を前提に<b>業務全体を再設計</b>すると、効果が大きくなる。再設計では、工程の数と、人とAIの分担から見直す。</li></ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="faf8c5c"><svg viewBox="0 0 540 210" role="img" aria-label="業務プロセスをAI前提で再設計するBPRの例" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<text x="15" y="62" text-anchor="start" font-size="13" font-weight="700" fill="#161616" stroke="none">現行</text>
+<text x="15" y="152" text-anchor="start" font-size="13" font-weight="700" fill="#161616" stroke="none">BPR後</text>
+<rect x="80" y="49" width="70" height="30" rx="8" fill="url(#dt)" stroke="none"/><rect x="75" y="44" width="70" height="30" rx="8" fill="#fff"/><text x="110" y="63.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">受付</text>
+<path d="M145 59 L165 59"/><path d="M158.9 62.5 L165 59 L158.9 55.5"/>
+<rect x="172" y="49" width="70" height="30" rx="8" fill="url(#dt)" stroke="none"/><rect x="167" y="44" width="70" height="30" rx="8" fill="#fff"/><text x="202" y="63.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">確認</text>
+<path d="M237 59 L257 59"/><path d="M250.9 62.5 L257 59 L250.9 55.5"/>
+<rect x="264" y="49" width="70" height="30" rx="8" fill="url(#dt)" stroke="none"/><rect x="259" y="44" width="70" height="30" rx="8" fill="#fff"/><text x="294" y="63.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">転記</text>
+<path d="M329 59 L349 59"/><path d="M342.9 62.5 L349 59 L342.9 55.5"/>
+<rect x="356" y="49" width="70" height="30" rx="8" fill="url(#dt)" stroke="none"/><rect x="351" y="44" width="70" height="30" rx="8" fill="#fff"/><text x="386" y="63.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">承認</text>
+<path d="M421 59 L441 59"/><path d="M434.9 62.5 L441 59 L434.9 55.5"/>
+<rect x="448" y="49" width="70" height="30" rx="8" fill="url(#dt)" stroke="none"/><rect x="443" y="44" width="70" height="30" rx="8" fill="#fff"/><text x="478" y="63.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">回答</text>
+<rect x="80" y="139" width="70" height="30" rx="8" fill="url(#dt)" stroke="none"/><rect x="75" y="134" width="70" height="30" rx="8" fill="#fff"/><text x="110" y="153.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">受付</text>
+<path d="M145 149 L183 149"/><path d="M176.9 152.5 L183 149 L176.9 145.5"/>
+<rect x="190" y="133" width="150" height="42" rx="8" fill="url(#dt)" stroke="none"/><rect x="185" y="128" width="150" height="42" rx="8" fill="#ffd23f"/><text x="260" y="153.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">AIによる自動判定</text>
+<path d="M335 149 L443 149"/><path d="M436.9 152.5 L443 149 L436.9 145.5"/>
+<rect x="450" y="139" width="70" height="30" rx="8" fill="url(#dt)" stroke="none"/><rect x="445" y="134" width="70" height="30" rx="8" fill="#fff"/><text x="480" y="153.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">回答</text>
+<path d="M260 170 V188 H360" fill="none"/>
+<path d="M354.9 191.5 L361 188 L354.9 184.5"/>
+<text x="366" y="192" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">例外のみ人が確認</text>
+<text x="270" y="104" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">工程そのものを再設計する</text>
+</svg><p class="cap"><b></b>現行の工程とBPR後の工程の比較</p></figure>
+  <ul class="bl">
+   <li><b class="k">ステークホルダーのニーズ</b>：経営層・現場の利用者・顧客・法務部門など、利害関係者ごとにAIへの要求が異なる。
+    <ul>
+     <li>課題：AIの予測は100%正しくならない。このため、<b>誤りの許容範囲</b>が関係者間で合意されていないと、導入後に「使えない」と判断される。</li>
+     <li>対策：<b>企画の段階</b>で、目標の評価指標、誤りが起きた場合の対応、人が判断に関与する範囲を関係者と合意する。</li>
+    </ul>
+   </li>
+   <li><b class="k">データサイエンティスト</b>：データの分析と機械学習モデルの構築によって、ビジネス課題に答えを出す専門職である。統計学・機械学習の知識、プログラミング、業務の理解を組み合わせる。
+    <ul><li>体制：実際のプロジェクトでは、データサイエンティストのほか、データ基盤を作るデータエンジニア、モデルを本番システムに組み込むエンジニア、業務の担当者が<b>役割を分担</b>する。</li></ul>
+   </li>
+   <li><b class="k">オープン・イノベーション</b>：自社の外部にある知識や技術を取り込み、また自社の技術を外部に提供して、新しい価値を生み出す考え方である。自社内で研究開発を完結させる「クローズド・イノベーション」と対比される。
+    <ul>
+     <li><b class="k">他企業や他業種との連携</b>：自社に不足するデータ・技術・人材を、他企業や他業種の企業との協業で補う。例として、製造業の企業がAI開発企業と組んで検査システムを開発する形がある。</li>
+     <li><b class="k">産学連携</b>：企業と大学・研究機関が共同で研究開発を行うことである。企業は最新の研究成果と研究者の知見を得て、大学は実データと実際の課題を得る。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f5fdc01"><svg viewBox="0 0 540 280" role="img" aria-label="自社を中心に、大学・研究機関、他企業、他業種、スタートアップが双方向の矢印でつながり、データ・技術・人材を持ち寄る構図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="245" y="99" width="60" height="62" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="240" y="94" width="60" height="62" rx="2" fill="#ffd23f"/>
+<rect x="248" y="102" width="14" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="248" y="116" width="14" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="248" y="130" width="14" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="274" y="102" width="14" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="274" y="116" width="14" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="274" y="130" width="14" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="264" y="144" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="270" y="178" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">自社</text>
+<path d="M249 23 L275 7 L301 23 L299 51 L251 51 Z" fill="url(#dt)" stroke="none"/>
+<path d="M244 18 L270 2 L296 18 Z" fill="#fff"/>
+<rect x="246" y="18" width="48" height="28" fill="#fff"/>
+<path d="M252 24 V42" stroke-width="2"/>
+<path d="M264 24 V42" stroke-width="2"/>
+<path d="M276 24 V42" stroke-width="2"/>
+<path d="M288 24 V42" stroke-width="2"/>
+<text x="306" y="30" text-anchor="start" font-size="12.5" font-weight="700" fill="#161616" stroke="none">大学・研究機関</text>
+<rect x="63" y="101" width="44" height="48" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="58" y="96" width="44" height="48" rx="2" fill="#fff"/>
+<rect x="66" y="104" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="66" y="118" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="84" y="104" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="84" y="118" width="6" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="74" y="132" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="80" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">他企業</text>
+<path d="M443 149 V122.6 L457.7 110.6 V122.6 L472.3 110.6 V122.6 H487 V149 Z" fill="url(#dt)" stroke="none"/>
+<rect x="470" y="96" width="8" height="24" fill="#fff"/>
+<path d="M438 144 V117.6 L452.7 105.6 V117.6 L467.3 105.6 V117.6 H482 V144 Z" fill="#fff"/>
+<rect x="454" y="132" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="460" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">他業種</text>
+<rect x="258" y="221" width="34" height="36" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="253" y="216" width="34" height="36" rx="2" fill="#fff"/>
+<rect x="261" y="224" width="1" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="274" y="224" width="1" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="264" y="240" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="300" y="242" text-anchor="start" font-size="12.5" font-weight="700" fill="#161616" stroke="none">スタートアップ</text>
+<path d="M270 56 L270 92"/>
+<path d="M266.4 85 L270 92 L273.6 85"/>
+<path d="M273.6 63 L270 56 L266.4 63"/>
+<path d="M110 128 L232 128"/>
+<path d="M225 131.6 L232 128 L225 124.4"/>
+<path d="M117 124.4 L110 128 L117 131.6"/>
+<path d="M430 128 L308 128"/>
+<path d="M315 124.4 L308 128 L315 131.6"/>
+<path d="M423 131.6 L430 128 L423 124.4"/>
+<path d="M270 186 L270 212"/>
+<path d="M266.4 205 L270 212 L273.6 205"/>
+<path d="M273.6 193 L270 186 L266.4 193"/>
+<text x="282" y="78" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">産学連携</text>
+<text x="170" y="112" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">データ・技術・人材</text>
+<path d="M139 144 V164 A11 6 0 0 0 161 164 V144" fill="#fff"/>
+<ellipse cx="150" cy="144" rx="11" ry="6" fill="#fff"/>
+<path d="M139 154 A11 6 0 0 0 161 154" stroke-width="1.8"/>
+<path d="M165 142 H174 L183 151 V166 H165 Z" fill="#fff"/>
+<path d="M174 142 V151 H183" stroke-width="1.8"/>
+<path d="M172 158 H170" stroke-width="1.8"/>
+<path d="M192.8 170 L192.8 162.3 Q192.8 154.6 200 154.6 Q207.2 154.6 207.2 162.3 L207.2 170 Z" fill="#fff"/>
+<circle cx="200" cy="150.2" r="3.9" fill="#fff"/>
+</svg><p class="cap"><b></b>外部の組織との連携によるオープン・イノベーション</p></figure>
+  <ul class="bl">
+   <li>国内外の議論：AIの開発・提供・利用について、各国の政府や国際機関が原則やガイドラインを定めている。日本では総務省と経済産業省が<b>「AI事業者ガイドライン」</b>を公表している（詳細は第10章）。</li>
+  </ul>
+  <aside class="pt2"><ul>
+   <li>BPRは「業務の部分的な効率化」ではなく、業務プロセス全体の再設計である。「既存業務をそのまま自動化する」という選択肢はBPRの説明として不適切である。</li>
+   <li>オープン・イノベーションの対義語はクローズド・イノベーション（自前主義）である。産学連携・他企業や他業種との連携は、オープン・イノベーションの具体的な形として出題される。</li>
+   <li>「精度を最大化すること」がプロジェクトの目的とする選択肢は誤りになりやすい。目的はビジネス課題の解決である。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>BPRの考え方は、Hammerが1990年の論文「Reengineering Work: Don't Automate, Obliterate」で提唱した。題名のとおり、既存業務の自動化よりも業務の廃止と再設計を重視する。<cite data-ref="hammer1990reengineering"></cite></li>
+   <li>「オープン・イノベーション」の語は、Chesbroughが2003年の著書で提唱した。<cite data-ref="chesbrough2003open"></cite></li>
+   <li>データサイエンティスト協会は2014年に、データサイエンティストに必要な力を「ビジネス力」「データサイエンス力」「データエンジニアリング力」の3つに整理した。<cite data-ref="dss2014skill"></cite></li>
+   <li>外部の参加者を募る事例として、Netflix Prize（2006〜2009年）がある。Netflix社は、自社の推薦システムCinematchの予測誤差（RMSE）を10%改善したチームに100万ドルの賞金を出すコンテストを開いた。<cite data-ref="bennett2007netflix"></cite></li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Hammerが1990年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>マイケル・ハマー（Michael Hammer, 1948–2008）：米国の経営学者で、MIT（マサチューセッツ工科大学）で計算機科学の教授を務めた。1990年の論文でBPR（ビジネスプロセス・リエンジニアリング）を提唱した。1993年にジェイムズ・チャンピーと共著『Reengineering the Corporation』を出した。</li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Chesbroughが2003年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>ヘンリー・チェスブロウ（Henry Chesbrough）：米国の経営学者で、カリフォルニア大学バークレー校で研究している。2003年の著書『Open Innovation』で、企業の外部の知識や技術を組み合わせて革新を生む考え方を示した。</li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="globe">
+  <h4><span class="on">3</span>AIシステムをサービスとして公開する際の注意点</h4>
+  <ul class="bl">
+   <li>AIシステムは、PythonとJupyter Notebookで開発し、Docker・クラウド・Web APIを組み合わせてサービスとして公開する。各技術の役割と利点・注意点を次の表に示す。</li>
+  </ul>
+  <figure class="tb" data-fid="f90f40d"><p class="cap top"><b></b>サービスとして公開するときに使う技術の役割</p><div class="scroll"><table class="stack"><thead><tr><th>技術</th><th>役割</th><th>利点・注意点</th></tr></thead><tbody>
+  <tr><td data-l="技術"><b class="k">Python</b></td><td data-l="役割">機械学習の開発で最も広く使われるプログラミング言語</td><td data-l="利点・注意点">数値計算・表データの処理・機械学習・ディープラーニングのライブラリがそろっている。</td></tr>
+  <tr><td data-l="技術"><b class="k">Jupyter Notebook</b></td><td data-l="役割">ブラウザ上でコードを1ブロックずつ実行し、結果・グラフ・説明文を1つの文書にまとめる開発環境</td><td data-l="利点・注意点">試行錯誤や分析に向く。実行順序で結果が変わるため、本番用のコードは整理し直す。</td></tr>
+  <tr><td data-l="技術"><b class="k">Docker</b></td><td data-l="役割">アプリケーションと、動作に必要なライブラリ・設定を「コンテナ」にまとめて実行する。</td><td data-l="利点・注意点">同じ実行環境を本番でも再現できる。版や設定の違いによる「開発者のPCでは動くが本番では動かない」問題を防ぐ。</td></tr>
+  <tr><td data-l="技術"><b class="k">クラウド</b></td><td data-l="役割">計算資源・ストレージ・ソフトウェアを、インターネット経由で必要な量だけ使う形態</td><td data-l="利点・注意点">GPUのような高価な計算資源を、購入せずに使用時間に応じて使える。</td></tr>
+  <tr><td data-l="技術"><b class="k">Web API</b></td><td data-l="役割">ネットワーク経由で機能を呼び出す窓口である。入力データを送ると予測結果が返る。</td><td data-l="利点・注意点">モデルの中身を知らなくても使えるため、AIをサービスとして提供する一般的な方法</td></tr>
+  </tbody></table></div></figure>
+  <ul class="bl">
+   <li>Pythonの主なライブラリ：数値計算のNumPy、表データの処理のpandas、機械学習のscikit-learn、ディープラーニングのPyTorchとTensorFlowがある。</li>
+   <li>公開の構成：学習済みモデルを実行環境ごとDockerコンテナにまとめてクラウドに置く。アプリは、Web API経由で予測結果を受け取る。</li>
+  </ul>
+  <figure class="il" data-fid="f059474"><svg viewBox="0 0 540 240" role="img" aria-label="スマートフォンのアプリがWeb APIに入力データを送り予測結果を受け取る。クラウドの中に、学習済みモデルとPython・ライブラリを入れたDockerコンテナがある" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="49" y="93" width="28" height="48" rx="5" fill="url(#dt)" stroke="none"/>
+<rect x="44" y="88" width="28" height="48" rx="5" fill="#fff"/>
+<rect x="49" y="95" width="18" height="28" rx="1" fill="#fff" stroke-width="1.6"/>
+<circle cx="58" cy="129" r="2" fill="#161616" stroke="none"/>
+<text x="58" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">アプリ</text>
+<rect x="205" y="23" width="330" height="212" rx="14" fill="url(#dt)" stroke="none"/>
+<rect x="200" y="18" width="330" height="212" rx="14" fill="#fff"/>
+<path d="M223.2 53 C216.2 53 216.2 43.2 223.2 43.2 C223.8 35.4 234.4 33.4 238.6 39 C242.8 32 255.4 34.2 255.4 42.6 C263.8 42.6 263.8 53 256.8 53 Z" fill="#fff"/>
+<text x="268" y="50" text-anchor="start" font-size="13.5" font-weight="700" fill="#161616" stroke="none">クラウド</text>
+<rect x="217" y="97" width="76" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="212" y="92" width="76" height="40" rx="8" fill="#ffd23f"/>
+<text x="250" y="116.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">Web API</text>
+<path d="M80 100 L206 100"/>
+<path d="M199 103.6 L206 100 L199 96.4"/>
+<text x="140" y="92" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">入力データ</text>
+<path d="M206 124 L80 124"/>
+<path d="M87 120.4 L80 124 L87 127.6"/>
+<text x="140" y="142" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">予測結果</text>
+<rect x="317" y="71" width="200" height="140" rx="4" fill="url(#dt)" stroke="none"/>
+<rect x="312" y="66" width="200" height="140" rx="4" fill="#fff"/>
+<path d="M320 72 V200" stroke-width="1.2"/>
+<path d="M343 72 V200" stroke-width="1.2"/>
+<path d="M366 72 V200" stroke-width="1.2"/>
+<path d="M389 72 V200" stroke-width="1.2"/>
+<path d="M412 72 V200" stroke-width="1.2"/>
+<path d="M435 72 V200" stroke-width="1.2"/>
+<path d="M458 72 V200" stroke-width="1.2"/>
+<path d="M481 72 V200" stroke-width="1.2"/>
+<path d="M504 72 V200" stroke-width="1.2"/>
+<rect x="324" y="58" width="128" height="20" rx="3" fill="#fff"/>
+<text x="388" y="73" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">Dockerコンテナ</text>
+<rect x="337" y="100" width="160" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="332" y="95" width="160" height="34" rx="8" fill="#ffd23f"/>
+<text x="412" y="116.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">学習済みモデル</text>
+<rect x="337" y="152" width="160" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="332" y="147" width="160" height="34" rx="8" fill="#fff"/>
+<text x="412" y="168.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">Python・ライブラリ</text>
+<path d="M288 112 L326 112"/>
+<path d="M319 115.6 L326 112 L319 108.4"/>
+<rect x="43" y="177.7" width="44" height="27.3" rx="3" fill="url(#dt)" stroke="none"/>
+<rect x="38" y="172.7" width="44" height="27.3" rx="3" fill="#fff"/>
+<rect x="43" y="177.7" width="34" height="17.3" rx="1" fill="#fff" stroke-width="1.6"/>
+<path d="M31 200 H89 L84 206 H36 Z" fill="#fff"/>
+<text x="60" y="226" text-anchor="middle" font-size="12" fill="#161616" stroke="none">Jupyter Notebook</text>
+<path d="M92 190 L306 186"/>
+<path d="M299.1 189.7 L306 186 L298.9 182.5"/>
+<text x="150" y="182" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">デプロイ</text>
+</svg><p class="cap"><b></b>Docker・クラウド・Web APIによるモデルの公開の構成</p></figure>
+  <ul class="bl">
+   <li>公開する局面で確認する事項：
+    <ul>
+     <li><b>推論の速度と費用</b>：利用者数が増えたときに応答時間と計算費用が許容範囲に収まるか。</li>
+     <li><b>入力の想定外</b>：学習データと異なる入力（形式の誤り、想定外の画像など）に対して、エラーや注意表示を返せるか。</li>
+     <li><b>セキュリティ</b>：APIの認証、入力を細工してモデルをだます攻撃（敵対的サンプル）への対策があるか。</li>
+     <li><b>説明と表示</b>：AIを使っていること、AIの出力が誤りうることを利用者に示しているか。</li>
+    </ul>
+   </li>
+  </ul>
+  <aside class="pt2"><ul>
+   <li>Docker＝実行環境の再現（コンテナ）、Web API＝機能の呼び出し窓口、クラウド＝計算資源の利用形態、と役割で区別する。</li>
+   <li>Jupyter Notebookは開発・分析の道具であり、本番運用の仕組みではない。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>米国国立標準技術研究所（NIST）はクラウドを、5つの特徴（オンデマンド・セルフサービスなど）、3つのサービスモデル（SaaS・PaaS・IaaS）、4つの配置モデル（パブリック・プライベート・コミュニティ・ハイブリッド）で定義した。<cite data-ref="mell2011nist"></cite></li>
+   <li>Dockerのコンテナはホストのオペレーティングシステムのカーネルを共有するため、OSごと仮想化する仮想マシンより軽量に起動できる。<cite data-ref="merkel2014docker"></cite></li>
+   <li>Jupyter Notebookは、コード・結果・説明文をまとめて再現可能な計算の記録として公開する形式として提案された。<cite data-ref="kluyver2016jupyter"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="chart">
+  <h4><span class="on">4</span>モデルのヘルスモニタリングとライフサイクル管理</h4>
+  <ul class="bl">
+   <li><b class="k">MLOps</b>（Machine Learning Operations）：機械学習モデルの開発（Dev）と運用（Ops）を一体として、データ収集・学習・デプロイ・監視の循環を自動化し、継続的に回す取り組みである。監視で劣化を検知したら、再学習する。ソフトウェア開発のDevOpsを機械学習に広げた考え方である。</li>
+  </ul>
+  <figure class="il" data-fid="fc5c4f6"><svg viewBox="0 0 540 250" role="img" aria-label="データ収集・準備、学習・評価、デプロイ、監視の4段階を楕円上に置いた循環図。監視で劣化を検知するとデータ収集へ戻る" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M346.7 45.3 L348.5 45.8 L350.4 46.3 L352.2 46.8 L353.9 47.3 L355.7 47.8 L357.5 48.3 L359.3 48.9 L361 49.4 L362.7 50 L364.5 50.6 L366.2 51.1 L367.9 51.7 L369.5 52.3 L371.2 52.9 L372.9 53.6 L374.5 54.2 L376.1 54.8 L377.7 55.5 L379.3 56.2 L380.9 56.8 L382.5 57.5 L384 58.2 L385.6 58.9 L387.1 59.6 L388.6 60.4 L390.1 61.1 L391.6 61.8 L393 62.6 L394.5 63.3 L395.9 64.1 L397.3 64.9 L398.7 65.6 L400.1 66.4 L401.4 67.2 L402.7 68 L404.1 68.9 L405.4 69.7 L406.6 70.5 L407.9 71.4 L409.1 72.2 L410.4 73.1 L411.6 73.9 L412.8 74.8 L413.9 75.7 L415.1 76.6 L416.2 77.4 L417.3 78.3 L418.4 79.2 L419.5 80.2 L420.5 81.1 L421.6 82 L422.6 82.9 L423.5 83.9 L424.5 84.8 L425.5 85.8 L426.4 86.7 L427.3 87.7 L428.2 88.6 L429 89.6 L429.9 90.6 L430.7 91.6 L431.5 92.5 L432.3 93.5 L433 94.5 L433.7 95.5 L434.4 96.5 L435.1 97.5 L435.8 98.6 L436.4 99.6 L437.1 100.6 L437.6 101.6 L438.2 102.6 L438.8 103.7 L439.3 104.7"/>
+<path d="M432.9 100.1 L439.3 104.7 L439.3 96.8"/>
+<path d="M439.3 151.3 L438.8 152.3 L438.2 153.4 L437.6 154.4 L437.1 155.4 L436.4 156.4 L435.8 157.4 L435.1 158.5 L434.4 159.5 L433.7 160.5 L433 161.5 L432.3 162.5 L431.5 163.5 L430.7 164.4 L429.9 165.4 L429 166.4 L428.2 167.4 L427.3 168.3 L426.4 169.3 L425.5 170.2 L424.5 171.2 L423.5 172.1 L422.6 173.1 L421.6 174 L420.5 174.9 L419.5 175.8 L418.4 176.8 L417.3 177.7 L416.2 178.6 L415.1 179.4 L413.9 180.3 L412.8 181.2 L411.6 182.1 L410.4 182.9 L409.1 183.8 L407.9 184.6 L406.6 185.5 L405.4 186.3 L404.1 187.1 L402.7 188 L401.4 188.8 L400.1 189.6 L398.7 190.4 L397.3 191.1 L395.9 191.9 L394.5 192.7 L393 193.4 L391.6 194.2 L390.1 194.9 L388.6 195.6 L387.1 196.4 L385.6 197.1 L384 197.8 L382.5 198.5 L380.9 199.2 L379.3 199.8 L377.7 200.5 L376.1 201.2 L374.5 201.8 L372.9 202.4 L371.2 203.1 L369.5 203.7 L367.9 204.3 L366.2 204.9 L364.5 205.4 L362.7 206 L361 206.6 L359.3 207.1 L357.5 207.7 L355.7 208.2 L353.9 208.7 L352.2 209.2 L350.4 209.7 L348.5 210.2 L346.7 210.7 L344.9 211.2 L343 211.6 L341.2 212 L339.3 212.5 L337.4 212.9 L335.6 213.3 L333.7 213.7 L331.8 214.1 L329.9 214.5 L327.9 214.8 L326 215.2 L324.1 215.5"/>
+<path d="M330.4 210.7 L324.1 215.5 L331.6 217.8"/>
+<path d="M215.9 215.5 L214 215.2 L212.1 214.8 L210.1 214.5 L208.2 214.1 L206.3 213.7 L204.4 213.3 L202.6 212.9 L200.7 212.5 L198.8 212 L197 211.6 L195.1 211.2 L193.3 210.7 L191.5 210.2 L189.6 209.7 L187.8 209.2 L186.1 208.7 L184.3 208.2 L182.5 207.7 L180.7 207.1 L179 206.6 L177.3 206 L175.5 205.4 L173.8 204.9 L172.1 204.3 L170.5 203.7 L168.8 203.1 L167.1 202.4 L165.5 201.8 L163.9 201.2 L162.3 200.5 L160.7 199.8 L159.1 199.2 L157.5 198.5 L156 197.8 L154.4 197.1 L152.9 196.4 L151.4 195.6 L149.9 194.9 L148.4 194.2 L147 193.4 L145.5 192.7 L144.1 191.9 L142.7 191.1 L141.3 190.4 L139.9 189.6 L138.6 188.8 L137.3 188 L135.9 187.1 L134.6 186.3 L133.4 185.5 L132.1 184.6 L130.9 183.8 L129.6 182.9 L128.4 182.1 L127.2 181.2 L126.1 180.3 L124.9 179.4 L123.8 178.6 L122.7 177.7 L121.6 176.8 L120.5 175.8 L119.5 174.9 L118.4 174 L117.4 173.1 L116.5 172.1 L115.5 171.2 L114.5 170.2 L113.6 169.3 L112.7 168.3 L111.8 167.4 L111 166.4 L110.1 165.4 L109.3 164.4 L108.5 163.5 L107.7 162.5 L107 161.5 L106.3 160.5 L105.6 159.5 L104.9 158.5 L104.2 157.4 L103.6 156.4 L102.9 155.4 L102.4 154.4 L101.8 153.4 L101.2 152.3 L100.7 151.3"/>
+<path d="M107.1 155.9 L100.7 151.3 L100.7 159.2"/>
+<path d="M100.7 104.7 L101.2 103.7 L101.8 102.6 L102.4 101.6 L102.9 100.6 L103.6 99.6 L104.2 98.6 L104.9 97.5 L105.6 96.5 L106.3 95.5 L107 94.5 L107.7 93.5 L108.5 92.5 L109.3 91.6 L110.1 90.6 L111 89.6 L111.8 88.6 L112.7 87.7 L113.6 86.7 L114.5 85.8 L115.5 84.8 L116.5 83.9 L117.4 82.9 L118.4 82 L119.5 81.1 L120.5 80.2 L121.6 79.2 L122.7 78.3 L123.8 77.4 L124.9 76.6 L126.1 75.7 L127.2 74.8 L128.4 73.9 L129.6 73.1 L130.9 72.2 L132.1 71.4 L133.4 70.5 L134.6 69.7 L135.9 68.9 L137.3 68 L138.6 67.2 L139.9 66.4 L141.3 65.6 L142.7 64.9 L144.1 64.1 L145.5 63.3 L147 62.6 L148.4 61.8 L149.9 61.1 L151.4 60.4 L152.9 59.6 L154.4 58.9 L156 58.2 L157.5 57.5 L159.1 56.8 L160.7 56.2 L162.3 55.5 L163.9 54.8 L165.5 54.2 L167.1 53.6 L168.8 52.9 L170.5 52.3 L172.1 51.7 L173.8 51.1 L175.5 50.6 L177.3 50 L179 49.4 L180.7 48.9 L182.5 48.3 L184.3 47.8 L186.1 47.3 L187.8 46.8 L189.6 46.3 L191.5 45.8 L193.3 45.3"/>
+<path d="M187.4 50.6 L193.3 45.3 L185.6 43.6"/>
+
+<rect x="205" y="24" width="140" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="200" y="19" width="140" height="34" rx="8" fill="#fff"/>
+<text x="270" y="40.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">データ収集・準備</text>
+<rect x="395" y="116" width="110" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="390" y="111" width="110" height="34" rx="8" fill="#fff"/>
+<text x="445" y="132.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">学習・評価</text>
+<rect x="227" y="208" width="96" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="222" y="203" width="96" height="34" rx="8" fill="#fff"/>
+<text x="270" y="224.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">デプロイ</text>
+<rect x="60" y="116" width="80" height="34" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="55" y="111" width="80" height="34" rx="8" fill="#ffd23f"/>
+<text x="95" y="132.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">監視</text>
+<text x="270" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="#161616" stroke="none">MLOps</text>
+<text x="270" y="144" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">循環を自動化</text>
+<text x="62" y="52" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">劣化を検知</text>
+<text x="62" y="68" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">したら再学習</text>
+</svg><p class="cap"><b></b>データ収集から監視・再学習までのMLOpsの循環</p></figure>
+  <ul class="bl">
+   <li class="advl">Googleは、MLOpsの成熟度を次の表の3段階（Lv.0〜Lv.2）で説明している。段階が上がるほど、<b>自動化する範囲</b>が広がる。<cite data-ref="gl-google-mlops"></cite></li>
+  </ul>
+  <figure class="tb" data-fid="f9d03aa"><p class="cap top"><b></b>MLOpsの成熟度の3段階（Googleの説明による）</p><div class="scroll"><table class="stack lvt"><thead><tr><th>レベル</th><th>名称</th><th>自動化の範囲</th></tr></thead><tbody>
+  <tr><td data-l="レベル" class="lvc"><span class="lv">Lv.0</span><svg class="lvi" viewBox="0 0 96 72" aria-hidden="true" fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="44" y="26" width="22" height="18" rx="3" fill="url(#dt)" stroke="none" transform="translate(3 3)"/><rect x="44" y="26" width="22" height="18" rx="3" fill="#ffd23f"/><circle cx="20" cy="15" r="6" fill="#fff"/><path d="M20 21v17M20 38l-6 13M20 38l6 13M20 27l24 6"/><rect x="78" y="10" width="13" height="40" rx="2" fill="url(#dt)" stroke="none" transform="translate(3 3)"/><rect x="78" y="10" width="13" height="40" rx="2" fill="#fff"/><path d="M81 18h7M81 26h7M81 34h7"/><path d="M67 35h8M72 32l3 3-3 3"/><text x="48" y="67" text-anchor="middle" font-size="10" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">手作業</text></svg></td><td data-l="名称">レベル0</td><td data-l="自動化の範囲">手作業でのデプロイ</td></tr>
+  <tr><td data-l="レベル" class="lvc"><span class="lv">Lv.1</span><svg class="lvi" viewBox="0 0 96 72" aria-hidden="true" fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="48" cy="30" r="19" fill="url(#dt)" stroke="none" transform="translate(3 3)"/><circle cx="48" cy="30" r="19" fill="#fff"/><rect x="40" y="5" width="16" height="12" rx="2" fill="#fff"/><path d="M44 9h8M44 13h8" stroke-width="1.4"/><rect x="57" y="38" width="16" height="12" rx="2" fill="#ffd23f"/><rect x="23" y="38" width="16" height="12" rx="2" fill="#fff"/><circle cx="31" cy="44" r="3" stroke-width="1.4"/><path d="M63 25l4 5 4-5"/><path d="M51 45l-4 4 4 4"/><path d="M25 31l4-5 4 5"/><text x="48" y="67" text-anchor="middle" font-size="10" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">学習を自動化</text></svg></td><td data-l="名称">レベル1</td><td data-l="自動化の範囲">学習パイプラインの自動化による継続的な学習</td></tr>
+  <tr><td data-l="レベル" class="lvc"><span class="lv">Lv.2</span><svg class="lvi" viewBox="0 0 96 72" aria-hidden="true" fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="12" width="26" height="32" rx="3" fill="url(#dt)" stroke="none" transform="translate(3 3)"/><rect x="6" y="12" width="26" height="32" rx="3" fill="#fff"/><text x="19" y="32" text-anchor="middle" font-size="9" font-weight="700" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">&lt;/&gt;</text><circle cx="31" cy="13" r="6" fill="#ffd23f"/><path d="M28.5 13l2 2 3.5-4" stroke-width="1.6"/><path d="M33 30h9M39 27l3 3-3 3"/><circle cx="66" cy="30" r="16" fill="url(#dt)" stroke="none" transform="translate(3 3)"/><circle cx="66" cy="30" r="16" fill="#fff"/><rect x="59" y="7" width="14" height="10" rx="2" fill="#fff"/><rect x="74" y="36" width="14" height="10" rx="2" fill="#ffd23f"/><rect x="45" y="36" width="14" height="10" rx="2" fill="#fff"/><path d="M79 27l3 4 3-4"/><path d="M47 33l3-4 3 4"/><text x="48" y="67" text-anchor="middle" font-size="10" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">CI/CDも自動化</text></svg></td><td data-l="名称">レベル2</td><td data-l="自動化の範囲">パイプライン自体のCI/CDの自動化</td></tr>
+  </tbody></table></div></figure>
+  <ul class="bl">
+   <li>モデルの劣化：運用中のモデルの精度は、<b>時間とともに下がる</b>ことがある。
+    <ul>
+     <li><b>データドリフト</b>：入力データの分布が学習時から変わることである。例：新製品の登場で、購買データの傾向が変わる。</li>
+     <li><b>コンセプトドリフト</b>：入力と正解の関係そのものが変わることである。例：同じ取引の特徴でも、不正の手口の変化で「不正」の判定基準が変わる。</li>
+     <li>対応：精度が許容できる下限を下回る前に、再学習する。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f3c283e"><svg viewBox="0 0 540 230" role="img" aria-label="運用中にドリフトで精度が下がり、再学習で回復するグラフ" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 200 L515 200"/><path d="M508.9 203.5 L515 200 L508.9 196.5"/>
+<path d="M60 200 L60 22"/><path d="M63.5 28.1 L60 22 L56.5 28.1"/>
+<text x="52" y="36" text-anchor="end" font-size="13" fill="#161616" stroke="none">精度</text>
+<text x="512" y="220" text-anchor="end" font-size="13" fill="#161616" stroke="none">時間</text>
+<path d="M60 130 L505 130" stroke-dasharray="6 5" stroke-width="1.8"/>
+<text x="505" y="150" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none">許容下限</text>
+<path d="M60 60 L95 60 L95 60 L100.2 60.2 L105.5 60.5 L110.8 61 L116 61.6 L121.2 62.2 L126.5 63 L131.8 63.8 L137 64.7 L142.2 65.7 L147.5 66.7 L152.8 67.9 L158 69 L163.2 70.3 L168.5 71.6 L173.8 72.9 L179 74.3 L184.2 75.8 L189.5 77.3 L194.8 78.8 L200 80.5 L205.2 82.1 L210.5 83.8 L215.8 85.6 L221 87.4 L226.2 89.2 L231.5 91.1 L236.8 93.1 L242 95 L247.2 97.1 L252.5 99.1 L257.8 101.2 L263 103.4 L268.2 105.6 L273.5 107.8 L278.8 110.1 L284 112.4 L289.2 114.7 L294.5 117.1 L299.8 119.5 L305 122" fill="none" stroke-width="3"/>
+<path d="M305 122 L305 60" fill="none" stroke-width="3"/>
+<path d="M305 60 L310 60.1 L315 60.4 L320 60.8 L325 61.3 L330 61.9 L335 62.5 L340 63.2 L345 64 L350 64.8 L355 65.7 L360 66.6 L365 67.6 L370 68.6 L375 69.7 L380 70.8 L385 72 L390 73.2 L395 74.5 L400 75.8 L405 77.2 L410 78.5 L415 80 L420 81.5 L425 83 L430 84.5 L435 86.1 L440 87.7 L445 89.4 L450 91.1 L455 92.8 L460 94.6 L465 96.4 L470 98.2 L475 100.1 L480 102 L485 103.9 L490 105.9 L495 107.9 L500 109.9 L505 112" fill="none" stroke-width="3"/>
+<path d="M95 60 L95 200" stroke-dasharray="6 5" stroke-width="1.5" stroke="#5d5d5d"/>
+<path d="M305 40 L305 60" stroke-dasharray="6 5" stroke-width="1.5" stroke="#5d5d5d"/>
+<text x="95" y="52" text-anchor="middle" font-size="12" fill="#161616" stroke="none">運用開始</text>
+<text x="305" y="34" text-anchor="middle" font-size="12" fill="#161616" stroke="none">再学習</text>
+<text x="160" y="112" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">ドリフトで低下</text>
+</svg><p class="cap"><b></b>ドリフトによる精度の低下と、再学習の時期</p></figure>
+  <ul class="bl">
+   <li><b>ヘルスモニタリング</b>：運用中のモデルの状態を継続的に測ることである。監視する項目は次のとおりである。
+    <ul>
+     <li>入力データの分布（欠損の割合、値の範囲、平均の変化）</li>
+     <li>予測結果の分布（あるクラスの予測が急に増えていないか）</li>
+     <li>精度（正解が後から得られる場合）</li>
+     <li>応答時間・エラー率などのシステム指標</li>
+    </ul>
+   </li>
+   <li><b>ライフサイクル管理</b>：モデルを作ってから廃止するまでを管理することである。
+    <ul>
+     <li>バージョン管理：学習に使ったデータ・コード・ハイパーパラメータ・モデルを<b>組で記録</b>する。理由：問題が起きたとき、どのモデルがどのデータから作られたかを特定するためである。</li>
+     <li>再学習：新しいデータで定期的、または<b>劣化を検知したとき</b>に学習し直す。</li>
+     <li>切り戻し（ロールバック）：新しいモデルに問題があれば、<b>以前のモデルに戻す</b>。</li>
+    </ul>
+   </li>
+  </ul>
+  <aside class="pt2"><ul>
+   <li>データドリフト＝入力の分布の変化、コンセプトドリフト＝入力と出力の関係の変化、と区別する。</li>
+   <li>「一度学習したモデルは運用中に精度が変わらない」という選択肢は誤りである。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>Sculleyらは2015年に、「実際の機械学習システムでは機械学習のコードは全体の小さな一部であり、データ収集・特徴量抽出・監視などの周辺部分が保守費用（技術的負債）を生む」と指摘した。<cite data-ref="sculley2015hidden"></cite></li>
+   <li>Gamaらの整理では、入力と出力の同時分布 \( p(\boldsymbol{x}, y) \) の変化をコンセプトドリフトと呼び、そのうち \( p(y \mid \boldsymbol{x}) \) が変わるものを実際のコンセプトドリフト（real concept drift）、\( p(\boldsymbol{x}) \) のみが変わるものを仮想ドリフト（virtual drift）と区別する。<cite data-ref="gama2014survey"></cite></li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Sculleyらは2015年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>D・スカリー（D. Sculley）：Googleで機械学習システムを研究した計算機科学者。2015年に共著者と論文「Hidden Technical Debt in Machine Learning Systems」を発表した。この論文は、MLOpsの必要性を論じる際によく引用される。</li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Gamaらの整理"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>ジョアン・ガマ（João Gama）：ポルトガルのポルト大学の計算機科学者で、データストリームからの学習を研究している。2014年に共著者と、コンセプトドリフトへの適応手法の総説を発表した。</li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="shield">
+  <h4><span class="on">5</span>AIの運用に必要な事項</h4>
+  <ul class="bl">
+   <li>運用体制：監視・異常の検知・対応の担当者と、判断の権限をもつ責任者を<b>事前に決める</b>。理由：AIの誤りが起きてから担当を決めると、対応が遅れて被害が広がるためである。</li>
+   <li>人の関与：誤りの影響が大きい判断（融資・採用・医療など）では、AIの出力を<b>人が確認してから最終判断</b>する仕組みを置く。</li>
+   <li>説明責任：利用者や顧客から判断の理由を問われたときに説明できるよう、<b>入力・出力・モデルの版</b>を記録しておく。</li>
+   <li>継続的な評価：運用開始後も、精度に加えて<b>公平性・安全性・プライバシー</b>への影響を定期的に評価する。</li>
+   <li>インシデント対応：誤作動や情報漏えいが起きた場合の、サービスの<b>停止・切り戻し・利用者への連絡</b>の手順を用意する。</li>
+  </ul>
+  <figure class="il" data-fid="f4ea299"><svg viewBox="0 0 540 160" role="img" aria-label="監視から記録・報告までの運用の手順" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="20" y="45" width="88" height="50" rx="8" fill="url(#dt)" stroke="none"/><rect x="15" y="40" width="88" height="50" rx="8" fill="#fff"/><text x="59" y="69.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">監視</text>
+<path d="M103 65 L119 65"/><path d="M112.9 68.5 L119 65 L112.9 61.5"/>
+<rect x="126" y="45" width="88" height="50" rx="8" fill="url(#dt)" stroke="none"/><rect x="121" y="40" width="88" height="50" rx="8" fill="#fff"/><text x="165" y="69.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">異常の検知</text>
+<path d="M209 65 L225 65"/><path d="M218.9 68.5 L225 65 L218.9 61.5"/>
+<rect x="232" y="45" width="88" height="50" rx="8" fill="url(#dt)" stroke="none"/><rect x="227" y="40" width="88" height="50" rx="8" fill="#fff"/><text x="271" y="69.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">原因分析</text>
+<path d="M315 65 L331 65"/><path d="M324.9 68.5 L331 65 L324.9 61.5"/>
+<rect x="338" y="45" width="88" height="50" rx="8" fill="url(#dt)" stroke="none"/><rect x="333" y="40" width="88" height="50" rx="8" fill="#ffd23f"/><text x="377" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">対応</text><text x="377" y="78.5" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">再学習など</text>
+<path d="M421 65 L437 65"/><path d="M430.9 68.5 L437 65 L430.9 61.5"/>
+<rect x="444" y="45" width="88" height="50" rx="8" fill="url(#dt)" stroke="none"/><rect x="439" y="40" width="88" height="50" rx="8" fill="#fff"/><text x="483" y="69.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">記録・報告</text>
+<path d="M471 90 V122 H59 V96" fill="none" stroke-dasharray="6 5"/>
+<path d="M62.5 100.1 L59 94 L55.5 100.1"/>
+<text x="265" y="142" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">運用体制と責任分担を事前に決める</text>
+</svg><p class="cap"><b></b>監視から記録・報告までの運用の手順</p></figure>
+  <aside class="pt2"><ul>
+   <li>運用で必要な事項は、技術面（監視・再学習）と組織面（体制・責任・説明）の両方である。技術面のみを挙げる選択肢は不十分と判断する。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>総務省と経済産業省は2024年4月19日に「AI事業者ガイドライン（第1.0版）」を公表し、AI開発者・AI提供者・AI利用者の3つの主体ごとに取り組むべき事項を示した。<cite data-ref="gl-aibiz2024"></cite></li>
+  </ul></aside>
+ </section>
+</div>
+<div data-body="t36">
+ <section class="ob" data-ic="data">
+  <h4><span class="on">1</span>学習データの取得・利用の注意点</h4>
+  <ul class="bl">
+   <li>AIの性能は学習データの量と質で決まる。このため、データの取得の段階で、<b>権利・量・質・偏り</b>を確認する。</li>
+   <li>データを扱う順序：収集・前処理・アノテーション・分割・学習・評価の順に扱う。分割したテストデータは、学習に使わず、評価だけに使う。</li>
+  </ul>
+  <figure class="il" data-fid="f773d2d"><svg viewBox="0 0 540 200" role="img" aria-label="収集・前処理・アノテーションの後に分割し、学習用データは学習へ、テストデータは学習を通らずに評価へ直接送られる流れ図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+
+<rect x="39" y="31" width="112" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="34" y="26" width="112" height="40" rx="8" fill="#fff"/>
+<text x="90" y="50.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">収集</text>
+<rect x="179" y="31" width="112" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="174" y="26" width="112" height="40" rx="8" fill="#fff"/>
+<text x="230" y="50.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">前処理</text>
+<rect x="330" y="31" width="130" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="325" y="26" width="130" height="40" rx="8" fill="#fff"/>
+<text x="390" y="50.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">アノテーション</text>
+<path d="M146 46 L174 46"/>
+<path d="M167 49.6 L174 46 L167 42.4"/>
+<path d="M286 46 L325 46"/>
+<path d="M318 49.6 L325 46 L318 42.4"/>
+<path d="M390 66 L390 82 L90 82 L90 102"/>
+<path d="M86.4 95 L90 102 L93.6 95"/>
+<rect x="45" y="109" width="100" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="40" y="104" width="100" height="40" rx="8" fill="#ffd23f"/>
+<text x="90" y="128.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">分割</text>
+<rect x="215" y="109" width="100" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="210" y="104" width="100" height="40" rx="8" fill="#fff"/>
+<text x="260" y="128.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">学習</text>
+<rect x="395" y="109" width="100" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="390" y="104" width="100" height="40" rx="8" fill="#fff"/>
+<text x="440" y="128.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">評価</text>
+<path d="M140 118 L210 118"/>
+<path d="M203 121.6 L210 118 L203 114.4"/>
+<text x="175" y="110" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">学習用</text>
+<path d="M310 124 L390 124"/>
+<path d="M383 127.6 L390 124 L383 120.4"/>
+<text x="350" y="116" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">モデル</text>
+<path d="M90 144 L90 186 L440 186 L440 144" stroke-dasharray="6 5"/>
+<path d="M443.6 151 L440 144 L436.4 151"/>
+<text x="265" y="180" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">テストデータ（学習に使わない）</text>
+<circle cx="0" cy="0" r="6" fill="#ffd23f" stroke-width="2"><animateMotion path="M90 46 L230 46 L390 46 L390 82 L90 82 L90 118 L260 118 L260 124 L440 124" dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.9;1"/></circle>
+<circle cx="0" cy="0" r="6" fill="#fff" stroke-width="2"><animateMotion path="M90 46 L230 46 L390 46 L390 82 L90 82 L90 186 L440 186 L440 130" dur="6s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.9;1"/></circle>
+<rect x="39" y="31" width="112" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="34" y="26" width="112" height="40" rx="8" fill="#fff"/>
+<text x="90" y="50.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">収集</text>
+<rect x="179" y="31" width="112" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="174" y="26" width="112" height="40" rx="8" fill="#fff"/>
+<text x="230" y="50.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">前処理</text>
+<rect x="330" y="31" width="130" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="325" y="26" width="130" height="40" rx="8" fill="#fff"/>
+<text x="390" y="50.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">アノテーション</text>
+<rect x="45" y="109" width="100" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="40" y="104" width="100" height="40" rx="8" fill="#ffd23f"/>
+<text x="90" y="128.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">分割</text>
+<rect x="215" y="109" width="100" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="210" y="104" width="100" height="40" rx="8" fill="#fff"/>
+<text x="260" y="128.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">学習</text>
+<rect x="395" y="109" width="100" height="40" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="390" y="104" width="100" height="40" rx="8" fill="#fff"/>
+<text x="440" y="128.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">評価</text>
+</svg><p class="cap"><b></b>学習データを扱う順序とテストデータの流れ（動く図）</p></figure>
+  <ul class="bl">
+   <li>学習データの入手先は、自社データ・オープンデータセット・新たな収集・Webからの収集の4つに分けられる。既存のデータは利用目的・利用条件・著作権の確認が必要であり、新たな収集には費用と時間がかかる。各入手先の内容と注意点を次の表に示す。</li>
+  </ul>
+  <figure class="tb" data-fid="fe3fc35"><p class="cap top"><b></b>学習データの入手先</p><div class="scroll"><table class="stack"><thead><tr><th>入手先</th><th>内容</th><th>注意点</th></tr></thead><tbody>
+  <tr><td data-l="入手先"><b>自社データ</b></td><td data-l="内容">業務で蓄積したデータ</td><td data-l="注意点">利用目的が取得時の目的の範囲内かを確認する。</td></tr>
+  <tr><td data-l="入手先"><b class="k">オープンデータセット</b></td><td data-l="内容">研究機関や企業が公開し、誰でも入手できるデータセットである。例：手書き数字のMNIST、画像分類のImageNet、物体検出のCOCO。</td><td data-l="注意点">利用条件はデータセットごとに異なる（下記のライセンス・利用規約）。</td></tr>
+  <tr><td data-l="入手先"><b>新たな収集</b></td><td data-l="内容">センサ・カメラ・アンケートなどで新たに集める。</td><td data-l="注意点">収集に費用と時間がかかる。</td></tr>
+  <tr><td data-l="入手先"><b>Webからの収集</b></td><td data-l="内容">Webページから自動でデータを集める（スクレイピング）。</td><td data-l="注意点">サイトの利用規約と著作権を確認する。</td></tr>
+  </tbody></table></div></figure>
+  <ul class="bl">
+   <li><b class="k">コーパス</b>：言語の研究や自然言語処理のために、文章や音声を大量に集め、検索・分析できる形に整理したデータの集まりである。品詞や意味などの情報（タグ）を付けたコーパスもある。</li>
+  </ul>
+  <figure class="il" data-fid="fabb7c1"><svg viewBox="0 0 540 175" role="img" aria-label="4つのデータセットを、手書き数字のマス、物体名付きの写真、物体を枠で囲んだ写真、文章の吹き出しと音声の波形で表したカード" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="17" y="19" width="120" height="150" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="12" y="14" width="120" height="150" rx="8" fill="#fff"/>
+<text x="72" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">MNIST</text>
+<text x="72" y="154" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">手書き数字の画像</text>
+<rect x="26" y="70" width="28" height="32" fill="#fff" stroke-width="1.6"/>
+<path d="M8 6 L18 6 L10 26" transform="translate(26 71)" stroke-width="2.4"/>
+<rect x="58" y="70" width="28" height="32" fill="#fff" stroke-width="1.6"/>
+<path d="M9 10 Q14 2 18 10 Q18 16 8 26 H19" transform="translate(58 71)" stroke-width="2.4"/>
+<rect x="90" y="70" width="28" height="32" fill="#fff" stroke-width="1.6"/>
+<path d="M12 4 L12 26" transform="translate(90 71)" stroke-width="2.4"/>
+<rect x="149" y="19" width="120" height="150" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="144" y="14" width="120" height="150" rx="8" fill="#fff"/>
+<text x="204" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">ImageNet</text>
+<text x="204" y="154" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">画像と物体名</text>
+<rect x="171" y="59" width="76" height="52" rx="3" fill="url(#dt)" stroke="none"/>
+<rect x="166" y="54" width="76" height="52" rx="3" fill="#fff"/>
+<path d="M170 101 L192.6 77.4 L207.8 90.4 L219.2 82.6 L238 101" stroke-width="1.8"/>
+<circle cx="223" cy="68.6" r="5.2" fill="#ffd23f" stroke-width="1.6"/>
+<rect x="180" y="112" width="48" height="20" rx="10" fill="#ffd23f"/>
+<text x="204" y="126" text-anchor="middle" font-size="12" font-weight="700" fill="#161616" stroke="none">山</text>
+<rect x="281" y="19" width="120" height="150" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="276" y="14" width="120" height="150" rx="8" fill="#fff"/>
+<text x="336" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">COCO</text>
+<text x="336" y="154" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">物体検出・領域</text>
+<rect x="303" y="59" width="76" height="64" rx="3" fill="url(#dt)" stroke="none"/>
+<rect x="298" y="54" width="76" height="64" rx="3" fill="#fff"/>
+<path d="M302 113 L324.6 82.8 L339.8 98.8 L351.2 89.2 L370 113" stroke-width="1.8"/>
+<circle cx="355" cy="71.9" r="6.4" fill="#ffd23f" stroke-width="1.6"/>
+<rect x="304" y="60" width="40" height="40" fill="none" stroke-width="1.8" stroke-dasharray="4 3"/>
+<rect x="336" y="78" width="32" height="34" fill="none" stroke-width="1.8" stroke-dasharray="4 3"/>
+<rect x="413" y="19" width="120" height="150" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="408" y="14" width="120" height="150" rx="8" fill="#ffd23f"/>
+<text x="468" y="38" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">コーパス</text>
+<text x="468" y="154" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">文章・音声の集積</text>
+<path d="M438 56 H506 Q514 56 514 64 V82 Q514 90 506 90 H452 L442 99 L444 90 H438 Q430 90 430 82 V64 Q430 56 438 56 Z" fill="url(#dt)" stroke="none"/>
+<path d="M434 52 H502 Q510 52 510 60 V78 Q510 86 502 86 H448 L438 95 L440 86 H434 Q426 86 426 78 V60 Q426 52 434 52 Z" fill="#fff"/>
+<path d="M435 63.3 H501" stroke-width="1.8"/>
+<path d="M435 74.7 H491" stroke-width="1.8"/>
+<path d="M428 116 L430 115.2 L432 114.8 L434 115.3 L436 116.9 L438 118.5 L440 118.4 L442 115.9 L444 112.5 L446 111 L448 113.5 L450 119.1 L452 123.5 L454 122.5 L456 115.7 L458 107.9 L460 105.6 L462 111.5 L464 121.5 L466 127.7 L468 125 L470 115.4 L472 106.5 L474 105.2 L476 111.9 L478 120.9 L480 125.2 L482 122.3 L484 115.5 L486 110.4 L488 110.3 L490 114.1 L492 118.2 L494 119.7 L496 118.2 L498 115.8 L500 114.3 L502 114.5 L504 115.6 L506 116.5 L508 116.7" stroke-width="1.8"/>
+</svg><p class="cap"><b></b>代表的なオープンデータセットとコーパスの例</p></figure>
+  <ul class="bl">
+   <li>取得・利用の際に確認する事項：
+    <ul>
+     <li><b>ライセンス・利用規約</b>：オープンデータセットでも、商用利用を禁止するもの、出典の表示を求めるものがある。公開されていることは、自由に使えることを意味しない。</li>
+     <li><b>著作権</b>：日本の著作権法第30条の4は、情報解析のための著作物の利用を原則として認めている。ただし、著作権者の利益を不当に害する場合は対象外となる（第9章）。<cite data-ref="law-copyright"></cite></li>
+     <li><b>個人情報</b>：個人情報を含むデータは、利用目的の特定・通知、第三者提供の制限などの規律に従う（第9章）。</li>
+     <li><b>偏り（バイアス）</b>：データの集め方に偏りがあると、モデルの予測も偏る。例：特定の地域・年齢層のデータに偏ると、他の層で精度が下がる。</li>
+     <li><b>運用時との一致</b>：学習データは運用時のデータと同じ条件（機器・環境・時期）で集める。条件が違うと、運用時に精度が下がる。</li>
+    </ul>
+   </li>
+  </ul>
+  <aside class="pt2"><ul>
+   <li>「公開されているデータは自由に商用利用できる」という選択肢は誤りである。ライセンスの確認が必要である。</li>
+   <li>コーパス＝言語データ（文章・音声）の集まり、オープンデータセット＝公開されたデータセット全般、と区別する。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>MNISTは、28×28画素の手書き数字画像で、学習用60,000枚・テスト用10,000枚からなる。<cite data-ref="lecun1998gradient"></cite></li>
+   <li>ImageNetの画像分類コンペティション（ILSVRC）のデータは1,000クラスで、学習用約120万枚・検証用50,000枚・テスト用100,000枚からなる。<cite data-ref="russakovsky2015imagenet"></cite></li>
+   <li>COCO（Common Objects in Context）は、32.8万枚の画像に250万個の物体のラベルを付けたデータセットとして公開された。<cite data-ref="lin2014microsoft"></cite></li>
+   <li>国立国語研究所の「現代日本語書き言葉均衡コーパス（BCCWJ）」は、書籍・雑誌・新聞・ブログなどから約1億語を収めた日本語のコーパスである。<cite data-ref="maekawa2014balanced"></cite></li>
+   <li>Gebruらは、データセットの作成目的・収集方法・推奨される用途などを文書にまとめる「Datasheets for Datasets」を提案した。<cite data-ref="gebru2021datasheets"></cite></li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Gebruらは"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>ティムニット・ゲブル（Timnit Gebru）：エチオピア出身の計算機科学者で、AIの公平性と倫理を研究している。Datasheets for Datasetsは2018年に公開され、2021年に論文誌に掲載された。2021年に研究所DAIR（Distributed AI Research Institute）を設立した。</li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="gear">
+  <h4><span class="on">2</span>データの加工・分析・学習の注意点</h4>
+  <ul class="bl">
+   <li><b class="k">アノテーション</b>：データに正解のラベルや付加情報を付ける作業である。教師あり学習では、アノテーションの品質がモデルの上限を決める。
+    <ul>
+     <li>例：画像全体への分類ラベル、物体を囲む枠（バウンディングボックス）と物体名、画素ごとの領域、文書の分類ラベル。</li>
+     <li>課題：作業者によって判断が分かれ、ラベルが揺れる。原因は判断基準のあいまいさである。対策として、<b>作業の手引き</b>（基準と具体例）を作り、複数人で同じデータに付けて<b>一致度</b>を確認する。</li>
+     <li>費用：アノテーションは人手で行うため、<b>費用と時間</b>がかかる。クラウドソーシング（インターネット上の不特定多数への作業の委託）を使う場合がある。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="faa4a67"><svg viewBox="0 0 540 200" role="img" aria-label="画像分類・物体検出・文書分類でのアノテーションの例" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<text x="95" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">画像分類</text>
+<text x="270" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">物体検出</text>
+<text x="445" y="26" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">文書分類</text>
+<rect x="30" y="45" width="140" height="110" rx="6" fill="url(#dt)" stroke="none"/><rect x="25" y="40" width="140" height="110" rx="6" fill="#fff"/>
+<circle cx="95" cy="100" r="28" fill="#fff"/>
+<path d="M73 84 L76 62 L90 73 Z" fill="#fff"/>
+<path d="M100 73 L114 62 L117 84 Z" fill="#fff"/>
+<circle cx="85" cy="96" r="3" fill="#161616"/>
+<circle cx="105" cy="96" r="3" fill="#161616"/>
+<rect x="60" y="167" width="80" height="26" rx="8" fill="url(#dt)" stroke="none"/><rect x="55" y="162" width="80" height="26" rx="8" fill="#ffd23f"/><text x="95" y="179.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">ねこ</text>
+<rect x="205" y="45" width="140" height="110" rx="6" fill="url(#dt)" stroke="none"/><rect x="200" y="40" width="140" height="110" rx="6" fill="#fff"/>
+<circle cx="240" cy="80" r="12" fill="#fff"/>
+<path d="M240 92 L240 125"/>
+<path d="M240 125 L230 140"/>
+<path d="M240 125 L250 140"/>
+<path d="M226 104 L254 104"/>
+<rect x="283" y="108" width="46" height="26" rx="5" fill="#fff"/>
+<circle cx="293" cy="136" r="5" fill="#fff"/>
+<circle cx="319" cy="136" r="5" fill="#fff"/>
+<rect x="220" y="62" width="40" height="84" fill="none" stroke-dasharray="5 4" stroke-width="2"/>
+<rect x="276" y="100" width="60" height="46" fill="none" stroke-dasharray="5 4" stroke-width="2"/>
+<rect x="225" y="167" width="44" height="26" rx="8" fill="url(#dt)" stroke="none"/><rect x="220" y="162" width="44" height="26" rx="8" fill="#ffd23f"/><text x="242" y="179.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">人</text>
+<rect x="289" y="167" width="44" height="26" rx="8" fill="url(#dt)" stroke="none"/><rect x="284" y="162" width="44" height="26" rx="8" fill="#ffd23f"/><text x="306" y="179.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">車</text>
+<rect x="380" y="45" width="140" height="110" rx="6" fill="url(#dt)" stroke="none"/><rect x="375" y="40" width="140" height="110" rx="6" fill="#fff"/>
+<path d="M390 62 L500 62" stroke-width="6" stroke="#5d5d5d"/>
+<path d="M390 84 L486 84" stroke-width="6" stroke="#5d5d5d"/>
+<path d="M390 106 L508 106" stroke-width="6" stroke="#5d5d5d"/>
+<path d="M390 128 L460 128" stroke-width="6" stroke="#5d5d5d"/>
+<rect x="410" y="167" width="80" height="26" rx="8" fill="url(#dt)" stroke="none"/><rect x="405" y="162" width="80" height="26" rx="8" fill="#ffd23f"/><text x="445" y="179.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">肯定的</text>
+</svg><p class="cap"><b></b>タスクごとのアノテーションの例</p></figure>
+  <ul class="bl">
+   <li>前処理の注意点：
+    <ul>
+     <li><b>欠損値</b>：削除するか、平均値などで補う。削除すると、データが偏る場合がある。</li>
+     <li><b>外れ値</b>：入力の誤りか、本当にまれな事象かを確認してから扱いを決める（外れ値の定義は第8章）。</li>
+     <li><b>正規化・標準化</b>：変換の基準（平均・標準偏差など）は学習データのみから計算し、その値でテストデータを変換する。</li>
+    </ul>
+   </li>
+   <li><b class="k">データリーケージ</b>（data leakage、データの漏えい）：本来は予測の時点で使えない情報が、学習や評価のデータに混入することである。
+    <ul>
+     <li>結果：テストでは高い精度が出るが、<b>運用では同じ精度が出ない</b>。評価の結果が実力より高く見えるため、気付きにくい。</li>
+     <li>例1（正解に由来する特徴量）：解約を予測するモデルの特徴量に「解約手続き日」が入っている。この情報は解約が決まった後に生じるため、<b>予測時点では存在しない</b>。</li>
+     <li>例2（時間の順序）：時系列データをランダムに分割すると、未来のデータで学習して過去をテストすることになる。対策として、<b>過去のデータで学習</b>し、それより後のデータでテストする。</li>
+     <li>例3（前処理）：標準化の平均や標準偏差を、テストデータを含む<b>全データから計算</b>すると、テストデータの情報が学習に入る。</li>
+     <li>例4（重複）：同じ人・同じ物のデータが<b>学習とテストの両方</b>に入ると、テストが「見たことのあるデータ」の評価になる。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f866fbf"><svg viewBox="0 0 540 215" role="img" aria-label="解約予測の特徴量に解約手続き日が混ざったデータリーケージの例" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="250" y="35" width="130" height="120" fill="url(#dt)" stroke="none"/>
+<rect x="245" y="30" width="130" height="120" fill="#ffd23f"/>
+<rect x="35" y="30" width="450" height="120" fill="none"/>
+<path d="M35 60 L485 60" stroke-width="1.5"/>
+<path d="M35 90 L485 90" stroke-width="1.5"/>
+<path d="M35 120 L485 120" stroke-width="1.5"/>
+<path d="M95 30 L95 150" stroke-width="1.5"/>
+<path d="M155 30 L155 150" stroke-width="1.5"/>
+<path d="M245 30 L245 150" stroke-width="1.5"/>
+<path d="M375 30 L375 150" stroke-width="1.5"/>
+<text x="65" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">顧客</text>
+<text x="65" y="80" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">A</text>
+<text x="65" y="110" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">B</text>
+<text x="65" y="140" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">C</text>
+<text x="125" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">年齢</text>
+<text x="125" y="80" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">34</text>
+<text x="125" y="110" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">51</text>
+<text x="125" y="140" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">27</text>
+<text x="200" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">利用月数</text>
+<text x="200" y="80" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">12</text>
+<text x="200" y="110" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">40</text>
+<text x="200" y="140" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">5</text>
+<text x="310" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">解約手続き日</text>
+<text x="310" y="80" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">3月2日</text>
+<text x="310" y="110" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">なし</text>
+<text x="310" y="140" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">5月9日</text>
+<text x="430" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">解約（正解）</text>
+<text x="430" y="80" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">あり</text>
+<text x="430" y="110" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">なし</text>
+<text x="430" y="140" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">あり</text>
+<path d="M310 180 L310 158"/><path d="M313.5 164.1 L310 158 L306.5 164.1"/>
+<text x="310" y="198" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">正解が決まった後に生じる情報</text>
+</svg><p class="cap"><b></b>「解約手続き日」を特徴量に含めるデータリーケージの例</p></figure>
+  <figure class="il" data-fid="fb895cf"><svg viewBox="0 0 540 205" role="img" aria-label="時系列データをランダムに分割する場合と時間で分割する場合の比較" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<text x="120" y="58" text-anchor="end" font-size="13" font-weight="700" fill="#161616" stroke="none">ランダムに分割</text>
+<text x="120" y="128" text-anchor="end" font-size="13" font-weight="700" fill="#161616" stroke="none">時間で分割</text>
+<rect x="130" y="38" width="25" height="30" fill="#fff" stroke-width="1.8"/>
+<rect x="155" y="38" width="25" height="30" fill="#ffd23f" stroke-width="1.8"/>
+<rect x="180" y="38" width="25" height="30" fill="#fff" stroke-width="1.8"/>
+<rect x="205" y="38" width="25" height="30" fill="#fff" stroke-width="1.8"/>
+<rect x="230" y="38" width="25" height="30" fill="#ffd23f" stroke-width="1.8"/>
+<rect x="255" y="38" width="25" height="30" fill="#fff" stroke-width="1.8"/>
+<rect x="280" y="38" width="25" height="30" fill="#ffd23f" stroke-width="1.8"/>
+<rect x="305" y="38" width="25" height="30" fill="#fff" stroke-width="1.8"/>
+<rect x="330" y="38" width="25" height="30" fill="#fff" stroke-width="1.8"/>
+<rect x="355" y="38" width="25" height="30" fill="#ffd23f" stroke-width="1.8"/>
+<rect x="380" y="38" width="25" height="30" fill="#fff" stroke-width="1.8"/>
+<rect x="405" y="38" width="25" height="30" fill="#fff" stroke-width="1.8"/>
+<rect x="130" y="108" width="225" height="30" fill="#fff" stroke-width="1.8"/>
+<rect x="355" y="108" width="75" height="30" fill="#ffd23f" stroke-width="1.8"/>
+<text x="242.5" y="128" text-anchor="middle" font-size="13" fill="#161616" stroke="none">学習</text>
+<text x="392.5" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">テスト</text>
+<text x="442" y="58" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">未来が学習に混入</text>
+<path d="M130 165 L430 165"/><path d="M423.9 168.5 L430 165 L423.9 161.5"/>
+<text x="442" y="170" text-anchor="start" font-size="13" fill="#161616" stroke="none">時間</text>
+<rect x="130" y="180" width="20" height="14" rx="2" fill="#fff" stroke-width="1.8"/>
+<text x="158" y="192" text-anchor="start" font-size="12" fill="#161616" stroke="none">学習</text>
+<rect x="210" y="180" width="20" height="14" rx="2" fill="#ffd23f" stroke-width="1.8"/>
+<text x="238" y="192" text-anchor="start" font-size="12" fill="#161616" stroke="none">テスト</text>
+</svg><p class="cap"><b></b>時系列データのランダムな分割と、時間による分割の比較</p></figure>
+  <aside class="pt2"><ul>
+   <li>データリーケージの典型的な症状は「検証での精度は非常に高いが、本番で精度が大きく下がる」である。過学習と症状が似るため、原因（予測時点で使えない情報の混入）で見分ける。</li>
+   <li>テストデータは、前処理の基準の計算・特徴量の選択・ハイパーパラメータの調整のいずれにも使わない。</li>
+   <li>アノテーション＝正解ラベルを付ける作業、と押さえる。アノテーションの誤りは、モデルの誤りとして現れる。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>Kaufmanらは2012年に、データマイニングにおけるリーケージを「予測の時点では正当に得られない情報が、モデルの構築に使われること」として定式化し、検出と回避の方法を論じた。<cite data-ref="kaufman2012leakage"></cite></li>
+   <li>KapoorとNarayananは、機械学習を用いた17の研究分野でリーケージが報告されていることを示し、リーケージを8種類に分類した。分類には、テストセットの欠如、学習とテストをまたぐ前処理・特徴量選択、重複データ、正当でない特徴量、時間的リーケージ、学習とテストの非独立性、テスト分布の標本の偏りが含まれる。<cite data-ref="kapoor2023leakage"></cite></li>
+   <li>ImageNetのラベル付けでは、Amazon Mechanical Turkによるクラウドソーシングが使われ、複数の作業者の回答を集めてラベルを決めた。<cite data-ref="deng2009imagenet"></cite></li>
+   <li>2人の作業者のラベルの一致度は、偶然の一致を差し引いたCohenのカッパ係数 \( \kappa = \dfrac{p_o - p_e}{1 - p_e} \)（\( p_o \)：観測された一致率、\( p_e \)：偶然に一致する確率）で測られる。例：\( p_o = 0.9,\ p_e = 0.5 \) のとき \( \kappa = 0.4/0.5 = 0.8 \) である。<cite data-ref="cohen1960coefficient"></cite></li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Kaufmanらは2012年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>シャチャール・カウフマン（Shachar Kaufman）：データマイニングの研究者。2012年に共著者と、データリーケージを定式化し、その検出と回避の方法を論じた論文を発表した。</li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="KapoorとNarayanan"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>サヤシュ・カプール（Sayash Kapoor）：米国プリンストン大学の計算機科学の研究者。2023年にナラヤナンと、機械学習を用いた科学研究におけるリーケージと再現性の問題を論文にまとめた。</li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Narayananは"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>アーヴィンド・ナラヤナン（Arvind Narayanan）：米国プリンストン大学の計算機科学の教授。データの再識別などのプライバシーと、AIの社会的影響を研究している。2024年にカプールと共著『AI Snake Oil』を出した。</li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="link">
+  <h4><span class="on">3</span>データを共有する共同開発の留意点</h4>
+  <ul class="bl">
+   <li>共同開発の形：複数の企業や組織が<b>データを持ち寄り</b>、1つのモデルを開発する。例：A社が製造データを提供し、B社がAIモデルを開発する。
+    <ul>
+     <li>課題：データの提供後に、使い方や成果物の扱いをめぐって当事者間で<b>紛争</b>が起きやすい。原因は、データが複製しやすく、提供後に<b>利用を管理しにくい</b>ことである。</li>
+     <li>対策として、次の事項を契約で事前に決める。
+      <ul>
+       <li><b>利用範囲</b>：提供したデータを使ってよい目的・期間・範囲。目的外の利用と第三者への提供を禁止するかどうか。</li>
+       <li><b>権利の帰属</b>：加工したデータ、学習用データセット、学習済みモデル、そこから派生したモデルを誰が利用・管理するか。</li>
+       <li><b>秘密保持</b>：提供したデータを秘密として扱う義務と、契約終了時のデータの削除・返還。</li>
+       <li><b>品質と責任</b>：提供データの正確さを保証するか、データの誤りでモデルに問題が出た場合の責任の分担。</li>
+      </ul>
+     </li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f19aebe"><svg viewBox="0 0 540 250" role="img" aria-label="データを出すA社とモデルを作るB社が学習用データセットを作り学習済みモデルを得る。その下に、利用範囲・権利の帰属・秘密保持を書いた契約書がある" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="33" y="27" width="50" height="56" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="28" y="22" width="50" height="56" rx="2" fill="#fff"/>
+<rect x="36" y="30" width="9" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="36" y="44" width="9" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="57" y="30" width="9" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="57" y="44" width="9" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="47" y="66" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="53" y="98" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">A社</text>
+<text x="53" y="114" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">データを提供</text>
+<path d="M97 39 V73 A17 6 0 0 0 131 73 V39 Z" fill="url(#dt)" stroke="none"/>
+<path d="M93 35 V69 A17 6 0 0 0 127 69 V35" fill="#fff"/>
+<ellipse cx="110" cy="35" rx="17" ry="6" fill="#fff"/>
+<path d="M93 52 A17 6 0 0 0 127 52" stroke-width="1.8"/>
+<rect x="33" y="145" width="50" height="56" rx="2" fill="url(#dt)" stroke="none"/>
+<rect x="28" y="140" width="50" height="56" rx="2" fill="#fff"/>
+<rect x="36" y="148" width="9" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="36" y="162" width="9" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="57" y="148" width="9" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="57" y="162" width="9" height="7" rx="1" fill="#fff" stroke-width="1.6"/>
+<rect x="47" y="184" width="12" height="12" rx="1" fill="#fff" stroke-width="1.6"/>
+<text x="53" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">B社</text>
+<text x="53" y="232" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">モデルを開発</text>
+<rect x="103" y="166.7" width="36" height="22.3" rx="3" fill="url(#dt)" stroke="none"/>
+<rect x="98" y="161.7" width="36" height="22.3" rx="3" fill="#fff"/>
+<rect x="103" y="166.7" width="26" height="12.3" rx="1" fill="#fff" stroke-width="1.6"/>
+<path d="M91 184 H141 L136 190 H96 Z" fill="#fff"/>
+<path d="M134 58 L198 96"/>
+<path d="M190.1 95.5 L198 96 L193.8 89.3"/>
+<path d="M144 168 L198 134"/>
+<path d="M194 140.8 L198 134 L190.2 134.7"/>
+<rect x="208" y="98" width="130" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="203" y="93" width="130" height="44" rx="8" fill="#fff"/>
+<text x="268" y="119.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">学習用データセット</text>
+<path d="M333 115 L372 115"/>
+<path d="M365 118.6 L372 115 L365 111.4"/>
+<rect x="390" y="98" width="120" height="44" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="385" y="93" width="120" height="44" rx="8" fill="#ffd23f"/>
+<text x="445" y="119.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">学習済みモデル</text>
+<path d="M226 172 H257 L266 181 V224 H226 Z" fill="url(#dt)" stroke="none"/>
+<path d="M222 168 H253 L262 177 V220 H222 Z" fill="#fff"/>
+<path d="M253 168 V177 H262" stroke-width="1.8"/>
+<path d="M229 184 H255" stroke-width="1.8"/>
+<path d="M229 192 H255" stroke-width="1.8"/>
+<path d="M229 200 H249" stroke-width="1.8"/>
+<text x="242" y="240" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">契約</text>
+<rect x="290" y="180" width="74" height="28" rx="14" fill="#fff"/>
+<text x="327" y="198.5" text-anchor="middle" font-size="12" fill="#161616" stroke="none">利用範囲</text>
+<rect x="372" y="180" width="74" height="28" rx="14" fill="#fff"/>
+<text x="409" y="198.5" text-anchor="middle" font-size="12" fill="#161616" stroke="none">権利の帰属</text>
+<rect x="454" y="180" width="74" height="28" rx="14" fill="#fff"/>
+<text x="491" y="198.5" text-anchor="middle" font-size="12" fill="#161616" stroke="none">秘密保持</text>
+<path d="M266 194 L290 194"/>
+</svg><p class="cap"><b></b>データを共有する共同開発で契約に定める事項</p></figure>
+  <ul class="bl">
+   <li>法令の確認：個人データを共有する場合は<b>第三者提供の規律</b>を、営業秘密や限定提供データとして保護する場合は<b>不正競争防止法</b>の要件を確認する（第9章）。</li>
+   <li>技術的な対策：<b>アクセス権限の管理</b>、データの匿名化、利用記録の保存を組み合わせる。</li>
+  </ul>
+  <aside class="pt2"><ul>
+   <li>共同開発では「データの利用範囲」「成果物（学習済みモデルなど）の権利の帰属」「秘密保持」を契約で決めることが問われる。</li>
+   <li>学習済みモデルの権利は、契約がなければ当事者間で争いになりやすい。契約で取り決めることが基本である。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>経済産業省の「AI・データの利用に関する契約ガイドライン データ編」（2018年6月）は、データの利用に関する契約を「データ提供型」「データ創出型」「データ共用型（プラットフォーム型）」の3類型に分けて論点を整理した。<cite data-ref="gl-meti-contract2018"></cite></li>
+  </ul></aside>
+ </section>
+</div>
+<div data-body="t37">
+ <section class="ob" data-ic="calc">
+  <h4><span class="on">1</span>最適化に必要な数学と微分</h4>
+  <ul class="bl">
+   <li>機械学習と最適化：機械学習の学習は、損失関数（予測と正解のずれを表す関数）の値を<b>最小にするパラメータ</b>を探す最適化問題である。最小の点を探すために、関数の傾きを表す<b>微分</b>を使う。</li>
+   <li><b>微分</b>：関数 \( f(x) \) の、ある点での瞬間的な変化の割合を求める操作である。結果の \( f'(x) \) を導関数と呼び、その点での接線の傾きに等しい。
+    \[ f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h} \]
+    <ul>
+     <li>覚えておく公式：
+      <ul>
+       <li>\( (x^n)' = n x^{n-1} \)、\( (e^x)' = e^x \)、\( (\log x)' = \dfrac{1}{x} \)、定数の微分は0である。</li>
+       <li>合成関数の微分（連鎖律）：\( \{ f(g(x)) \}' = f'(g(x)) \, g'(x) \)。ニューラルネットワークの誤差逆伝播法は、この<b>連鎖律を層ごとに繰り返し適用</b>する。</li>
+      </ul>
+     </li>
+     <li>計算例：\( f(x) = x^2 \) の \( x = 1 \) での傾きは、\( f'(x) = 2x \) より \( f'(1) = 2 \) である。\( g(x) = 3x^2 + 2x \) なら \( g'(x) = 6x + 2 \) で、\( g'(1) = 8 \) である。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="faa35db"><svg viewBox="0 0 540 215" role="img" aria-label="関数 y=x² の点(1,1)における接線と傾き" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 172 L515 172"/><path d="M508.9 175.5 L515 172 L508.9 168.5"/>
+<path d="M160 205 L160 10"/><path d="M163.5 16.1 L160 10 L156.5 16.1"/>
+<text x="512" y="190" text-anchor="end" font-size="13" fill="#161616" stroke="none">x</text>
+<text x="150" y="22" text-anchor="end" font-size="13" fill="#161616" stroke="none">y</text>
+<path d="M70 159.4 L76.9 161.2 L83.7 163 L90.6 164.5 L97.5 165.9 L104.3 167.2 L111.2 168.3 L118.1 169.3 L124.9 170.1 L131.8 170.8 L138.6 171.3 L145.5 171.7 L152.4 171.9 L159.2 172 L166.1 171.9 L173 171.7 L179.8 171.4 L186.7 170.9 L193.6 170.2 L200.4 169.5 L207.3 168.5 L214.2 167.4 L221 166.2 L227.9 164.8 L234.7 163.3 L241.6 161.6 L248.5 159.8 L255.3 157.9 L262.2 155.8 L269.1 153.5 L275.9 151.1 L282.8 148.5 L289.7 145.8 L296.5 143 L303.4 140 L310.3 136.9 L317.1 133.6 L324 130.2 L330.8 126.6 L337.7 122.9 L344.6 119 L351.4 115 L358.3 110.8 L365.2 106.5 L372 102.1 L378.9 97.5 L385.8 92.7 L392.6 87.8 L399.5 82.8 L406.4 77.6 L413.2 72.3 L420.1 66.8 L426.9 61.1 L433.8 55.4 L440.7 49.5 L447.5 43.4 L454.4 37.2 L461.3 30.8 L468.1 24.3 L475 17.7" fill="none" stroke-width="3"/>
+<path d="M182.5 196.5 L460 67" fill="none" stroke-width="2"/>
+<path d="M310 137 L385 137 L385 102" fill="none" stroke-width="1.8" stroke-dasharray="6 5"/>
+<circle cx="310" cy="137" r="5.5" fill="#161616" stroke="none"/>
+<text x="298" y="129" text-anchor="end" font-size="12.5" fill="#161616" stroke="none">(1, 1)</text>
+<text x="347.5" y="155" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">Δx</text>
+<text x="392" y="124.5" text-anchor="start" font-size="12.5" fill="#161616" stroke="none">Δy</text>
+<text x="483" y="35.7" text-anchor="start" font-size="13" fill="#161616" stroke="none">y = x²</text>
+<text x="438" y="108" text-anchor="start" font-size="12.5" fill="#5d5d5d" stroke="none">接線：傾き 2</text>
+</svg><p class="cap"><b></b>\( y = x^2 \) の点(1, 1)における接線の傾き</p></figure>
+  <ul class="bl">
+   <li><b>偏微分</b>：変数が複数ある関数について、1つの変数以外を定数とみなして、その変数で微分することである。記号は \( \partial \)（ラウンド）を使う。
+    <ul><li>計算例：\( f(x, y) = x^2 + 3xy \) のとき、\( \dfrac{\partial f}{\partial x} = 2x + 3y \)、\( \dfrac{\partial f}{\partial y} = 3x \) である。点 \( (1, 2) \) では、それぞれ \( 2 + 6 = 8 \) と \( 3 \) になる。</li></ul>
+   </li>
+   <li><b>勾配ベクトル</b>：すべての変数についての偏微分を並べたベクトル \( \nabla f = \left( \dfrac{\partial f}{\partial x}, \dfrac{\partial f}{\partial y} \right) \) である。勾配ベクトルは、その点で関数の値が最も大きく増える向きを指し、等高線に垂直である。</li>
+   <li><b>勾配降下法</b>：勾配と逆の向きにパラメータを少しずつ動かして、関数の値を減らす方法である。学習率を \( \eta \) として次の式で更新する（改良された手法は第4章）。
+    \[ w \leftarrow w - \eta \, \frac{\partial L}{\partial w} \]
+    <ul>
+     <li>計算例：\( L(w) = w^2 \)、\( w = 3 \)、\( \eta = 0.1 \) のとき、\( \dfrac{\partial L}{\partial w} = 2w = 6 \) より、更新後は \( w = 3 - 0.1 \times 6 = 2.4 \) となる。</li>
+     <li>最小値の注意点：勾配が0の点には、最小点のほか、局所的な最小点（<b>局所最適解</b>）や、ある方向では最小で別の方向では最大となる<b>鞍点</b>がある。勾配降下法は、これらの点で止まることがある。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f69e1fd"><svg viewBox="0 0 540 255" role="img" aria-label="関数 x²+2y² の等高線と勾配ベクトル" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M70 145 L345 145"/><path d="M338.9 148.5 L345 145 L338.9 141.5"/>
+<path d="M200 245 L200 20"/><path d="M203.5 26.1 L200 20 L196.5 26.1"/>
+<text x="345" y="163" text-anchor="end" font-size="13" fill="#161616" stroke="none">x</text>
+<text x="190" y="30" text-anchor="end" font-size="13" fill="#161616" stroke="none">y</text>
+<ellipse cx="200" cy="145" rx="38.9" ry="27.5" fill="none" stroke-width="1.8"/>
+<ellipse cx="200" cy="145" rx="77.8" ry="55" fill="none" stroke-width="1.8"/>
+<ellipse cx="200" cy="145" rx="116.7" ry="82.5" fill="none" stroke-width="1.8"/>
+<path d="M282.5 86.7 L317.1 37.7" stroke-width="3"/><path d="M316.5 44.6 L317.1 37.7 L310.8 40.6" stroke-width="3"/>
+<path d="M282.5 86.7 L254.8 125.9" stroke-dasharray="6 5" stroke-width="2.2"/><path d="M255.4 118.9 L254.8 125.9 L261.1 122.9" stroke-width="2.2"/>
+<circle cx="282.5" cy="86.7" r="5" fill="#161616" stroke="none"/>
+<text x="325.1" y="41.7" text-anchor="start" font-size="14" font-weight="700" fill="#161616" stroke="none">∇f</text>
+<text x="262.8" y="135.9" text-anchor="start" font-size="13" font-weight="700" fill="#161616" stroke="none">−∇f</text>
+<circle cx="200" cy="145" r="4.5" fill="#161616" stroke="none"/>
+<text x="208" y="137" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">最小点</text>
+<text x="450" y="70" text-anchor="middle" font-size="13" fill="#161616" stroke="none">f(x, y) = x² + 2y²</text>
+<text x="450" y="105" text-anchor="middle" font-size="13" fill="#161616" stroke="none">∇f = (2x, 4y)</text>
+<text x="450" y="150" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">∇f：最も増える向き</text>
+<text x="450" y="172" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">−∇f：最も減る向き</text>
+<text x="450" y="194" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">等高線に垂直</text>
+<path d="M282.5 86.7 L261.9 115.8 L246.4 130.4 L234.8 137.7 L226.1 141.4 L219.6 143.2 L214.7 144.1 L211 144.5 L208.3 144.8 L206.2 144.9 L204.6 144.9 L203.5 145 L202.6 145 L202 145 L200 145" stroke-width="1.5" stroke-dasharray="2 4"/>
+<circle cx="0" cy="0" r="6" fill="#ffd23f" stroke-width="2"><animateMotion path="M282.5 86.7 L261.9 115.8 L246.4 130.4 L234.8 137.7 L226.1 141.4 L219.6 143.2 L214.7 144.1 L211 144.5 L208.3 144.8 L206.2 144.9 L204.6 144.9 L203.5 145 L202.6 145 L202 145 L200 145" dur="5s" begin="0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1"/></circle>
+</svg><p class="cap"><b></b>勾配ベクトルの向きと勾配降下法による最小点への接近（動く図）</p></figure>
+  <ul class="bl">
+   <li><b>ベクトルと行列</b>：データやパラメータは、数を並べたベクトルや行列で表す。
+    <ul>
+     <li>内積：\( \boldsymbol{a} \cdot \boldsymbol{b} = a_1 b_1 + a_2 b_2 + \cdots + a_n b_n \)。例：\( (1, 2) \cdot (3, 4) = 3 + 8 = 11 \)。</li>
+     <li>行列の積：\( m \times n \) 行列と \( n \times p \) 行列の積は \( m \times p \) 行列になる。<b>左の列数と右の行数</b>が等しくないと、積は定義されない。</li>
+    </ul>
+   </li>
+  </ul>
+  <aside class="pt2"><ul>
+   <li>微分＝接線の傾き、偏微分＝他の変数を定数とみなした微分、勾配＝偏微分を並べたベクトル、と区別する。</li>
+   <li>勾配は関数が「増える」向きを指す。勾配降下法は勾配の「逆」向きに進む。符号の向きを問う選択肢に注意する。</li>
+   <li>\( x^n \) の微分、偏微分、勾配降下法の1回分の更新は、数値を入れて計算できるようにしておく。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>連鎖律の計算例：\( y = (3x + 1)^2 \) は、\( u = 3x + 1 \) とおくと \( \dfrac{dy}{dx} = \dfrac{dy}{du} \cdot \dfrac{du}{dx} = 2u \times 3 = 6(3x + 1) \) となる。誤差逆伝播法は、この計算を出力側から入力側へ順に行う。<cite data-ref="goodfellow2016deep"></cite></li>
+   <li>シグモイド関数 \( \sigma(x) = \dfrac{1}{1 + e^{-x}} \) の導関数は \( \sigma'(x) = \sigma(x)\{1 - \sigma(x)\} \) で、最大値は \( x = 0 \) での \( 0.5 \times 0.5 = 0.25 \) である。層を重ねるとこの値が掛け合わされて勾配が小さくなり、勾配消失の原因になる。<cite data-ref="goodfellow2016deep"></cite></li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="chart">
+  <h4><span class="on">2</span>機械学習に必要な統計学の基礎</h4>
+  <ul class="bl">
+   <li><b class="k">確率変数</b>：試行の結果によって値が確率的に決まる変数である。例：サイコロの出る目 \( X \) は1〜6の値をとる確率変数である。</li>
+   <li><b class="k">確率分布</b>：確率変数がそれぞれの値をとる確率の対応を表したものである。
+    <ul>
+     <li>離散型：とる値が<b>飛び飛び</b>（例：サイコロの目）。各値の確率 \( P(X = x) \) を直接与える。</li>
+     <li>連続型：とる値が連続（例：身長）。確率は確率密度関数の<b>面積</b>で与える。</li>
+    </ul>
+   </li>
+   <li><b class="k">確率密度</b>：連続型の確率変数で、値の付近の「確率の濃さ」を表す関数 \( p(x) \) の値である。区間 \( [a, b] \) に入る確率は、その区間の面積 \( \int_a^b p(x)\,dx \) で表し、全区間の面積は1である。
+    <ul><li>注意点：確率密度の値そのものは<b>確率ではない</b>ため、1を超えることがある。例：区間 \( [0, 0.5] \) の一様分布の確率密度は \( 1 / 0.5 = 2 \) である。</li></ul>
+   </li>
+   <li><b class="k">期待値</b>：確率変数がとる値を、その確率で重み付けした平均である。
+    \[ E[X] = \sum_x x \, P(X = x) \quad \text{（連続型では} \ \textstyle\int x \, p(x)\,dx \text{）} \]
+    <ul><li>計算例：サイコロの目の期待値は \( (1 + 2 + 3 + 4 + 5 + 6) \times \dfrac{1}{6} = 3.5 \) である。確率変数の分散は \( V[X] = E[(X - E[X])^2] = E[X^2] - (E[X])^2 \) で、サイコロでは \( \dfrac{91}{6} - 3.5^2 = \dfrac{35}{12} \approx 2.92 \) である。</li></ul>
+   </li>
+  </ul>
+  <ul class="bl">
+   <li>代表的な確率分布には、離散型のベルヌーイ分布・二項分布・ポアソン分布と、連続型の正規分布がある。ポアソン分布は、期待値と分散がともに \( \lambda \) で等しい。各分布の期待値と分散を次の表に示す。<b>期待値と分散の公式</b>は計算問題で直接問われる。</li>
+  </ul>
+  <figure class="tb" data-fid="f93e912"><p class="cap top"><b></b>主な確率分布の比較</p><div class="scroll"><table class="stack"><thead><tr><th>型</th><th>分布</th><th>表すもの</th><th>期待値</th><th>分散</th></tr></thead><tbody>
+  <tr><td rowspan="3" data-l="型"><b>離散型</b></td><td data-l="分布"><b class="k">ベルヌーイ分布</b></td><td data-l="表すもの">1回の試行で、確率 \( p \) で1（成功）、確率 \( 1-p \) で0（失敗）をとる値</td><td data-l="期待値">\( p \)</td><td data-l="分散">\( p(1-p) \)</td></tr>
+  <tr><td data-l="分布"><b class="k">二項分布</b></td><td data-l="表すもの">成功確率 \( p \) のベルヌーイ試行を独立に \( n \) 回繰り返したときの成功回数 \( k \)</td><td data-l="期待値">\( np \)</td><td data-l="分散">\( np(1-p) \)</td></tr>
+  <tr><td data-l="分布"><b class="k">ポアソン分布</b></td><td data-l="表すもの">一定の時間や範囲の中で、まれな事象が起きる回数 \( k \)（平均の回数 \( \lambda \)）</td><td data-l="期待値">\( \lambda \)</td><td data-l="分散">\( \lambda \)</td></tr>
+  <tr><td data-l="型"><b>連続型</b></td><td data-l="分布"><b class="k">正規分布</b></td><td data-l="表すもの">平均 \( \mu \) を中心に左右対称な釣り鐘型の分布。\( N(\mu, \sigma^2) \) と書く</td><td data-l="期待値">\( \mu \)</td><td data-l="分散">\( \sigma^2 \)</td></tr>
+  </tbody></table></div></figure>
+  <ul class="bl">
+   <li>ベルヌーイ分布の例：コインを1回投げて表なら1とする。</li>
+   <li>二項分布の確率：成功回数がちょうど \( k \) になる確率は次の式で表す。
+    \[ P(X = k) = {}_n\mathrm{C}_k \, p^k (1-p)^{n-k} \]
+    <ul><li>計算例：表の確率0.5のコインを3回投げて、表がちょうど2回出る確率は \( {}_3\mathrm{C}_2 \times 0.5^2 \times 0.5 = 3 \times \dfrac{1}{8} = 0.375 \) である。期待値は \( 3 \times 0.5 = 1.5 \) 回である。</li></ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f24398e"><svg viewBox="0 0 540 240" role="img" aria-label="ベルヌーイ分布と二項分布の確率の棒グラフ" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<text x="95" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">ベルヌーイ分布（p = 0.3）</text>
+<text x="375" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">二項分布（n = 5, p = 0.5）</text>
+<path d="M25 190 L170 190"/>
+<path d="M220 190 L530 190"/>
+<rect x="45" y="57" width="40" height="133" rx="0" fill="#fff" stroke-width="2"/>
+<text x="65" y="50" text-anchor="middle" font-size="12" fill="#161616" stroke="none">0.7</text>
+<text x="65" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">0</text>
+<rect x="110" y="133" width="40" height="57" rx="0" fill="#ffd23f" stroke-width="2"/>
+<text x="130" y="126" text-anchor="middle" font-size="12" fill="#161616" stroke="none">0.3</text>
+<text x="130" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">1</text>
+<rect x="233" y="177.5" width="34" height="12.5" rx="0" fill="#fff" stroke-width="2"/>
+<text x="250" y="170.5" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">1/32</text>
+<text x="250" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">0</text>
+<rect x="285" y="127.5" width="34" height="62.5" rx="0" fill="#fff" stroke-width="2"/>
+<text x="302" y="120.5" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">5/32</text>
+<text x="302" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">1</text>
+<rect x="337" y="65" width="34" height="125" rx="0" fill="#ffd23f" stroke-width="2"/>
+<text x="354" y="58" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">10/32</text>
+<text x="354" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">2</text>
+<rect x="389" y="65" width="34" height="125" rx="0" fill="#ffd23f" stroke-width="2"/>
+<text x="406" y="58" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">10/32</text>
+<text x="406" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">3</text>
+<rect x="441" y="127.5" width="34" height="62.5" rx="0" fill="#fff" stroke-width="2"/>
+<text x="458" y="120.5" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">5/32</text>
+<text x="458" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">4</text>
+<rect x="493" y="177.5" width="34" height="12.5" rx="0" fill="#fff" stroke-width="2"/>
+<text x="510" y="170.5" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">1/32</text>
+<text x="510" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">5</text>
+<text x="97" y="228" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">X（成功なら1）</text>
+<text x="380" y="228" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">成功回数 k</text>
+</svg><p class="cap"><b></b>ベルヌーイ分布と二項分布の比較</p></figure>
+  <ul class="bl">
+   <li>ポアソン分布の確率：平均の回数を \( \lambda \) として、ちょうど \( k \) 回起きる確率は次の式で表す。
+    \[ P(X = k) = \frac{\lambda^k e^{-\lambda}}{k!} \]
+    <ul>
+     <li>例：1時間あたりの問い合わせの件数、1日あたりの機械の故障の件数。</li>
+     <li>計算例：\( \lambda = 2 \) のとき、1件も起きない確率は \( P(X = 0) = e^{-2} \approx 0.135 \)、ちょうど2件起きる確率は \( P(X = 2) = \dfrac{2^2 e^{-2}}{2!} = 2e^{-2} \approx 0.271 \) である。ちょうど1件起きる確率も \( P(X = 1) = 2e^{-2} \approx 0.271 \) であり、1件と2件の確率が最大になる。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f431223"><svg viewBox="0 0 540 240" role="img" aria-label="λ=2のポアソン分布の確率の棒グラフ" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<text x="380" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">ポアソン分布（λ = 2）</text>
+<text x="380" y="50" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">平均 = 分散 = 2</text>
+<path d="M30 190 L520 190"/>
+<rect x="42" y="122.3" width="36" height="67.7" rx="0" fill="#fff" stroke-width="2"/>
+<text x="60" y="115.3" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">0.135</text>
+<text x="60" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">0</text>
+<rect x="96" y="54.7" width="36" height="135.3" rx="0" fill="#fff" stroke-width="2"/>
+<text x="114" y="47.7" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">0.271</text>
+<text x="114" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">1</text>
+<rect x="150" y="54.7" width="36" height="135.3" rx="0" fill="#ffd23f" stroke-width="2"/>
+<text x="168" y="47.7" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">0.271</text>
+<text x="168" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">2</text>
+<rect x="204" y="99.8" width="36" height="90.2" rx="0" fill="#fff" stroke-width="2"/>
+<text x="222" y="92.8" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">0.180</text>
+<text x="222" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">3</text>
+<rect x="258" y="144.9" width="36" height="45.1" rx="0" fill="#fff" stroke-width="2"/>
+<text x="276" y="137.9" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">0.090</text>
+<text x="276" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">4</text>
+<rect x="312" y="172" width="36" height="18" rx="0" fill="#fff" stroke-width="2"/>
+<text x="330" y="165" text-anchor="middle" font-size="11.5" fill="#161616" stroke="none">0.036</text>
+<text x="330" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">5</text>
+<rect x="366" y="184" width="36" height="6" rx="0" fill="#fff" stroke-width="2"/>
+<text x="384" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">6</text>
+<rect x="420" y="188.3" width="36" height="1.7" rx="0" fill="#fff" stroke-width="2"/>
+<text x="438" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">7</text>
+<rect x="474" y="189.6" width="36" height="0.4" rx="0" fill="#fff" stroke-width="2"/>
+<text x="492" y="208" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">8</text>
+<text x="275" y="228" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">単位時間あたりの発生回数 k</text>
+</svg><p class="cap"><b></b>λ = 2のポアソン分布の各発生回数の確率</p></figure>
+  <ul class="bl">
+   <li>正規分布の確率密度関数：正規分布は、測定の誤差や身長など、多くの現象の近似に使う。確率密度関数は次の式で表す。
+    \[ p(x) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\!\left( -\frac{(x - \mu)^2}{2\sigma^2} \right) \]
+    <ul>
+     <li>データの入る割合：\( \mu \pm \sigma \) に約68.27%、\( \mu \pm 2\sigma \) に約95.45%、\( \mu \pm 3\sigma \) に約99.73%。</li>
+     <li>標準化：\( z = \dfrac{x - \mu}{\sigma} \) で変換すると、平均0・標準偏差1の標準正規分布 \( N(0, 1) \) になる。</li>
+     <li>計算例：平均60点・標準偏差10点の正規分布に従う試験で80点は \( z = (80 - 60)/10 = 2 \) である。80点以上の割合は \( (100 - 95.45)/2 \approx 2.3\% \) である。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="ffbe4aa"><svg viewBox="0 0 540 260" role="img" aria-label="正規分布で平均±1σと±2σの範囲に入る割合" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M130 190 L130 169.8 L131.8 168.7 L133.6 167.6 L135.4 166.5 L137.2 165.3 L139 164 L140.8 162.8 L142.6 161.5 L144.4 160.1 L146.2 158.7 L147.9 157.3 L149.7 155.8 L151.5 154.3 L153.3 152.7 L155.1 151.1 L156.9 149.4 L158.7 147.7 L160.5 146 L162.3 144.2 L164.1 142.4 L165.9 140.5 L167.7 138.6 L169.5 136.6 L171.3 134.7 L173.1 132.6 L174.9 130.6 L176.7 128.5 L178.5 126.4 L180.3 124.2 L182.1 122.1 L183.8 119.9 L185.6 117.6 L187.4 115.4 L189.2 113.1 L191 110.8 L192.8 108.5 L194.6 106.2 L196.4 103.9 L198.2 101.6 L200 99.3 L200 190 Z" fill="url(#dt)" stroke="none"/>
+<path d="M340 190 L340 99.3 L341.8 101.6 L343.6 103.9 L345.4 106.2 L347.2 108.5 L349 110.8 L350.8 113.1 L352.6 115.4 L354.4 117.6 L356.2 119.9 L357.9 122.1 L359.7 124.2 L361.5 126.4 L363.3 128.5 L365.1 130.6 L366.9 132.6 L368.7 134.7 L370.5 136.6 L372.3 138.6 L374.1 140.5 L375.9 142.4 L377.7 144.2 L379.5 146 L381.3 147.7 L383.1 149.4 L384.9 151.1 L386.7 152.7 L388.5 154.3 L390.3 155.8 L392.1 157.3 L393.8 158.7 L395.6 160.1 L397.4 161.5 L399.2 162.8 L401 164 L402.8 165.3 L404.6 166.5 L406.4 167.6 L408.2 168.7 L410 169.8 L410 190 Z" fill="url(#dt)" stroke="none"/>
+<path d="M200 190 L200 99.3 L203.6 94.6 L207.2 90 L210.8 85.4 L214.4 80.9 L217.9 76.5 L221.5 72.3 L225.1 68.2 L228.7 64.3 L232.3 60.6 L235.9 57.1 L239.5 54 L243.1 51.1 L246.7 48.5 L250.3 46.2 L253.8 44.3 L257.4 42.8 L261 41.6 L264.6 40.8 L268.2 40.4 L271.8 40.4 L275.4 40.8 L279 41.6 L282.6 42.8 L286.2 44.3 L289.7 46.2 L293.3 48.5 L296.9 51.1 L300.5 54 L304.1 57.1 L307.7 60.6 L311.3 64.3 L314.9 68.2 L318.5 72.3 L322.1 76.5 L325.6 80.9 L329.2 85.4 L332.8 90 L336.4 94.6 L340 99.3 L340 190 Z" fill="#ffd23f" stroke="none"/>
+<path d="M25 189.7 L29.1 189.6 L33.2 189.5 L37.4 189.4 L41.5 189.3 L45.6 189.1 L49.7 188.9 L53.8 188.7 L57.9 188.5 L62.1 188.2 L66.2 187.8 L70.3 187.4 L74.4 187 L78.5 186.4 L82.6 185.8 L86.8 185.1 L90.9 184.3 L95 183.4 L99.1 182.4 L103.2 181.2 L107.4 179.9 L111.5 178.5 L115.6 176.9 L119.7 175.1 L123.8 173.1 L127.9 170.9 L132.1 168.5 L136.2 165.9 L140.3 163.1 L144.4 160.1 L148.5 156.8 L152.6 153.3 L156.8 149.6 L160.9 145.6 L165 141.4 L169.1 137 L173.2 132.5 L177.4 127.7 L181.5 122.8 L185.6 117.7 L189.7 112.5 L193.8 107.2 L197.9 101.9 L202.1 96.6 L206.2 91.3 L210.3 86 L214.4 80.9 L218.5 75.8 L222.6 71 L226.8 66.4 L230.9 62 L235 58 L239.1 54.3 L243.2 50.9 L247.4 48 L251.5 45.5 L255.6 43.5 L259.7 42 L263.8 41 L267.9 40.5 L272.1 40.5 L276.2 41 L280.3 42 L284.4 43.5 L288.5 45.5 L292.6 48 L296.8 50.9 L300.9 54.3 L305 58 L309.1 62 L313.2 66.4 L317.4 71 L321.5 75.8 L325.6 80.9 L329.7 86 L333.8 91.3 L337.9 96.6 L342.1 101.9 L346.2 107.2 L350.3 112.5 L354.4 117.7 L358.5 122.8 L362.6 127.7 L366.8 132.5 L370.9 137 L375 141.4 L379.1 145.6 L383.2 149.6 L387.4 153.3 L391.5 156.8 L395.6 160.1 L399.7 163.1 L403.8 165.9 L407.9 168.5 L412.1 170.9 L416.2 173.1 L420.3 175.1 L424.4 176.9 L428.5 178.5 L432.6 179.9 L436.8 181.2 L440.9 182.4 L445 183.4 L449.1 184.3 L453.2 185.1 L457.4 185.8 L461.5 186.4 L465.6 187 L469.7 187.4 L473.8 187.8 L477.9 188.2 L482.1 188.5 L486.2 188.7 L490.3 188.9 L494.4 189.1 L498.5 189.3 L502.6 189.4 L506.8 189.5 L510.9 189.6 L515 189.7" fill="none" stroke-width="3"/>
+<path d="M20 190 L520 190"/>
+<path d="M130 190 L130 196"/>
+<text x="130" y="211" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">μ−2σ</text>
+<path d="M200 190 L200 196"/>
+<text x="200" y="211" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">μ−σ</text>
+<path d="M270 190 L270 196"/>
+<text x="270" y="211" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">μ</text>
+<path d="M340 190 L340 196"/>
+<text x="340" y="211" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">μ+σ</text>
+<path d="M410 190 L410 196"/>
+<text x="410" y="211" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">μ+2σ</text>
+<text x="270" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">68.27%</text>
+<path d="M270 232 L410 232"/><path d="M403.9 235.5 L410 232 L403.9 228.5"/>
+<path d="M270 232 L130 232"/><path d="M136.1 228.5 L130 232 L136.1 235.5"/>
+<text x="270" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">95.45%</text>
+</svg><p class="cap"><b></b>正規分布で平均±1σ・±2σの範囲に入るデータの割合</p></figure>
+  <ul class="bl">
+   <li><b class="k">条件付き確率</b>：事象 \( B \) が起きたという条件の下で事象 \( A \) が起きる確率である。
+    \[ P(A \mid B) = \frac{P(A \cap B)}{P(B)} \]
+    <ul><li>計算例：サイコロで「4以上が出た」という条件の下で「偶数」である確率は、4以上の目 {4, 5, 6} のうち偶数が {4, 6} の2つであるため \( \dfrac{2/6}{3/6} = \dfrac{2}{3} \) である。</li></ul>
+   </li>
+   <li><b>ベイズの定理</b>：条件付き確率の条件と結果を入れ替える式である。
+    \[ P(A \mid B) = \frac{P(B \mid A) \, P(A)}{P(B)} \]
+    <ul><li>計算例（仮の数値）：有病率1%の病気に対して、病気の人を99%の確率で陽性と判定し（感度）、病気でない人を5%の確率で誤って陽性と判定する検査がある。陽性の人が実際に病気である確率は \( \dfrac{0.99 \times 0.01}{0.99 \times 0.01 + 0.05 \times 0.99} = \dfrac{0.0099}{0.0594} \approx 0.167 \) で、約16.7%である。病気でない人が多いため、誤った陽性の人数が真の陽性を上回る。</li></ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f64a1ea"><svg viewBox="0 0 540 305" role="img" aria-label="有病率1%・感度99%・偽陽性率5%の検査を1万人に行った場合の人数の内訳" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="20" y="133" width="90" height="40" rx="8" fill="url(#dt)" stroke="none"/><rect x="15" y="128" width="90" height="40" rx="8" fill="#fff"/><text x="60" y="152.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">10,000人</text>
+<rect x="170" y="60" width="125" height="40" rx="8" fill="url(#dt)" stroke="none"/><rect x="165" y="55" width="125" height="40" rx="8" fill="#fff"/><text x="227.5" y="79.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">罹患 100人</text>
+<rect x="170" y="205" width="125" height="40" rx="8" fill="url(#dt)" stroke="none"/><rect x="165" y="200" width="125" height="40" rx="8" fill="#fff"/><text x="227.5" y="224.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">非罹患 9,900人</text>
+<rect x="375" y="25" width="130" height="34" rx="8" fill="url(#dt)" stroke="none"/><rect x="370" y="20" width="130" height="34" rx="8" fill="#ffd23f"/><text x="435" y="41.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">陽性 99人</text>
+<rect x="375" y="80" width="130" height="34" rx="8" fill="url(#dt)" stroke="none"/><rect x="370" y="75" width="130" height="34" rx="8" fill="#fff"/><text x="435" y="96.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">陰性 1人</text>
+<rect x="375" y="170" width="130" height="34" rx="8" fill="url(#dt)" stroke="none"/><rect x="370" y="165" width="130" height="34" rx="8" fill="#ffd23f"/><text x="435" y="186.7" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">陽性 495人</text>
+<rect x="375" y="225" width="130" height="34" rx="8" fill="url(#dt)" stroke="none"/><rect x="370" y="220" width="130" height="34" rx="8" fill="#fff"/><text x="435" y="241.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">陰性 9,405人</text>
+<path d="M105 148 L165 75"/>
+<path d="M105 148 L165 220"/>
+<text x="128" y="100" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none">1%</text>
+<text x="128" y="205" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none">99%</text>
+<path d="M290 75 L370 37"/>
+<path d="M290 75 L370 92"/>
+<path d="M290 220 L370 182"/>
+<path d="M290 220 L370 237"/>
+<text x="318" y="46" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">99%</text>
+<text x="325" y="99" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">1%</text>
+<text x="318" y="191" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">5%</text>
+<text x="325" y="244" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">95%</text>
+<text x="270" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">陽性のうち罹患している割合 = 99 ÷ 594 ≈ 16.7%</text>
+</svg><p class="cap"><b></b>陽性と判定された人のうち、実際に罹患している人の割合</p></figure>
+  <ul class="bl">
+   <li><b class="k">最尤法</b>（最尤推定）：観測されたデータが得られる確率（尤度）を最大にするパラメータを推定値とする方法である。
+    <ul>
+     <li>尤度関数：パラメータ \( \theta \) の関数として見たデータの確率 \( L(\theta) = \prod_i p(x_i \mid \theta) \) である。計算しやすくするため、対数をとった対数尤度 \( \log L(\theta) \) を最大化することが多い。</li>
+     <li>計算例：コインを10回投げて表が7回出たとき、\( L(p) = p^7 (1-p)^3 \) である。対数尤度 \( 7 \log p + 3 \log (1-p) \) を \( p \) で微分して0とおくと、\( \dfrac{7}{p} - \dfrac{3}{1-p} = 0 \) より \( p = 0.7 \) となる。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f883d94"><svg viewBox="0 0 540 225" role="img" aria-label="10回中7回表が出たときの尤度関数のグラフ" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M70 190 L515 190"/><path d="M508.9 193.5 L515 190 L508.9 186.5"/>
+<path d="M70 190 L70 20"/><path d="M73.5 26.1 L70 20 L66.5 26.1"/>
+<path d="M70 190 L73.5 190 L77.1 190 L80.6 190 L84.1 190 L87.6 190 L91.2 190 L94.7 190 L98.2 190 L101.8 190 L105.3 190 L108.8 190 L112.4 190 L115.9 190 L119.4 190 L122.9 190 L126.5 190 L130 190 L133.5 189.9 L137.1 189.9 L140.6 189.9 L144.1 189.8 L147.6 189.7 L151.2 189.7 L154.7 189.6 L158.2 189.4 L161.8 189.3 L165.3 189.1 L168.8 188.9 L172.4 188.6 L175.9 188.3 L179.4 187.9 L182.9 187.5 L186.5 187 L190 186.4 L193.5 185.8 L197.1 185 L200.6 184.2 L204.1 183.3 L207.6 182.2 L211.2 181.1 L214.7 179.8 L218.2 178.4 L221.8 176.8 L225.3 175.1 L228.8 173.3 L232.4 171.3 L235.9 169.1 L239.4 166.8 L242.9 164.3 L246.5 161.6 L250 158.8 L253.5 155.8 L257.1 152.7 L260.6 149.3 L264.1 145.9 L267.6 142.3 L271.2 138.5 L274.7 134.6 L278.2 130.6 L281.8 126.4 L285.3 122.2 L288.8 117.9 L292.4 113.5 L295.9 109.1 L299.4 104.7 L302.9 100.2 L306.5 95.8 L310 91.4 L313.5 87.1 L317.1 82.9 L320.6 78.8 L324.1 74.9 L327.6 71.1 L331.2 67.6 L334.7 64.3 L338.2 61.3 L341.8 58.5 L345.3 56.1 L348.8 54.1 L352.4 52.5 L355.9 51.2 L359.4 50.4 L362.9 50 L366.5 50.1 L370 50.7 L373.5 51.8 L377.1 53.3 L380.6 55.4 L384.1 58 L387.6 61 L391.2 64.6 L394.7 68.6 L398.2 73.1 L401.8 78 L405.3 83.3 L408.8 88.9 L412.4 94.9 L415.9 101.1 L419.4 107.6 L422.9 114.2 L426.5 120.9 L430 127.6 L433.5 134.3 L437.1 140.9 L440.6 147.3 L444.1 153.5 L447.6 159.3 L451.2 164.8 L454.7 169.8 L458.2 174.3 L461.8 178.2 L465.3 181.6 L468.8 184.4 L472.4 186.5 L475.9 188.1 L479.4 189.2 L482.9 189.7 L486.5 190 L490 190" fill="none" stroke-width="3"/>
+<path d="M364 50 L364 190" stroke-dasharray="6 5" stroke-width="1.8"/>
+<path d="M70 190 L70 196"/>
+<text x="70" y="211" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">0</text>
+<path d="M280 190 L280 196"/>
+<text x="280" y="211" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">0.5</text>
+<path d="M364 190 L364 196"/>
+<text x="364" y="211" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">0.7</text>
+<path d="M490 190 L490 196"/>
+<text x="490" y="211" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">1</text>
+<text x="512" y="182" text-anchor="end" font-size="13" fill="#161616" stroke="none">p</text>
+<text x="80" y="28" text-anchor="start" font-size="13" fill="#161616" stroke="none">L(p)</text>
+<text x="364" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">最尤推定値 p̂ = 0.7</text>
+<text x="180" y="90" text-anchor="middle" font-size="13" fill="#161616" stroke="none">L(p) = p⁷(1 − p)³</text>
+</svg><p class="cap"><b></b>尤度関数 \( L(p) = p^7 (1-p)^3 \) と最尤推定値</p></figure>
+  <ul class="bl">
+   <li>仮説検定：データから、ある<b>仮説を否定できるか</b>を確率で判断する手続きである。
+    <ol>
+     <li><b class="k">帰無仮説</b> \( H_0 \) を立てる。否定したい仮説であり、「差がない」「効果がない」の形で書く。</li>
+     <li><b class="k">対立仮説</b> \( H_1 \) を立てる。示したい仮説であり、「差がある」「効果がある」の形で書く。</li>
+     <li>有意水準 \( \alpha \)（多くは5%）を決める。</li>
+     <li>帰無仮説が正しいと仮定したとき、観測値以上に極端な結果が得られる確率（<b>p値</b>）を計算する。</li>
+     <li>p値が有意水準より小さければ<b>帰無仮説を棄却</b>し、対立仮説を採択する。</li>
+    </ol>
+    <ul>
+     <li>棄却の基準：有意水準5%の両側検定では、検定統計量の絶対値が1.96を超えると帰無仮説を棄却する。</li>
+     <li>計算例：検定統計量 \( z = 2.3 \) の両側検定では、p値は約0.021である。0.05より小さいため、有意水準5%で帰無仮説を棄却する。</li>
+     <li>注意点：帰無仮説を棄却できない場合、「帰無仮説が正しい」と結論できない。結論は<b>「差があるとはいえない」</b>である。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="fd30e05"><svg viewBox="0 0 540 235" role="img" aria-label="有意水準5%の両側検定の棄却域と観測値" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="none" d="M29.5 185 L29.5 184.9 L33.4 184.8 L37.3 184.8 L41.2 184.7 L45.1 184.6 L49 184.6 L52.9 184.5 L56.8 184.4 L60.7 184.2 L64.6 184.1 L68.5 183.9 L72.4 183.6 L76.3 183.4 L80.2 183 L84.1 182.7 L88 182.2 L91.9 181.7 L95.8 181.2 L99.7 180.5 L103.6 179.7 L107.5 178.9 L111.4 177.9 L115.3 176.8 L119.2 175.5 L123.1 174.1 L127 172.6 L130.9 170.9 L134.8 168.9 L138.7 166.8 L142.6 164.5 L142.6 185 Z" fill="#ffd23f"/>
+<path stroke="none" d="M397.4 185 L397.4 164.5 L401.3 166.8 L405.2 168.9 L409.1 170.9 L413 172.6 L416.9 174.1 L420.8 175.5 L424.7 176.8 L428.6 177.9 L432.5 178.9 L436.4 179.7 L440.3 180.5 L444.2 181.2 L448.1 181.7 L452 182.2 L455.9 182.7 L459.8 183 L463.7 183.4 L467.6 183.6 L471.5 183.9 L475.4 184.1 L479.3 184.2 L483.2 184.4 L487.1 184.5 L491 184.6 L494.9 184.6 L498.8 184.7 L502.7 184.8 L506.6 184.8 L510.5 184.9 L510.5 185 Z" fill="#ffd23f"/>
+<path d="M29.5 184.9 L33 184.8 L36.4 184.8 L39.9 184.7 L43.3 184.7 L46.8 184.6 L50.3 184.5 L53.7 184.4 L57.2 184.3 L60.6 184.2 L64.1 184.1 L67.6 183.9 L71 183.7 L74.5 183.5 L77.9 183.2 L81.4 182.9 L84.9 182.6 L88.3 182.2 L91.8 181.7 L95.2 181.2 L98.7 180.7 L102.2 180 L105.6 179.3 L109.1 178.5 L112.6 177.6 L116 176.6 L119.5 175.4 L122.9 174.2 L126.4 172.8 L129.9 171.3 L133.3 169.7 L136.8 167.9 L140.2 166 L143.7 163.9 L147.2 161.6 L150.6 159.2 L154.1 156.5 L157.5 153.7 L161 150.8 L164.5 147.6 L167.9 144.3 L171.4 140.8 L174.8 137.2 L178.3 133.4 L181.8 129.4 L185.2 125.4 L188.7 121.2 L192.1 116.9 L195.6 112.5 L199.1 108 L202.5 103.5 L206 99 L209.4 94.5 L212.9 90.1 L216.4 85.7 L219.8 81.3 L223.3 77.2 L226.7 73.1 L230.2 69.2 L233.7 65.6 L237.1 62.1 L240.6 59 L244 56.1 L247.5 53.5 L251 51.2 L254.4 49.3 L257.9 47.8 L261.3 46.6 L264.8 45.8 L268.3 45.4 L271.7 45.4 L275.2 45.8 L278.7 46.6 L282.1 47.8 L285.6 49.3 L289 51.2 L292.5 53.5 L296 56.1 L299.4 59 L302.9 62.1 L306.3 65.6 L309.8 69.2 L313.3 73.1 L316.7 77.2 L320.2 81.3 L323.6 85.7 L327.1 90.1 L330.6 94.5 L334 99 L337.5 103.5 L340.9 108 L344.4 112.5 L347.9 116.9 L351.3 121.2 L354.8 125.4 L358.2 129.4 L361.7 133.4 L365.2 137.2 L368.6 140.8 L372.1 144.3 L375.5 147.6 L379 150.8 L382.5 153.7 L385.9 156.5 L389.4 159.2 L392.8 161.6 L396.3 163.9 L399.8 166 L403.2 167.9 L406.7 169.7 L410.1 171.3 L413.6 172.8 L417.1 174.2 L420.5 175.4 L424 176.6 L427.4 177.6 L430.9 178.5 L434.4 179.3 L437.8 180 L441.3 180.7 L444.8 181.2 L448.2 181.7 L451.7 182.2 L455.1 182.6 L458.6 182.9 L462.1 183.2 L465.5 183.5 L469 183.7 L472.4 183.9 L475.9 184.1 L479.4 184.2 L482.8 184.3 L486.3 184.4 L489.7 184.5 L493.2 184.6 L496.7 184.7 L500.1 184.7 L503.6 184.8 L507 184.8 L510.5 184.9" fill="none" stroke-width="3"/>
+<path d="M20 185 L520 185"/>
+<path d="M142.6 185 L142.6 191"/>
+<text x="142.6" y="206" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">−1.96</text>
+<path d="M270 185 L270 191"/>
+<text x="270" y="206" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">0</text>
+<path d="M397.4 185 L397.4 191"/>
+<text x="397.4" y="206" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">1.96</text>
+<path d="M142.6 164.5 L142.6 185" stroke-width="1.8"/>
+<path d="M397.4 164.5 L397.4 185" stroke-width="1.8"/>
+<text x="270" y="28" text-anchor="middle" font-size="12.5" fill="#5d5d5d" stroke="none">帰無仮説が正しいときの分布</text>
+<text x="70" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">棄却域</text>
+<text x="70" y="157" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">2.5%</text>
+<text x="480" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">棄却域</text>
+<text x="480" y="157" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">2.5%</text>
+<path d="M419.5 112 L419.5 178" stroke-width="2.2"/><path d="M416 171.9 L419.5 178 L423 171.9" stroke-width="2.2"/>
+<text x="419.5" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">観測値 z = 2.3</text>
+<text x="270" y="226" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">検定統計量 z</text>
+</svg><p class="cap"><b></b>有意水準5%の両側検定の棄却域</p></figure>
+  <ul class="bl">
+   <li><b class="k">相互情報量</b>：2つの確率変数 \( X, Y \) の一方を知ることで、他方の不確かさ（エントロピー）がどれだけ減るかを表す量である。
+    \[ I(X; Y) = \sum_{x, y} p(x, y) \log \frac{p(x, y)}{p(x)\,p(y)} \]
+    <ul>
+     <li>性質：\( I(X; Y) \) は、\( X \) と \( Y \) のエントロピーの重なりにあたる。\( I(X; Y) \geq 0 \) であり、\( X \) と \( Y \) が独立なら0になる。相関係数と異なり、<b>直線的でない関係</b>も捉える。</li>
+     <li>計算例：公平なコインの結果 \( X \) と、それをそのまま写した \( Y = X \) では、\( I(X; Y) = H(X) = 1 \) ビット（底2の対数）である。</li>
+     <li>用途：<b>特徴量の選択</b>（目的変数との相互情報量が大きい特徴量を選ぶ）、決定木の分割基準（情報利得）。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="fceb4ae"><svg viewBox="0 0 540 240" role="img" aria-label="2つの変数のエントロピーの重なりとしての相互情報量" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M270 55.2 A85 85 0 0 1 270 184.8 A85 85 0 0 1 270 55.2 Z" fill="#ffd23f" stroke="none"/>
+<circle cx="215" cy="120" r="85" fill="none"/>
+<circle cx="325" cy="120" r="85" fill="none"/>
+<text x="170" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">H(X)</text>
+<text x="370" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">H(Y)</text>
+<text x="270" y="125" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">I(X;Y)</text>
+<text x="270" y="228" text-anchor="middle" font-size="12.5" fill="#5d5d5d" stroke="none">X と Y が独立なら重なりは 0</text>
+</svg><p class="cap"><b></b>エントロピーの重なりとしての相互情報量 \( I(X;Y) \)</p></figure>
+  <aside class="pt2"><ul>
+   <li>期待値・分散の公式（ベルヌーイ：\( p,\ p(1-p) \)、二項：\( np,\ np(1-p) \)、ポアソン：\( \lambda,\ \lambda \)）は計算問題で直接問われる。ポアソン分布は期待値と分散が等しい。</li>
+   <li>確率密度は確率ではない。連続型の確率変数が特定の1点の値をとる確率は0である。</li>
+   <li>帰無仮説＝否定したい仮説（差がない）、対立仮説＝示したい仮説（差がある）。「帰無仮説を棄却できなかったので帰無仮説が正しい」という選択肢は誤りである。</li>
+   <li>ベイズの定理の問題では、全体を1万人などの人数に置き換えて数えると間違えにくい。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>第1種の過誤は帰無仮説が正しいのに棄却する誤り（確率は有意水準 \( \alpha \)）、第2種の過誤は対立仮説が正しいのに帰無仮説を棄却しない誤り（確率 \( \beta \)）である。NeymanとPearsonは、\( \alpha \) を固定して \( \beta \) を最小にする検定の理論を1933年に示した。<cite data-ref="neyman1933problem"></cite></li>
+   <li>米国統計学会（ASA）は2016年の声明で、「p値は仮説が正しい確率を表さない」「p値は効果の大きさや重要性を測らない」などの原則を示した。<cite data-ref="wasserstein2016asa"></cite></li>
+   <li>最尤法は、Fisherが1922年の論文で体系化した。<cite data-ref="fisher1922mathematical"></cite></li>
+   <li>二項分布で \( n \) を大きく、\( p \) を小さくし、\( np = \lambda \) を一定に保つと、ポアソン分布に近づく。<cite data-ref="feller1968introduction"></cite></li>
+   <li>エントロピー \( H(X) = -\sum_x p(x) \log p(x) \) はShannonが1948年に定義した。相互情報量は、同時分布と周辺分布の積のKLダイバージェンス \( I(X; Y) = D_{\mathrm{KL}}(p(x, y) \,\|\, p(x)p(y)) \) に等しく、\( I(X; Y) = H(X) - H(X \mid Y) \) とも書ける。<cite data-ref="shannon1948mathematical"></cite><cite data-ref="cover2006elements"></cite></li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="NeymanとPearsonは"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>イェジ・ネイマン（Jerzy Neyman, 1894–1981）：ポーランド出身の統計学者で、のちに米国カリフォルニア大学バークレー校で研究した。1933年にエゴン・ピアソンとネイマン・ピアソンの補題を示した。信頼区間の理論も提唱した。</li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="とPearsonは"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>エゴン・ピアソン（Egon S. Pearson, 1895–1980）：英国の統計学者で、カール・ピアソンの息子。ネイマンとともに、第1種の過誤と第2種の過誤を区別する仮説検定の理論を築いた。</li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Fisherが1922年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>ロナルド・フィッシャー（Ronald A. Fisher, 1890–1962）：英国の統計学者・遺伝学者。最尤法、分散分析、実験計画法を体系化した。1936年の論文で用いたアヤメ（iris）のデータは、機械学習の練習用データセットとして広く使われる。</li>
+  </ul></aside>
+ </section>
+ <section class="ob" data-ic="calc">
+  <h4><span class="on">3</span>基本的な統計量の計算</h4>
+  <ul class="bl">
+   <li>代表値：データの中心を1つの値で表したものである。同じデータ {2, 4, 4, 4, 5, 5, 7, 9}（8個）でも、平均は5、中央値は4.5、最頻値は4となり、代表値によって値が異なる。各代表値の定義と計算例を次の表に示す。</li>
+  </ul>
+  <figure class="tb" data-fid="f5a5eb2"><p class="cap top"><b></b>3つの代表値の定義と計算例（データ {2, 4, 4, 4, 5, 5, 7, 9}）</p><div class="scroll"><table class="stack"><thead><tr><th>代表値</th><th>定義</th><th>計算例</th></tr></thead><tbody>
+  <tr><td data-l="代表値"><b class="k">平均</b></td><td data-l="定義">値の合計をデータの個数で割った値</td><td data-l="計算例">\( (2+4+4+4+5+5+7+9)/8 = 40/8 = 5 \)</td></tr>
+  <tr><td data-l="代表値"><b class="k">中央値</b></td><td data-l="定義">値を小さい順に並べたときの中央の値（個数が偶数のときは中央の2つの平均）</td><td data-l="計算例">4番目と5番目は4と5であるため、\( (4+5)/2 = 4.5 \)</td></tr>
+  <tr><td data-l="代表値"><b class="k">最頻値</b></td><td data-l="定義">最も多く現れる値</td><td data-l="計算例">4が3回現れるため、4</td></tr>
+  </tbody></table></div></figure>
+  <ul class="bl">
+   <li><b class="k">外れ値</b>：他の値から大きく離れた値である。入力の誤りで生じる場合と、本当にまれな事象である場合がある。
+    <ul><li>外れ値の影響：<b>平均は外れ値の影響を強く受け</b>、中央値はほとんど受けない。例：年収 {300, 400, 400, 500, 3400}（万円）の平均は1,000万円であるが、中央値は400万円である。</li>
+     <li>右に裾の長い分布：大きな値に引っ張られて平均が最も右に位置し、最頻値＜中央値＜平均となる。</li></ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f08230f"><svg viewBox="0 0 540 250" role="img" aria-label="右に裾の長い分布における最頻値・中央値・平均の位置" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M40 200 L525 200"/>
+<path d="M50 200 L54 182 L57.9 165.8 L61.9 151.2 L65.9 138.1 L69.8 126.4 L73.8 115.9 L77.8 106.7 L81.7 98.5 L85.7 91.3 L89.7 85.1 L93.6 79.7 L97.6 75.1 L101.6 71.2 L105.5 68.1 L109.5 65.5 L113.5 63.4 L117.4 61.9 L121.4 60.9 L125.4 60.2 L129.3 60 L133.3 60.1 L137.3 60.5 L141.2 61.3 L145.2 62.2 L149.2 63.4 L153.1 64.8 L157.1 66.4 L161.1 68.2 L165 70.1 L169 72.1 L173 74.2 L176.9 76.4 L180.9 78.8 L184.9 81.1 L188.8 83.5 L192.8 86 L196.8 88.5 L200.7 91 L204.7 93.6 L208.7 96.1 L212.6 98.7 L216.6 101.2 L220.6 103.8 L224.5 106.3 L228.5 108.8 L232.5 111.3 L236.4 113.7 L240.4 116.2 L244.4 118.6 L248.3 120.9 L252.3 123.2 L256.3 125.5 L260.2 127.8 L264.2 130 L268.2 132.1 L272.1 134.2 L276.1 136.3 L280.1 138.3 L284 140.3 L288 142.2 L291.9 144.1 L295.9 145.9 L299.9 147.7 L303.8 149.4 L307.8 151.1 L311.8 152.8 L315.7 154.4 L319.7 155.9 L323.7 157.5 L327.6 158.9 L331.6 160.4 L335.6 161.7 L339.5 163.1 L343.5 164.4 L347.5 165.7 L351.4 166.9 L355.4 168.1 L359.4 169.2 L363.3 170.3 L367.3 171.4 L371.3 172.5 L375.2 173.5 L379.2 174.4 L383.2 175.4 L387.1 176.3 L391.1 177.2 L395.1 178 L399 178.8 L403 179.6 L407 180.4 L410.9 181.1 L414.9 181.9 L418.9 182.6 L422.8 183.2 L426.8 183.9 L430.8 184.5 L434.7 185.1 L438.7 185.7 L442.7 186.2 L446.6 186.7 L450.6 187.3 L454.6 187.8 L458.5 188.2 L462.5 188.7 L466.5 189.1 L470.4 189.6 L474.4 190 L478.4 190.4 L482.3 190.8 L486.3 191.1 L490.3 191.5 L494.2 191.8 L498.2 192.1 L502.2 192.4 L506.1 192.8 L510.1 193 L514.1 193.3 L518 193.6 L522 193.8" fill="none" stroke-width="3"/>
+<path d="M130 60 L130 200" stroke-width="2"/>
+<text x="130" y="219" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">最頻値</text>
+<path d="M184.3 80.8 L184.3 200" stroke-dasharray="6 5" stroke-width="2"/>
+<text x="184.3" y="239" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">中央値</text>
+<path d="M210 97 L210 200" stroke-dasharray="6 5" stroke-width="2"/>
+<text x="210" y="219" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">平均</text>
+<text x="420" y="95" text-anchor="middle" font-size="12.5" fill="#5d5d5d" stroke="none">右に裾が長い分布</text>
+<text x="420" y="115" text-anchor="middle" font-size="12.5" fill="#5d5d5d" stroke="none">最頻値 &lt; 中央値 &lt; 平均</text>
+</svg><p class="cap"><b></b>右に裾の長い分布における最頻値・中央値・平均の位置</p></figure>
+  <ul class="bl">
+   <li><b class="k">度数分布</b>：データの値の範囲をいくつかの区間（階級）に分け、各階級に入るデータの個数（度数）を数えたものである。表にしたものを度数分布表、棒グラフで表したものをヒストグラムと呼ぶ。
+    <ul><li>用途：<b>分布の形</b>（山の数、左右の偏り）と外れ値を目で確認できる。</li></ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f1f1b53"><svg viewBox="0 0 540 235" role="img" aria-label="度数分布をヒストグラムで表し、外れ値が離れて現れる例" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 200 L520 200"/><path d="M513.9 203.5 L520 200 L513.9 196.5"/>
+<path d="M50 200 L50 22"/><path d="M53.5 28.1 L50 22 L46.5 28.1"/>
+<rect x="60" y="188" width="40" height="12" rx="0" fill="#fff" stroke-width="2"/>
+<rect x="100" y="152" width="40" height="48" rx="0" fill="#fff" stroke-width="2"/>
+<rect x="140" y="104" width="40" height="96" rx="0" fill="#fff" stroke-width="2"/>
+<rect x="180" y="56" width="40" height="144" rx="0" fill="#fff" stroke-width="2"/>
+<rect x="220" y="92" width="40" height="108" rx="0" fill="#fff" stroke-width="2"/>
+<rect x="260" y="140" width="40" height="60" rx="0" fill="#fff" stroke-width="2"/>
+<rect x="300" y="176" width="40" height="24" rx="0" fill="#fff" stroke-width="2"/>
+<rect x="460" y="188" width="40" height="12" rx="0" fill="#ffd23f" stroke-width="2"/>
+<text x="60" y="30" text-anchor="start" font-size="12.5" fill="#161616" stroke="none">度数</text>
+<text x="515" y="222" text-anchor="end" font-size="12.5" fill="#161616" stroke="none">階級</text>
+<path d="M480 150 L480 183"/><path d="M476.5 176.9 L480 183 L483.5 176.9"/>
+<text x="480" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">外れ値</text>
+<text x="200" y="222" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">多くのデータが集まる範囲</text>
+</svg><p class="cap"><b></b>階級ごとの度数を棒の高さで表したヒストグラムと外れ値</p></figure>
+  <ul class="bl">
+   <li>散らばりの指標：
+    <ul>
+     <li><b class="k">分散</b>：各値と平均との差（偏差）の2乗の平均である。\( s^2 = \dfrac{1}{n} \sum_{i=1}^{n} (x_i - \bar{x})^2 \)</li>
+     <li><b class="k">標準偏差</b>：分散の正の平方根である。元のデータと同じ単位になるため、散らばりの大きさを直接比べられる。</li>
+     <li>計算例：上のデータ（平均5）の偏差は −3, −1, −1, −1, 0, 0, 2, 4 で、2乗の和は \( 9+1+1+1+0+0+4+16 = 32 \) である。分散は \( 32/8 = 4 \)、標準偏差は \( \sqrt{4} = 2 \) である。</li>
+    </ul>
+   </li>
+   <li class="advl">不偏分散：標本から母集団の分散を推定するときは、\( n \) の代わりに <b>\( n-1 \) で割る</b> \( u^2 = \dfrac{1}{n-1} \sum (x_i - \bar{x})^2 \) を使う。標本平均 \( \bar{x} \) が標本に合わせて決まるため、\( n \) で割ると母分散を平均的に小さく見積もるからである。上の例では \( 32/7 \approx 4.57 \) となる。<cite data-ref="casella2002statistical"></cite></li>
+  </ul>
+  <ul class="bl">
+   <li><b class="k">共分散</b>：2つの変数の偏差の積の平均であり、2つの変数が一緒に増減する傾向を表す。正なら一方が大きいと他方も大きい傾向、負なら逆の傾向である。
+    \[ s_{xy} = \frac{1}{n} \sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y}) \]
+   </li>
+   <li><b class="k">相関係数</b>（ピアソンの積率相関係数）：共分散を2つの標準偏差の積で割った値であり、−1から1の範囲をとる。単位に依存しないため、異なる組の変数の関係の強さを比べられる。
+    \[ r = \frac{s_{xy}}{s_x \, s_y} \]
+    <ul>
+     <li>計算例：\( x = (1, 2, 3, 4, 5) \)、\( y = (2, 4, 5, 4, 5) \) では、\( \bar{x} = 3 \)、\( \bar{y} = 4 \) である。偏差の積の和は \( (-2)(-2) + (-1)(0) + 0 \cdot 1 + 1 \cdot 0 + 2 \cdot 1 = 6 \) で、共分散は \( 6/5 = 1.2 \) である。分散は \( s_x^2 = 10/5 = 2 \)、\( s_y^2 = 6/5 = 1.2 \) であるため、\( r = \dfrac{1.2}{\sqrt{2} \times \sqrt{1.2}} \approx 0.775 \) である。</li>
+     <li>注意点：相関係数は<b>直線的な関係の強さのみ</b>を測る。曲線的な関係（例：U字型）は、関係が強くても0に近くなる。</li>
+     <li>散布図との対応：相関係数が1に近いと、点は右上がりの直線に沿って並ぶ。−1に近いと右下がりの直線に沿って並び、0付近では直線的な関係がない。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f187b25"><svg viewBox="0 0 540 205" role="img" aria-label="相関係数が0.9、0、−0.9の散布図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<rect x="25" y="45" width="150" height="150" rx="4" fill="url(#dt)" stroke="none"/><rect x="20" y="40" width="150" height="150" rx="4" fill="#fff" stroke-width="2"/>
+<circle cx="81.5" cy="135.4" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="59.6" cy="157.7" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="144.8" cy="59.5" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="97.4" cy="118" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="135" cy="79.1" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="103" cy="108.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="79.2" cy="117" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="91.6" cy="111.2" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="83.7" cy="122.7" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="102.8" cy="116" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="89.9" cy="139" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="92.5" cy="106.9" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="56.2" cy="142.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="75.4" cy="137.5" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="158.2" cy="47.5" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="80" cy="121.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="67.1" cy="133.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="113.9" cy="86.2" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="149.9" cy="68.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="53.6" cy="137.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="95.5" cy="131.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="81.3" cy="119" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="43.3" cy="161" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="127.3" cy="73.7" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="101.8" cy="85.9" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="104.9" cy="87.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="77.2" cy="148.5" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="117.8" cy="115.5" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="84.4" cy="116.5" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="97.7" cy="126.7" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="65.3" cy="145.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="61.6" cy="138.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="147.5" cy="85.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="85.5" cy="152.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="112.4" cy="96.1" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="101.4" cy="109.6" r="3.2" fill="#161616" stroke="none"/>
+<text x="95" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">r = 0.9</text>
+<rect x="202" y="45" width="150" height="150" rx="4" fill="url(#dt)" stroke="none"/><rect x="197" y="40" width="150" height="150" rx="4" fill="#fff" stroke-width="2"/>
+<circle cx="251.2" cy="131.5" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="256.8" cy="106.7" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="208.4" cy="101.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="323.3" cy="161.4" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="302.8" cy="108.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="301.2" cy="57" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="292.7" cy="130" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="273.8" cy="123.7" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="277.3" cy="152.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="261.5" cy="103.5" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="263.1" cy="155.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="271.9" cy="153" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="321.3" cy="86" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="288.9" cy="150.4" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="268" cy="80" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="250.4" cy="61.2" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="248.5" cy="102.4" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="324.4" cy="110.7" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="287.2" cy="55.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="272.3" cy="123.1" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="258.3" cy="132.9" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="232.4" cy="151.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="267.8" cy="114.2" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="299.7" cy="74.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="256.7" cy="81.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="262.3" cy="145.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="262.5" cy="142.5" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="273.7" cy="133.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="215.9" cy="93.7" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="262" cy="121" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="241" cy="102.2" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="300.1" cy="113.4" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="243.9" cy="119.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="289.6" cy="122" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="321.8" cy="121.5" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="259.4" cy="116.3" r="3.2" fill="#161616" stroke="none"/>
+<text x="272" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">r = 0</text>
+<rect x="379" y="45" width="150" height="150" rx="4" fill="url(#dt)" stroke="none"/><rect x="374" y="40" width="150" height="150" rx="4" fill="#fff" stroke-width="2"/>
+<circle cx="466.1" cy="127.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="504.3" cy="153.1" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="468.6" cy="153.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="453.6" cy="128.4" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="405" cy="72.1" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="462.9" cy="122.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="397.7" cy="72.2" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="412.7" cy="68.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="475.9" cy="136.7" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="471.8" cy="150.2" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="447.9" cy="124.9" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="404.3" cy="63.9" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="441.7" cy="102.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="433.1" cy="123.1" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="469.8" cy="117.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="515.1" cy="167.9" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="458.1" cy="106.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="430.3" cy="102.1" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="419.4" cy="91" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="450.5" cy="129.6" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="447.1" cy="82" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="419.9" cy="90.1" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="455.3" cy="101.1" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="419.9" cy="95.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="483.1" cy="143.9" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="481.7" cy="164.9" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="482.3" cy="149.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="438.8" cy="93.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="466.4" cy="145.8" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="448.4" cy="101" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="441.2" cy="103.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="442.6" cy="121.4" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="415.8" cy="90.2" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="411.7" cy="86" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="474.2" cy="138.3" r="3.2" fill="#161616" stroke="none"/>
+<circle cx="446.7" cy="119" r="3.2" fill="#161616" stroke="none"/>
+<text x="449" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">r = −0.9</text>
+</svg><p class="cap"><b></b>相関係数の値と散布図の点の並び方</p></figure>
+  <ul class="bl">
+   <li><b class="k">疑似相関</b>：2つの変数に直接の因果関係がないにもかかわらず、第3の変数（交絡因子）の影響で相関が現れることである。
+    <ul><li>例：アイスクリームの売上と水難事故の件数には正の相関がある。<b>気温が高いと両方が増える</b>ためであり、アイスクリームが水難事故の原因ではない。</li></ul>
+   </li>
+   <li><b class="k">偏相関係数</b>：第3の変数 \( z \) の影響を取り除いた後の、\( x \) と \( y \) の相関係数である。
+    \[ r_{xy \cdot z} = \frac{r_{xy} - r_{xz}\, r_{yz}}{\sqrt{(1 - r_{xz}^2)(1 - r_{yz}^2)}} \]
+    <ul><li>計算例（仮の数値）：売上と事故の相関 \( r_{xy} = 0.6 \)、気温との相関 \( r_{xz} = 0.8 \)、\( r_{yz} = 0.75 \) のとき、分子は \( 0.6 - 0.8 \times 0.75 = 0 \) となり、偏相関係数は0である。気温の影響を除くと、売上と事故には相関がないと判断できる。</li></ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f27ac5f"><svg viewBox="0 0 540 245" role="img" aria-label="太陽で表した気温が、アイスの売上と水難事故の件数の両方に影響し、両者の間に見かけの相関が生じる構造" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M297 52 L306 52" stroke-width="2.2"/>
+<path d="M289.1 71.1 L295.5 77.5" stroke-width="2.2"/>
+<path d="M270 79 L270 88" stroke-width="2.2"/>
+<path d="M250.9 71.1 L244.5 77.5" stroke-width="2.2"/>
+<path d="M243 52 L234 52" stroke-width="2.2"/>
+<path d="M250.9 32.9 L244.5 26.5" stroke-width="2.2"/>
+<path d="M270 25 L270 16" stroke-width="2.2"/>
+<path d="M289.1 32.9 L295.5 26.5" stroke-width="2.2"/>
+<circle cx="275" cy="57" r="20" fill="url(#dt)" stroke="none"/>
+<circle cx="270" cy="52" r="20" fill="#ffd23f"/>
+<text x="316" y="48" text-anchor="start" font-size="14" font-weight="700" fill="#161616" stroke="none">気温</text>
+<text x="316" y="66" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">第3の変数（交絡因子）</text>
+<path d="M88 150 L105 190 L122 150 Z" fill="#fff"/>
+<path d="M95 158 L113 170 M115 158 L99 176" stroke-width="1.4"/>
+<circle cx="110" cy="145" r="18" fill="url(#dt)" stroke="none"/>
+<circle cx="105" cy="140" r="18" fill="#ffd23f"/>
+<text x="105" y="212" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">アイスの売上</text>
+<circle cx="435" cy="146" r="9" fill="#fff"/>
+<path d="M445 152 L457 126" stroke-width="2.4"/>
+<path d="M395 160 q10 -8 20 0 t20 0 t20 0 t20 0" stroke-width="2.2" fill="none"/>
+<path d="M395 172 q10 -8 20 0 t20 0 t20 0 t20 0" stroke-width="2.2" fill="none"/>
+<text x="435" y="212" text-anchor="middle" font-size="13.5" font-weight="700" fill="#161616" stroke="none">水難事故の件数</text>
+<path d="M246 76 L140 126"/>
+<path d="M144.8 119.8 L140 126 L147.9 126.3"/>
+<path d="M294 76 L400 126"/>
+<path d="M392.1 126.3 L400 126 L395.2 119.8"/>
+<path d="M150 170 L388 170" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="270" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" stroke="none">見かけの相関</text>
+<text x="270" y="232" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">気温の影響を除くと相関は小さくなる</text>
+</svg><p class="cap"><b></b>気温という第3の変数が生む疑似相関</p></figure>
+  <ul class="bl">
+   <li><b class="k">最小二乗法</b>：データ点と直線（モデル）との縦方向のずれ（残差）の2乗の和を最小にするように、直線の係数を決める方法である。回帰直線 \( \hat{y} = ax + b \) の係数は次の式で求まる。
+    \[ a = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}, \qquad b = \bar{y} - a \bar{x} \]
+    <ul><li>計算例：上の \( x, y \) のデータでは、\( a = 6/10 = 0.6 \)、\( b = 4 - 0.6 \times 3 = 2.2 \) で、回帰直線は \( \hat{y} = 0.6x + 2.2 \) である。予測値は 2.8, 3.4, 4.0, 4.6, 5.2、残差は −0.8, 0.6, 1.0, −0.6, −0.2 で、残差の2乗和は2.4である。</li></ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="f25ef92"><svg viewBox="0 0 540 245" role="img" aria-label="5つのデータ点と最小二乗法で求めた回帰直線と残差" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M60 215 L520 215"/><path d="M513.9 218.5 L520 215 L513.9 211.5"/>
+<path d="M60 215 L60 18"/><path d="M63.5 24.1 L60 18 L56.5 24.1"/>
+<text x="515" y="235" text-anchor="end" font-size="13" fill="#161616" stroke="none">x</text>
+<text x="70" y="28" text-anchor="start" font-size="13" fill="#161616" stroke="none">y</text>
+<path d="M84 138.8 L508 37.1" stroke-width="2.5"/>
+<path d="M140 151 L140 125.4" stroke-dasharray="6 5" stroke-width="2"/>
+<circle cx="140" cy="151" r="5" fill="#161616" stroke="none"/>
+<text x="140" y="232" text-anchor="middle" font-size="12" fill="#161616" stroke="none">1</text>
+<path d="M220 87 L220 106.2" stroke-dasharray="6 5" stroke-width="2"/>
+<circle cx="220" cy="87" r="5" fill="#161616" stroke="none"/>
+<text x="220" y="232" text-anchor="middle" font-size="12" fill="#161616" stroke="none">2</text>
+<path d="M300 55 L300 87" stroke-dasharray="6 5" stroke-width="2"/>
+<circle cx="300" cy="55" r="5" fill="#161616" stroke="none"/>
+<text x="300" y="232" text-anchor="middle" font-size="12" fill="#161616" stroke="none">3</text>
+<path d="M380 87 L380 67.8" stroke-dasharray="6 5" stroke-width="2"/>
+<circle cx="380" cy="87" r="5" fill="#161616" stroke="none"/>
+<text x="380" y="232" text-anchor="middle" font-size="12" fill="#161616" stroke="none">4</text>
+<path d="M460 55 L460 48.6" stroke-dasharray="6 5" stroke-width="2"/>
+<circle cx="460" cy="55" r="5" fill="#161616" stroke="none"/>
+<text x="460" y="232" text-anchor="middle" font-size="12" fill="#161616" stroke="none">5</text>
+<text x="508" y="25.1" text-anchor="end" font-size="13" font-weight="700" fill="#161616" stroke="none">ŷ = 0.6x + 2.2</text>
+<path d="M200 166.2 L146 142.2"/><path d="M153 141.5 L146 142.2 L150.1 147.9"/>
+<text x="204" y="174.2" text-anchor="start" font-size="12.5" font-weight="700" fill="#161616" stroke="none">残差</text>
+</svg><p class="cap"><b></b>残差の2乗の和を最小にする最小二乗法の直線</p></figure>
+  <ul class="bl">
+   <li><b class="k">移動平均</b>：時系列データで、各時点の直前の一定期間（例：3期間）の値の平均をとり、細かな変動をならす方法である。
+    <ul>
+     <li>計算例：系列 10, 13, 11, 15, 14, … の3期間移動平均は、3時点目が \( (10 + 13 + 11)/3 \approx 11.33 \)、4時点目が \( (13 + 11 + 15)/3 = 13 \) である。</li>
+     <li>性質：期間を長くするほど変動が滑らかになり、<b>変化への追従は遅れる</b>。株価の分析や需要予測の前処理に使う。</li>
+    </ul>
+   </li>
+  </ul>
+  <figure class="il" data-fid="fd0e10d"><svg viewBox="0 0 540 245" role="img" aria-label="元の時系列と3期間移動平均の比較" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M50 200 L520 200"/><path d="M513.9 203.5 L520 200 L513.9 196.5"/>
+<path d="M50 200 L50 20"/><path d="M53.5 26.1 L50 20 L46.5 26.1"/>
+<path d="M70 176 L118 140 L166 164 L214 116 L262 128 L310 80 L358 104 L406 68 L454 92 L502 44" fill="none" stroke-width="1.8" stroke-dasharray="6 5"/>
+<path d="M166 160 L214 140 L262 136 L310 108 L358 104 L406 84 L454 88 L502 68" fill="none" stroke-width="3.5"/>
+<circle cx="70" cy="176" r="4" fill="#fff" stroke-width="2"/>
+<circle cx="118" cy="140" r="4" fill="#fff" stroke-width="2"/>
+<circle cx="166" cy="164" r="4" fill="#fff" stroke-width="2"/>
+<circle cx="214" cy="116" r="4" fill="#fff" stroke-width="2"/>
+<circle cx="262" cy="128" r="4" fill="#fff" stroke-width="2"/>
+<circle cx="310" cy="80" r="4" fill="#fff" stroke-width="2"/>
+<circle cx="358" cy="104" r="4" fill="#fff" stroke-width="2"/>
+<circle cx="406" cy="68" r="4" fill="#fff" stroke-width="2"/>
+<circle cx="454" cy="92" r="4" fill="#fff" stroke-width="2"/>
+<circle cx="502" cy="44" r="4" fill="#fff" stroke-width="2"/>
+<text x="70" y="218" text-anchor="middle" font-size="12" fill="#161616" stroke="none">1</text>
+<text x="118" y="218" text-anchor="middle" font-size="12" fill="#161616" stroke="none">2</text>
+<text x="166" y="218" text-anchor="middle" font-size="12" fill="#161616" stroke="none">3</text>
+<text x="214" y="218" text-anchor="middle" font-size="12" fill="#161616" stroke="none">4</text>
+<text x="262" y="218" text-anchor="middle" font-size="12" fill="#161616" stroke="none">5</text>
+<text x="310" y="218" text-anchor="middle" font-size="12" fill="#161616" stroke="none">6</text>
+<text x="358" y="218" text-anchor="middle" font-size="12" fill="#161616" stroke="none">7</text>
+<text x="406" y="218" text-anchor="middle" font-size="12" fill="#161616" stroke="none">8</text>
+<text x="454" y="218" text-anchor="middle" font-size="12" fill="#161616" stroke="none">9</text>
+<text x="502" y="218" text-anchor="middle" font-size="12" fill="#161616" stroke="none">10</text>
+<text x="515" y="236" text-anchor="end" font-size="12.5" fill="#161616" stroke="none">時点</text>
+<text x="60" y="28" text-anchor="start" font-size="12.5" fill="#161616" stroke="none">値</text>
+<path d="M80 40 L110 40" stroke-dasharray="6 5" stroke-width="1.8"/>
+<text x="118" y="45" text-anchor="start" font-size="12.5" fill="#161616" stroke="none">元の系列</text>
+<path d="M220 40 L250 40" stroke-width="3.5"/>
+<text x="258" y="45" text-anchor="start" font-size="12.5" fill="#161616" stroke="none">3期間移動平均</text>
+</svg><p class="cap"><b></b>移動平均で時系列の細かな変動をならした例</p></figure>
+  <ul class="bl">
+   <li>距離と類似度：データどうしの近さを測る指標である。k近傍法やクラスタリングで使う。ユークリッド距離は直線距離を、マハラノビス距離はデータの散らばりを考慮した距離を、コサイン類似度はベクトルの向きの近さを測る。各指標の式と計算例を次の表に示す。</li>
+  </ul>
+  <figure class="tb" data-fid="f83c242"><p class="cap top"><b></b>距離と類似度の指標</p><div class="scroll"><table class="stack"><thead><tr><th>指標</th><th>測るもの・性質</th><th>式</th><th>計算例</th></tr></thead><tbody>
+  <tr><td data-l="指標"><b class="k">ユークリッド距離</b></td><td data-l="測るもの・性質">2点を結ぶ線分の長さ（直線距離）</td><td data-l="式">\( \sqrt{\sum_i (a_i - b_i)^2} \)</td><td data-l="計算例">\( (1, 2) \) と \( (4, 6) \)：\( \sqrt{3^2 + 4^2} = 5 \)</td></tr>
+  <tr><td data-l="指標"><b class="k">マハラノビス距離</b></td><td data-l="測るもの・性質">データの散らばり（分散と相関）を考慮した距離である。異常検知に使う。</td><td data-l="式">\( \sqrt{(\boldsymbol{x} - \boldsymbol{\mu})^{\top} \Sigma^{-1} (\boldsymbol{x} - \boldsymbol{\mu})} \)</td><td data-l="計算例">平均50・標準偏差10で70：\( (70 - 50)/10 = 2 \)</td></tr>
+  <tr><td data-l="指標"><b class="k">コサイン類似度</b></td><td data-l="測るもの・性質">2つのベクトルのなす角 \( \theta \) の余弦である。値は−1から1で、向きが同じなら1になる。</td><td data-l="式">\( \cos\theta = \dfrac{\boldsymbol{a} \cdot \boldsymbol{b}}{\|\boldsymbol{a}\| \, \|\boldsymbol{b}\|} \)</td><td data-l="計算例">\( (3, 4) \) と \( (4, 3) \)：\( \dfrac{12 + 12}{5 \times 5} = 0.96 \)</td></tr>
+  </tbody></table></div></figure>
+  <ul class="bl">
+   <li>マハラノビス距離の性質：式の \( \boldsymbol{\mu} \) は平均ベクトル、\( \Sigma \) は分散共分散行列である。<b>散らばりの大きい方向</b>の差は小さく、散らばりの小さい方向の差は大きく評価する。1変数では \( |x - \mu| / \sigma \) となる。</li>
+   <li>コサイン類似度の性質：<b>ベクトルの長さに影響されない</b>ため、文書や単語のベクトルの類似度に使う。</li>
+  </ul>
+  <figure class="il" data-fid="fa8fd8e"><svg viewBox="0 0 540 245" role="img" aria-label="コサイン類似度・ユークリッド距離と、マハラノビス距離の比較" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<text x="140" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">ベクトルの比較</text>
+<text x="410" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">マハラノビス距離</text>
+<path d="M275 15 L275 235" stroke-dasharray="6 5" stroke-width="1.5" stroke="#5d5d5d"/>
+<path d="M40 205 L96 51" stroke-width="3"/><path d="M97.2 57.9 L96 51 L90.6 55.5" stroke-width="3"/>
+<path d="M40 205 L222 149" stroke-width="3"/><path d="M217.2 154.1 L222 149 L215.2 147.4" stroke-width="3"/>
+<path d="M99 54 L217 147" stroke-dasharray="6 5" stroke-width="2"/>
+<text x="88" y="55" text-anchor="end" font-size="14" font-weight="700" fill="#161616" stroke="none">a</text>
+<text x="230" y="154" text-anchor="start" font-size="14" font-weight="700" fill="#161616" stroke="none">b</text>
+<path d="M78.2 193.2 A40 40 0 0 0 53.7 167.4" stroke-width="1.8"/>
+<text x="79.9" y="172.1" text-anchor="middle" font-size="14" font-weight="700" fill="#161616" stroke="none">θ</text>
+<text x="170" y="82" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">ユークリッド距離</text>
+<text x="150" y="230" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">コサイン類似度 = cos θ</text>
+<path d="M486.9 77.6 L484.9 75.4 L482.4 73.4 L479.4 71.9 L476 70.8 L472.1 70.1 L467.8 69.8 L463 69.9 L457.9 70.4 L452.5 71.3 L446.8 72.6 L440.8 74.3 L434.6 76.4 L428.2 78.9 L421.6 81.7 L415 84.9 L408.2 88.4 L401.5 92.2 L394.8 96.2 L388.1 100.5 L381.6 105 L375.2 109.7 L369 114.6 L363 119.6 L357.3 124.7 L351.9 129.8 L346.8 135 L342.1 140.2 L337.8 145.3 L333.9 150.4 L330.4 155.4 L327.5 160.3 L325 165 L323 169.5 L321.6 173.8 L320.6 177.8 L320.2 181.6 L320.4 185.1 L321.1 188.2 L322.3 191.1 L324 193.5 L326.3 195.7 L329 197.4 L332.2 198.7 L335.9 199.6 L340 200.1 L344.6 200.2 L349.5 199.9 L354.7 199.2 L360.3 198.1 L366.2 196.6 L372.3 194.7 L378.6 192.4 L385.1 189.7 L391.7 186.7 L398.4 183.4 L405.1 179.8 L411.9 175.8 L418.6 171.7 L425.2 167.3 L431.6 162.7 L437.9 157.9 L444.1 152.9 L449.9 147.9 L455.5 142.8 L460.7 137.6 L465.6 132.4 L470.1 127.2 L474.2 122.1 L477.9 117.1 L481.1 112.1 L483.8 107.4 L486.1 102.8 L487.8 98.3 L489 94.2 L489.6 90.3 L489.7 86.6 L489.3 83.3 L488.4 80.3 L486.9 77.6 Z" fill="none" stroke-width="1.8"/>
+<path d="M450.1 103.5 L449 102.2 L447.6 101.1 L445.9 100.3 L444 99.7 L441.9 99.3 L439.5 99.1 L436.9 99.1 L434.1 99.4 L431.1 99.9 L427.9 100.6 L424.6 101.6 L421.2 102.7 L417.7 104.1 L414.1 105.6 L410.4 107.4 L406.7 109.3 L403 111.4 L399.3 113.6 L395.7 115.9 L392.1 118.4 L388.5 121 L385.1 123.7 L381.8 126.4 L378.7 129.2 L375.7 132.1 L372.9 134.9 L370.3 137.8 L368 140.6 L365.8 143.4 L363.9 146.2 L362.3 148.8 L361 151.4 L359.9 153.9 L359.1 156.3 L358.6 158.5 L358.4 160.6 L358.5 162.5 L358.8 164.3 L359.5 165.8 L360.5 167.2 L361.7 168.4 L363.2 169.3 L365 170.1 L367 170.6 L369.3 170.9 L371.8 170.9 L374.5 170.8 L377.4 170.4 L380.5 169.8 L383.7 168.9 L387.1 167.9 L390.5 166.6 L394.1 165.2 L397.7 163.5 L401.4 161.7 L405.1 159.7 L408.8 157.5 L412.5 155.2 L416.1 152.8 L419.7 150.3 L423.2 147.7 L426.5 144.9 L429.8 142.2 L432.8 139.4 L435.7 136.5 L438.4 133.6 L440.9 130.8 L443.1 128 L445.1 125.2 L446.9 122.5 L448.4 119.8 L449.6 117.3 L450.6 114.9 L451.2 112.6 L451.6 110.4 L451.6 108.4 L451.4 106.6 L450.9 104.9 L450.1 103.5 Z" fill="none" stroke-width="1.8"/>
+<circle cx="405" cy="135" r="4.5" fill="#161616" stroke="none"/>
+<text x="411" y="153" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">平均</text>
+<circle cx="455.8" cy="99.4" r="5.5" fill="#ffd23f" stroke-width="2"/>
+<circle cx="369.4" cy="84.2" r="5.5" fill="#ffd23f" stroke-width="2"/>
+<text x="465.8" y="113.4" text-anchor="start" font-size="14" font-weight="700" fill="#161616" stroke="none">A</text>
+<text x="359.4" y="88.2" text-anchor="end" font-size="14" font-weight="700" fill="#161616" stroke="none">B</text>
+<text x="410" y="222" text-anchor="middle" font-size="12.5" fill="#5d5d5d" stroke="none">A は近く、B は遠い</text>
+</svg><p class="cap"><b></b>コサイン類似度とマハラノビス距離の測り方の比較</p></figure>
+  <aside class="pt2"><ul>
+   <li>右に裾の長い分布（例：年収）では、最頻値＜中央値＜平均となる。外れ値に強い代表値は中央値である。</li>
+   <li>分散は偏差の2乗の平均、標準偏差はその平方根である。計算問題では、分散と標準偏差のどちらを問われているかを確認する。</li>
+   <li>相関係数は−1以上1以下である。相関があっても因果関係があるとは限らない（疑似相関）。第3の変数の影響を除くのが偏相関係数である。</li>
+   <li>ユークリッド距離＝直線距離、マハラノビス距離＝分布の散らばりを考慮した距離、コサイン類似度＝向き（角度）の近さ、と区別する。</li>
+  </ul></aside>
+  <aside class="adv"><ul>
+   <li>Anscombeは、平均・分散・相関係数（約0.816）・回帰直線がほぼ同じでありながら散布図の形がまったく異なる4組のデータを示し、「統計量の計算とあわせてグラフで確認する必要がある」と指摘した。<cite data-ref="anscombe1973graphs"></cite></li>
+   <li>疑似相関（spurious correlation）の語は、Pearsonが1897年の論文で、比率どうしの相関に現れる見かけの相関を論じた際に用いた。<cite data-ref="pearson1897mathematical"></cite></li>
+   <li>マハラノビス距離は、Mahalanobisが1936年に提案した。<cite data-ref="mahalanobis1936generalized"></cite></li>
+   <li>誤差が平均0の正規分布に従うと仮定すると、最小二乗法による推定は最尤法による推定と一致する。<cite data-ref="bishop2006pattern"></cite></li>
+   <li>外れ値の簡便な判定法として、第1四分位数 \( Q_1 \) と第3四分位数 \( Q_3 \) の差（四分位範囲 IQR）を使い、\( Q_1 - 1.5\,\mathrm{IQR} \) 未満または \( Q_3 + 1.5\,\mathrm{IQR} \) を超える値を外れ値の候補とする方法がある（Tukeyの原著では四分位数に近い「ヒンジ」を用いる）。箱ひげ図のひげの端もこの基準による。<cite data-ref="tukey1977exploratory"></cite></li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Anscombeは、平均"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>フランシス・アンスコム（Francis J. Anscombe, 1918–2001）：英国生まれの統計学者で、米国のイェール大学で研究した。1973年の論文で、統計量がほぼ同じで散布図の形が異なる4組のデータ（アンスコムの例）を示した。</li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Pearsonが1897年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>カール・ピアソン（Karl Pearson, 1857–1936）：英国の統計学者で、近代統計学の基礎を築いた。ピアソンの積率相関係数を定式化した。1900年にカイ二乗検定、1901年に主成分分析を提案した。</li>
+  </ul></aside>
+  <aside class="pt2" data-k="memo" data-at="Mahalanobisが1936年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
+   <li>プラサンタ・チャンドラ・マハラノビス（Prasanta Chandra Mahalanobis, 1893–1972）：インドの統計学者。1931年にインド統計研究所を設立した。1936年に、データの散らばりを考慮した距離（マハラノビス距離）を提案した。</li>
+  </ul></aside>
+ </section>
+</div>
