@@ -971,20 +971,20 @@ html.paged #chapters .tx h5.sub svg{width:14px;height:14px}
 /* 傍注（小口側の注釈欄）。main.js の sideNotes()/placeNotes() が位置を決める */
 #snl{position:absolute;inset:0;pointer-events:none;z-index:3}
 html:not(.paged) #snl{display:none}
-#snl aside.sn{position:absolute;pointer-events:auto;margin:0;padding:4px 0 0;background:none;border:0;border-top:1px solid var(--ink);border-radius:0;font:500 9px/13px var(--sans);color:var(--ink);text-align:left;box-shadow:none}
+#snl aside.sn{position:absolute;pointer-events:auto;margin:0;padding:4px 0 0;background:none;border:0;border-top:1px solid var(--ink);border-radius:0;font:500 8.5px/12px var(--sans);color:var(--ink);text-align:left;box-shadow:none}
 #snl aside.sn .bh{display:none}
-#snl aside.sn::before{content:attr(data-n);display:block;font:700 9px/13px var(--sans);margin-bottom:2px}
+#snl aside.sn::before{content:attr(data-n);display:block;font:700 8.5px/12px var(--sans);margin-bottom:2px}
 #snl aside.sn :is(ul,ol){margin:0;padding:0}
-#snl aside.sn li{margin:0 0 4px;padding-left:1.3em;line-height:13px}
+#snl aside.sn li{margin:0 0 4px;padding-left:1.3em;line-height:12px}
 #snl aside.sn p{margin:0 0 4px}
 #snl aside.sn :is(figure,.phg){margin:4px 0}
 #snl aside.sn :is(img,svg){max-width:100%;height:auto;display:block}
-#snl aside.sn figcaption,#snl aside.sn .cap{font-size:8px;line-height:12px}
+#snl aside.sn figcaption,#snl aside.sn .cap{font-size:7.5px;line-height:11px}
 #snl aside.sn .phg{display:block}
 #snl aside.sn .phg>*{width:100%!important;margin:0 0 6px}
 sup.snm{display:none}
 html.snon sup.snm{display:inline;font:700 8px/0 var(--sans);position:relative;top:-.55em;margin-left:2px;vertical-align:baseline}
-#snl aside.sn .sh{font:700 9px/13px var(--sans);margin:4px 0 2px}
+#snl aside.sn .sh{font:700 8.5px/12px var(--sans);margin:4px 0 2px}
 #snl aside.sn .phg{margin:2px 0 4px}
 #snl aside.sn figure.ph{margin:6px 0 0!important;padding:0!important;height:auto!important;min-height:0!important;border:0}
 #snl aside.sn figure.ph .sh svg{display:none}
@@ -997,7 +997,7 @@ aside[data-k="memo"] img.pf{float:right;width:auto;height:40px;max-width:72px;ma
 aside[data-k="memo"] .pfc{display:block;margin-top:2px;font-size:9px;line-height:12px;color:var(--mute);overflow-wrap:anywhere}
 aside[data-k="memo"] .pfc a{color:inherit;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:1px}
 #snl aside.sn img.pf{display:block;width:auto;height:30px;max-width:54px;margin:0 0 2px 6px}
-#snl aside.sn .pfc{font-size:7.5px;line-height:10px}
+#snl aside.sn .pfc{font-size:7px;line-height:9.5px}
 
 /* 脚注（1ページ表示など、小口側の欄がないとき）：ページの下端に、本文の幅で置く。写真と図は小さくして右に寄せる */
 html.snfoot #snl aside.sn{padding-top:5px}
@@ -1007,12 +1007,12 @@ html.snfoot #snl aside.sn::after{content:"";display:block;clear:both}
 /* 1ページ表示（スマホ）：小口側に注釈の欄を置くため、本文を11pxにする。行送りは20pxのまま（行の格子は同じ） */
 html.paged.one:not(.zm) #flow,html.one:not(.zm) .symeas{font-size:11px}
 /* 1ページ表示の注釈の欄は幅が狭いため、注の文字も1段小さくする */
-html.one:not(.zm) #snl aside.sn{font-size:8.5px;line-height:12px}
-html.one:not(.zm) #snl aside.sn::before,html.one:not(.zm) #snl aside.sn .sh{font-size:8.5px;line-height:12px}
-html.one:not(.zm) #snl aside.sn li{line-height:12px;padding-left:1.2em}
-html.one:not(.zm) #snl aside.sn figcaption,html.one:not(.zm) #snl aside.sn .cap{font-size:7.5px;line-height:10px}
+html.one:not(.zm) #snl aside.sn{font-size:8px;line-height:11.5px}
+html.one:not(.zm) #snl aside.sn::before,html.one:not(.zm) #snl aside.sn .sh{font-size:8px;line-height:11.5px}
+html.one:not(.zm) #snl aside.sn li{line-height:11.5px;padding-left:1.2em}
+html.one:not(.zm) #snl aside.sn figcaption,html.one:not(.zm) #snl aside.sn .cap{font-size:7px;line-height:10px}
 html.one:not(.zm) #snl aside.sn img.pf{width:auto;height:24px;max-width:44px}
-html.one:not(.zm) #snl aside.sn .pfc{font-size:7px;line-height:10px}
+html.one:not(.zm) #snl aside.sn .pfc{font-size:6.5px;line-height:9px}
 
 /* スマホの縮小表示：.frame の内側をパソコンの1ページと同じ寸法で組み、zoom で縮小する。top・bottom は zoom の後の値になるため z で割る */
 html.paged.zm .frame{zoom:var(--z,1);top:calc(48px / var(--z,1));bottom:calc(58px / var(--z,1))}
@@ -1069,3 +1069,10 @@ html.paged #flow>.lz,html.paged #chapters>.lz{display:none!important}
 /* 項目が1つだけの箇条書き（build.py が class one を付ける。本文・囲み・注）は平文として組む。□の印と字下げを付けない */
 ul.one>li{padding-left:0!important}
 ul.one>li::before{content:none!important}
+ul.bl>li.np{padding-left:0}
+ul.bl>li.np::before{content:none}
+.syl,.ctl{margin-left:1.5px;margin-right:1.5px}
+.tbimg{display:block;width:96px;height:auto;margin:5px 0 2px;border:1px solid var(--ink);border-radius:4px;background:#fff;object-fit:cover}
+svg.tbimg{height:auto}
+.tbcr,.tbil{display:block;font:500 8px/1.35 var(--sans);color:var(--mute);margin:0 0 2px}
+.tbcr a{color:inherit}
