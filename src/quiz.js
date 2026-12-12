@@ -36,8 +36,8 @@ function progBlock(qs,st,lead){const p=prog(qs,st);return`<div class="qprog"><p 
 const score=x=>!x?0:x[2]===0?1:2+x[0]/(x[0]+x[1]);
 /* 画面 */
 function tab(t){for(const b of $$('#qp .qtabs button'))b.setAttribute('aria-pressed',String(b.dataset.tab===t));$('#qpplay').hidden=t!=='play';$('#qpstats').hidden=t!=='stats';if(t==='stats')renderStats();else renderSetup()}
-function show(t){qp.hidden=false;H.classList.add('qpon');tab(t);load.then(()=>t==='stats'?renderStats():renderSetup());$('#qph').focus()}
-function hide(){if(qp.hidden)return;qp.hidden=true;H.classList.remove('qpon');Q.run=null}
+function show(t){qp.hidden=false;H.classList.add('qpon');$('#bquiz').setAttribute('aria-pressed','true');tab(t);load.then(()=>t==='stats'?renderStats():renderSetup());$('#qph').focus()}
+function hide(){if(qp.hidden)return;qp.hidden=true;H.classList.remove('qpon');$('#bquiz').setAttribute('aria-pressed','false');Q.run=null}
 window.qpHide=hide;
 function route(){const h=location.hash.slice(1);if(h==='quiz')show('play');else if(h==='quiz-stats')show('stats');else hide()}
 addEventListener('hashchange',route);

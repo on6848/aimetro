@@ -758,6 +758,7 @@ if(!$('.x',p))($('.phd',p)||p).insertAdjacentHTML('beforeend','<button class="x"
 p.classList.add('open');}
 function closePop(){for(const p of $$('.panel.open'))p.classList.remove('open')}
 
+$('#mbar').addEventListener('click',e=>{if(!H.classList.contains('qpon'))return;const b=e.target.closest('.mi');if(!b)return;$('#qpback').click();if(b.id==='bquiz')e.stopImmediatePropagation()},true);
 $('#bquiz').addEventListener('click',()=>{location.hash='quiz'});
 
 
