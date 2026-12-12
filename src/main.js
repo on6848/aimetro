@@ -719,7 +719,10 @@ function lzFin(){window.__lzDone=true;H.classList.add('lzok')}
 /* 万一組版が止まっても、読み込み中の表示で本を塞ぎ続けないよう、60秒で消す */
 setTimeout(()=>H.classList.add('lzok'),60000);
 let lzT=0;function lzNext(){if(lzT||!LZ.size)return;lzT=1;const ric=window.requestIdleCallback||(f=>setTimeout(f,30));
- setTimeout(()=>ric(()=>{lzT=0;if(!paged){lzFin();return}if(!LZ.size)return;lzStep();lzNext()},{timeout:400}),16)}
+ setTimeout(()=>ric(()=>{lzT=0;if(!paged){lzFin();return}if(!LZ.size)return;lzAll()},{timeout:400}),16)}
+/* 残りの章をまとめて1回で組む。組版のたびに本全体のレイアウトが計算し直されるため、1章ずつ組むより、まとめて組む方が速い（全17章で約10秒→約7秒） */
+function lzAll(){if(!LZ.size)return;const a=lastKeep||savedA||anchorEl(),R=new Set(LZ);/* 付録Aの系譜図は、ほかの章を表示する前に描く（全章を表示した後に描くと、本全体のレイアウトを待つため遅い） */for(const g of R)if(g.querySelector('#lfig')){g.classList.remove('lz');drawLin()}for(const g of R)g.classList.remove('lz');LZ.clear();if(flowMO)flowMO.takeRecords();measure(R);
+ const s=a?spreadOf(a):-1;K=Math.max(0,Math.min(NS-1,s>=0?s:K));book.scrollLeft=K*STEP;upd();lzFin()}
 function reveal(el,focus){if(!el)return;
 if(study&&(el.classList&&el.classList.contains('locked')||el.closest&&el.closest('.locked'))){const cur=$('#s-'+ORDER[readN]);toast(`段階表示のため、まだ開いていない。先に ${SECN[ORDER[readN]]} ${SM[ORDER[readN]].t} を読み終えると、順に開く。`);el=cur;if(!el)return}
 if(paged){lzEnsure(el);measure();const sp=spreadOf(el);if(sp>=0){go(sp);lastKeep=el}}else el.scrollIntoView({block:'start',behavior:'smooth'});

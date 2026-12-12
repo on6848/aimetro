@@ -29,7 +29,7 @@
   </ul></aside>
  </section>
  <section class="ob" data-ic="chart">
-  <h4><span class="on">2</span>回帰問題と分類問題</h4>
+  <h4><span class="on">2</span>教師あり学習で解く問題（回帰と分類）</h4>
   <ul class="bl">
    <li><b>問題の種類</b>：教師あり学習の問題は、予測する値（<b>目的変数）の種類</b>で、回帰問題と分類問題の2つに分かれる。上の図の正解ラベルが数値なら回帰問題、クラス（カテゴリ）なら分類問題である。
     <ul>
@@ -37,6 +37,7 @@
      <li><b>分類問題</b>：あらかじめ決めたクラス（カテゴリ）のどれに属するかを予測する。クラスの数で、2クラス分類と多クラス分類に分かれる。</li>
     </ul>
    </li>
+   <li><b>問題と教師データの違い</b>：問題は「何を予測するか」（例：来月の売上高を予測する）である。教師データは、その問題を解くために学習に使う、特徴量と正解ラベルの組の集まりである（例：過去の月ごとの広告費・季節と、実際の売上高）。問題の種類は、教師データの正解ラベルが数値かクラスかで決まる。</li>
    <li>問題の種類と、その細分を次の表に示す。</li>
   </ul>
   <figure class="tb" data-fid="fb6e33a"><p class="cap top"><b></b>教師あり学習の問題の種類</p><div class="scroll"><table class="stack"><thead><tr><th>種類</th><th colspan="2">細分</th><th>予測する値（目的変数）</th><th>例</th></tr></thead><tbody>
@@ -146,9 +147,7 @@
    <li>確率の出し方（シグモイド関数、ソフトマックス関数）は、下の「代表的な教師あり学習モデル」のロジスティック回帰で扱う。</li>
   </ul>
   <figure class="il"><svg viewBox="0 0 540 162" role="img" aria-label="左は2クラス分類で、メールが迷惑メールである確率0.92をしきい値0.5と比べ、迷惑メールと判定する。右は多クラス分類で、手書き数字の画像について0〜9の10クラスそれぞれの確率を出し、確率が最も大きい7を選ぶ。確率の値は例である" fill="none" stroke="#161616" stroke-linejoin="round" stroke-linecap="round"><text x="130" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">2クラス分類</text><text x="400" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">多クラス分類</text><path d="M262 28 V160" stroke="#bbb" stroke-width="1" stroke-dasharray="4 3"/><rect x="10" y="50" width="54" height="38" rx="3" fill="#fff"/><path d="M10 52 L37 72 L64 52"/><text x="37" y="106" text-anchor="middle" font-size="11" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">メール</text><path d="M70 69 H88 M83 64 L88 69 L83 74" stroke-width="1.6"/><rect x="96" y="56" width="110" height="26" rx="3" fill="#fff"/><rect x="96" y="56" width="101" height="26" rx="3" fill="#ffd23f"/><rect x="96" y="56" width="110" height="26" rx="3" fill="none"/><path d="M151 50 V88" stroke-dasharray="3 2" stroke-width="1.4"/><text x="151" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">しきい値0.5</text><text x="151" y="104" text-anchor="middle" font-size="10.5" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">迷惑メールである確率 0.92</text><path d="M212 69 H226 M221 64 L226 69 L221 74" stroke-width="1.6"/><text x="244" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">迷惑</text><text x="130" y="136" text-anchor="middle" font-size="11" font-weight="400" fill="#444" stroke="none" font-family="Noto Sans JP,sans-serif">1つの確率をしきい値と比べ、</text><text x="130" y="152" text-anchor="middle" font-size="11" font-weight="400" fill="#444" stroke="none" font-family="Noto Sans JP,sans-serif">2つのクラスのどちらかに決める</text><rect x="276" y="48" width="40" height="44" fill="#fff"/><path d="M286 58 H306 L294 84" stroke-width="2.4"/><text x="296" y="106" text-anchor="middle" font-size="10.5" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">手書き数字</text><path d="M322 69 H338 M333 64 L338 69 L333 74" stroke-width="1.6"/><rect x="346" y="90.0" width="13" height="2.0" fill="#c9c8c3" stroke="none" stroke-width="1.2"/><text x="352.5" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">0</text><rect x="364" y="90.0" width="13" height="2.0" fill="#c9c8c3" stroke="none" stroke-width="1.2"/><text x="370.5" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">1</text><rect x="382" y="90.0" width="13" height="2.0" fill="#c9c8c3" stroke="none" stroke-width="1.2"/><text x="388.5" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">2</text><rect x="400" y="90.0" width="13" height="2.0" fill="#c9c8c3" stroke="none" stroke-width="1.2"/><text x="406.5" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">3</text><rect x="418" y="90.0" width="13" height="2.0" fill="#c9c8c3" stroke="none" stroke-width="1.2"/><text x="424.5" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">4</text><rect x="436" y="90.0" width="13" height="2.0" fill="#c9c8c3" stroke="none" stroke-width="1.2"/><text x="442.5" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">5</text><rect x="454" y="90.0" width="13" height="2.0" fill="#c9c8c3" stroke="none" stroke-width="1.2"/><text x="460.5" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">6</text><rect x="472" y="52.0" width="13" height="40.0" fill="#ffd23f" stroke="#161616" stroke-width="1.2"/><text x="478.5" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">7</text><rect x="490" y="90.0" width="13" height="2.0" fill="#c9c8c3" stroke="none" stroke-width="1.2"/><text x="496.5" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">8</text><rect x="508" y="90.0" width="13" height="2.0" fill="#c9c8c3" stroke="none" stroke-width="1.2"/><text x="514.5" y="106" text-anchor="middle" font-size="10" font-weight="400" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">9</text><path d="M346 92 H526" stroke-width="1.2"/><text x="478" y="38" text-anchor="middle" font-size="10.5" font-weight="700" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">7 の確率 0.80（最大）</text><text x="400" y="136" text-anchor="middle" font-size="11" font-weight="400" fill="#444" stroke="none" font-family="Noto Sans JP,sans-serif">クラスごとの確率（合計1）を出し、</text><text x="400" y="152" text-anchor="middle" font-size="11" font-weight="400" fill="#444" stroke="none" font-family="Noto Sans JP,sans-serif">最も大きいクラスを選ぶ</text></svg><p class="cap"><b></b>2クラス分類と多クラス分類の判定（確率の値は例）</p></figure>
- </section>
- <section class="ob" data-ic="money">
-  <h4><span class="on">3</span>ビジネスでの応用例（教師あり学習で解く問題の例）</h4>
+  <h5 class="sub">ビジネスでの応用例（回帰と分類で解く問題の例）</h5>
   <ul class="bl">
    <li><b>回帰の応用</b>
     <ul>
@@ -193,7 +192,7 @@
   </ul></aside>
  </section>
  <section class="ob" data-ic="target">
-  <h4><span class="on">4</span>目的とデータに応じたモデルの選び方</h4>
+  <h4><span class="on">3</span>目的とデータに応じたモデルの選び方</h4>
   <ul class="bl">
    <li>教師あり学習のモデルは、出力の種類、解釈のしやすさ、境界の形、データの種類と量、前処理を観点として選ぶ。例えば、予測の根拠を説明する必要があれば解釈しやすいモデルを選び、表形式のデータで精度を重視するなら勾配ブースティングを選ぶ。観点ごとの選び方を次の表に示す。表に出てくる各モデルの仕組みは、次の「代表的な教師あり学習モデル」で扱う。</li>
   </ul>
@@ -215,7 +214,7 @@
   </ul></aside>
  </section>
  <section class="ob" data-ic="tree">
-  <h4><span class="on">5</span>代表的な教師あり学習モデル</h4>
+  <h4><span class="on">4</span>代表的な教師あり学習モデル</h4>
   <h5 class="sub">直線を引いて予測するモデル（線形モデル）</h5>
   <ul class="bl">
    <li>線形回帰、ロジスティック回帰、SVMは、特徴量の重み付き和（一次式）を使うモデルである。特徴量が1つまたは2つの場合、これらのモデルが学習する結果は、グラフ上に引いた<b>1本の直線</b>である。直線の使い方には、当てはめると分けるの2通りがある。
