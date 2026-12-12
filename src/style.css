@@ -969,20 +969,20 @@ html.paged #chapters .tx h5.sub svg{width:14px;height:14px}
 /* 傍注（小口側の注釈欄）。main.js の sideNotes()/placeNotes() が位置を決める */
 #snl{position:absolute;inset:0;pointer-events:none;z-index:3}
 html:not(.paged) #snl{display:none}
-#snl aside.sn{position:absolute;pointer-events:auto;margin:0;padding:4px 0 0;background:none;border:0;border-top:1px solid var(--ink);border-radius:0;font:500 10px/15px var(--sans);color:var(--ink);text-align:left;box-shadow:none}
+#snl aside.sn{position:absolute;pointer-events:auto;margin:0;padding:4px 0 0;background:none;border:0;border-top:1px solid var(--ink);border-radius:0;font:500 9px/13px var(--sans);color:var(--ink);text-align:left;box-shadow:none}
 #snl aside.sn .bh{display:none}
-#snl aside.sn::before{content:attr(data-n);display:block;font:700 10px/15px var(--sans);margin-bottom:2px}
+#snl aside.sn::before{content:attr(data-n);display:block;font:700 9px/13px var(--sans);margin-bottom:2px}
 #snl aside.sn :is(ul,ol){margin:0;padding:0}
-#snl aside.sn li{margin:0 0 4px;padding-left:1.3em;line-height:15px}
+#snl aside.sn li{margin:0 0 4px;padding-left:1.3em;line-height:13px}
 #snl aside.sn p{margin:0 0 4px}
 #snl aside.sn :is(figure,.phg){margin:4px 0}
 #snl aside.sn :is(img,svg){max-width:100%;height:auto;display:block}
-#snl aside.sn figcaption,#snl aside.sn .cap{font-size:9px;line-height:13px}
+#snl aside.sn figcaption,#snl aside.sn .cap{font-size:8px;line-height:12px}
 #snl aside.sn .phg{display:block}
 #snl aside.sn .phg>*{width:100%!important;margin:0 0 6px}
 sup.snm{display:none}
 html.snon sup.snm{display:inline;font:700 8px/0 var(--sans);position:relative;top:-.55em;margin-left:2px;vertical-align:baseline}
-#snl aside.sn .sh{font:700 10px/15px var(--sans);margin:4px 0 2px}
+#snl aside.sn .sh{font:700 9px/13px var(--sans);margin:4px 0 2px}
 #snl aside.sn .phg{margin:2px 0 4px}
 #snl aside.sn figure.ph{margin:6px 0 0!important;padding:0!important;height:auto!important;min-height:0!important;border:0}
 #snl aside.sn figure.ph .sh svg{display:none}
@@ -995,7 +995,7 @@ aside[data-k="memo"] img.pf{float:right;width:auto;height:40px;max-width:72px;ma
 aside[data-k="memo"] .pfc{display:block;margin-top:2px;font-size:9px;line-height:12px;color:var(--mute);overflow-wrap:anywhere}
 aside[data-k="memo"] .pfc a{color:inherit;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:1px}
 #snl aside.sn img.pf{display:block;width:auto;height:30px;max-width:54px;margin:0 0 2px 6px}
-#snl aside.sn .pfc{font-size:8px;line-height:11px}
+#snl aside.sn .pfc{font-size:7.5px;line-height:10px}
 
 /* 脚注（1ページ表示など、小口側の欄がないとき）：ページの下端に、本文の幅で置く。写真と図は小さくして右に寄せる */
 html.snfoot #snl aside.sn{padding-top:5px}
@@ -1061,3 +1061,9 @@ html.paged #tl .tlc{border:0;padding:0}
    以前は見出しを top:-5px で上にずらしたため、ページの先頭の見出しが段の上端より上に出て切れた */
 html.paged #chapters .tx .ob>h4{line-height:14px;padding-bottom:0;margin-bottom:5px}
 html.paged #chapters .tx .ob>h4 .on{height:14px}
+
+/* 段階的な組版：まだ組んでいない章は表示しない（main.js の LZ） */
+html.paged #flow>.lz,html.paged #chapters>.lz{display:none!important}
+/* 項目が1つだけの箇条書き（build.py が class one を付ける。本文・囲み・注）は平文として組む。□の印と字下げを付けない */
+ul.one>li{padding-left:0!important}
+ul.one>li::before{content:none!important}

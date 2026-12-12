@@ -23,6 +23,23 @@ for name in ORDER:
     parts.append(frag)
 body = '\n'.join(parts)
 
+# 項目が1つだけの箇条書き（ul.bl、囲み・注の中の ul）は、並列の項目がないので平文として組む。class one を付け、文頭の□の印を付けない（style.css）
+def _one(body):
+    out=[];pos=0
+    for m in re.finditer(r'<ul(?: class="([^"]*)")?(?=[\s>])', body):
+        i=m.end();d=1;lis=0
+        for t in re.finditer(r'<(/?)(ul|ol|li)\b[^>]*>', body[i:]):
+            if t.group(2) in ('ul','ol'):
+                d += -1 if t.group(1) else 1
+                if d==0: break
+            elif t.group(2)=='li' and not t.group(1) and d==1:
+                lis+=1
+        if lis==1:
+            c=((m.group(1) or '')+' one').strip()
+            out.append(body[pos:m.start()]); out.append(f'<ul class="{c}"'); pos=m.end()
+    out.append(body[pos:]); return ''.join(out)
+body = _one(body)
+
 # 見出しのアイコン
 body = re.sub(r'<section class="ob" data-ic="([\w-]+)">(\s*)<h4><span class="on">(\d+)</span>',
               lambda m: f'<section class="ob">{m.group(2)}<h4><span class="on">{m.group(3)}</span><svg class="ic" aria-hidden="true"><use href="#i-{m.group(1)}"/></svg>', body)
@@ -196,7 +213,15 @@ def compact_ref(v):
     if m:
         au, title, rest = m.group(1), m.group(2).rstrip(','), m.group(3)
         parts = [x for x in re.split(r',\s*(?:and\s+)?|\s+and\s+', au) if x.strip()]
-        sur = lambda x: re.sub(r'^(?:[A-Z][a-z]?\.[\s-]*)+', '', x.replace(' et al.', '').strip())
+        # Jr.・Sr.・II・III は著者名の一部。カンマで分けると別の著者になり、頭文字として消えるため、直前の著者に付け直す
+        pp = []
+        for x in parts:
+            if re.fullmatch(r'\s*(?:Jr\.?|Sr\.?|II|III|IV)\s*', x) and pp:
+                pp[-1] += ', ' + x.strip()
+            else:
+                pp.append(x)
+        parts = pp
+        sur = lambda x: (lambda m: re.sub(r'^(?:[A-Z][a-z]?\.[\s-]*)+', '', m.group(1).strip()) + (' ' + m.group(2) if m.group(2) else ''))(re.match(r'^(.*?)(?:,\s*(Jr\.|Sr\.|II|III|IV))?$', x.replace(' et al.', '').strip()))
         if len(parts) > 2 or ' et al' in au:
             a0 = parts[0].replace(' et al.', '')
             au = sur(a0) + (' et al.' if re.search('[A-Za-z]', a0) else 'ら')
