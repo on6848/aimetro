@@ -61,7 +61,7 @@ svg.ic{width:1.35em;height:1.35em;flex:none;vertical-align:-.3em;overflow:visibl
 .lead2{max-width:40em;font-size:15px}
 .strip{margin:6px 0 4px}
 .strip .track{padding-left:0}
-.strip .st{width:104px}
+.strip button.st{width:104px}
 
 /* 章のシラバス */
 .syl{border:2px solid var(--ink);border-radius:12px;padding:10px 14px 6px;margin:10px 0 0;background:var(--bg);font-family:var(--sans)}
@@ -102,7 +102,7 @@ svg.ic{width:1.35em;height:1.35em;flex:none;vertical-align:-.3em;overflow:visibl
 .tx .ob>h4 .on{flex:none;display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;border:2px solid var(--ink);border-radius:6px;background:var(--y);font:700 13px "Inter Tight",var(--sans)}
 .tx .ob>h4 svg.ic{width:24px;height:24px}
 .bl{margin:0 0 10px;padding:0;list-style:none;max-width:44em;line-height:1.85}
-ol.bl{counter-reset:o}
+ol.bl{counter-reset:o}ol.bl[start="2"]{counter-reset:o 1}ol.bl[start="3"]{counter-reset:o 2}ol.bl[start="4"]{counter-reset:o 3}ol.bl[start="5"]{counter-reset:o 4}ol.bl[start="6"]{counter-reset:o 5}ol.bl[start="7"]{counter-reset:o 6}ol.bl[start="8"]{counter-reset:o 7}ol.bl[start="9"]{counter-reset:o 8}
 .bl>li{position:relative;padding-left:1.15em;margin:3px 0}
 ul.bl>li::before{content:"";position:absolute;left:.1em;top:.68em;top:calc(.5lh - 5px);width:7px;height:7px;background:var(--y);border:1.5px solid var(--ink);border-radius:2px}
 ol.bl>li{padding-left:1.7em;counter-increment:o}
@@ -145,13 +145,13 @@ figure{margin:0}
 /* 駅（目次の帯） */
 .line{margin:12px 0 6px;font-family:var(--sans)}
 .track{display:flex;flex-wrap:wrap;row-gap:6px;padding-left:4px}
-.st{position:relative;width:112px;display:grid;justify-items:start;align-content:start;gap:4px;padding:0 6px 6px 0;background:none;border:0;cursor:pointer;text-align:left;min-height:44px}
-.st::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;background:var(--c)}
-.st:first-child::before{left:14px}.st:last-child::before{right:calc(100% - 30px)}
+button.st{position:relative;width:112px;display:grid;justify-items:start;align-content:start;gap:4px;padding:0 6px 6px 0;background:none;border:0;cursor:pointer;text-align:left;min-height:44px}
+button.st::before{content:"";position:absolute;left:0;right:0;top:12px;height:6px;background:var(--c)}
+button.st:first-child::before{left:14px}button.st:last-child::before{right:calc(100% - 30px)}
 .code{position:relative;z-index:1;background:var(--bg);border:3px solid var(--c);border-radius:7px;padding:1px 6px;font:700 13px/1.3 "Inter Tight",sans-serif;color:var(--ink)}
-.st .nm{font-size:13px;line-height:1.4;padding-right:4px}
-.st:hover .code{background:var(--y2)}
-.st:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
+button.st .nm{font-size:13px;line-height:1.4;padding-right:4px}
+button.st:hover .code{background:var(--y2)}
+button.st:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
 .panel{background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:18px 18px 20px;font-size:15px;line-height:1.8}
 .panel::before{content:"";display:block;height:8px;margin:-18px -18px 14px;border-radius:10px 10px 0 0;background:var(--c,var(--y));border-bottom:2px solid var(--ink)}
 .panel h3{font-size:18px}
@@ -274,7 +274,7 @@ td b{font-family:var(--sans)}
 .src h3{color:var(--ink);font-size:16px}
 .src ol{padding-left:2.8em;margin:8px 0 14px}.src li{margin:3px 0;overflow-wrap:anywhere;line-height:1.6}
 .src li:target{background:var(--y2)}
-@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font:12px var(--sans)}.stack td:empty{display:none}.st{width:100px}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;color:var(--mute);font:12px var(--sans)}.stack td:empty{display:none}button.st{width:100px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.art .smoke{animation:none!important}}
 .art .smoke{animation:puff 3.2s ease-in-out infinite}
 @keyframes puff{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(-4px);opacity:.75}}
@@ -431,7 +431,7 @@ html:not(.study) .donebar{display:none}
 .tll li.ev b{font-size:14.5px}
 .tll li.ev p{margin:1px 0 3px;font:13.5px/1.65 var(--serif)}
 .tll li.ev .chips{gap:4px}
-.tll li.ev .chip{min-height:26px;padding:1px 8px;font-size:11.5px}
+.tll li.ev .chip{min-height:26px;padding:3px 10px;font-size:11.5px;border-radius:13px}
 .tll li.ev .at{font-size:10.5px}
 
 a.xs{color:inherit;text-decoration:underline;text-decoration-color:#f5c400;text-decoration-thickness:2px;text-underline-offset:2px}
@@ -519,7 +519,7 @@ html.qpon #mbar .pg{visibility:hidden}
 .tocp .pg{flex:none;font-size:13px;color:var(--mute);min-width:2.6em;text-align:right}
 .tocp ol{margin:2px 0 0 38px}
 .tsx{min-height:0;width:100%;display:flex;align-items:baseline;gap:8px;border:0;background:none;text-align:left;padding:5px 6px;border-radius:6px;font:500 13.5px/1.5 var(--sans);color:var(--ink);cursor:pointer}
-.tsx .sn{flex:none;width:2.6em;color:var(--mute)}.tsx .st{flex:1;min-width:0}
+.tsx .sn{flex:none;width:2.6em;color:var(--mute)}.tsx button.st{flex:1;min-width:0}
 .tocp .tch:hover,.tsx:hover,.tsx:focus-visible,.tocp .tch:focus-visible{background:var(--y2);outline:none}
 .tsx.cur{background:var(--y)}
 /* 路線図の拡大表示 */
