@@ -1,0 +1,501 @@
+[
+ {
+  "file": "img/turing-machine.jpg",
+  "event": "チューリングマシン",
+  "year": 1936,
+  "sec": [
+   "t2"
+  ],
+  "caption": "マイク・デイビーが作ったチューリングマシンの模型。ヘッドがテープの記号を1つずつ読み書きする",
+  "author": "Rocky Acosta",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Turing_Machine_Model_Davey_2012.jpg"
+ },
+ {
+  "file": "img/turing.jpg",
+  "event": "チューリングテストの提案",
+  "year": 1950,
+  "sec": [
+   "t2"
+  ],
+  "caption": "16歳ごろのアラン・チューリング（1928年ごろ）",
+  "author": "Possibly Arthur Reginald Chaffin",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg"
+ },
+ {
+  "file": "img/dartmouth-hall.jpg",
+  "event": "ダートマス会議",
+  "year": 1956,
+  "sec": [
+   "t2"
+  ],
+  "caption": "会場になったダートマス大学の、ダートマス・ホール",
+  "author": "Daderot",
+  "license": "Public domain",
+  "license_url": "",
+  "source": "https://commons.wikimedia.org/wiki/File:Dartmouth_Hall,_Dartmouth_College_-_general_view.JPG",
+  "inline": true
+ },
+ {
+  "file": "img/perceptron.jpg",
+  "event": "パーセプトロン",
+  "year": 1958,
+  "sec": [
+   "t11"
+  ],
+  "caption": "パーセプトロンの実機Mark I（操作マニュアルの図、1960年）",
+  "author": "John C. Hay, Albert E. Murray",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Mark_I_Perceptron,_Figure_2_of_operator's_manual.png"
+ },
+ {
+  "file": "img/dendral.jpg",
+  "event": "DENDRAL",
+  "year": 1965,
+  "sec": [
+   "t4"
+  ],
+  "caption": "DENDRALを率いたエドワード・ファイゲンバウム（2012年）",
+  "author": "orcmid",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:2012-06-15_1994_Turing_Laureate_Ed_Feigenbaum.jpg"
+ },
+ {
+  "file": "img/eliza.jpg",
+  "event": "ELIZA",
+  "year": 1966,
+  "sec": [
+   "t4"
+  ],
+  "caption": "ELIZAを作ったジョセフ・ワイゼンバウム（2005年）",
+  "author": "Ulrich Hansen",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Joseph_Weizenbaum.jpg"
+ },
+ {
+  "file": "img/minsky.jpg",
+  "event": "パーセプトロンの限界",
+  "year": 1969,
+  "sec": [
+   "t11"
+  ],
+  "caption": "『パーセプトロン』の著者マービン・ミンスキー（2008年ごろ）",
+  "author": "Sethwoodworth",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Marvin_Minsky_at_OLPCb.jpg"
+ },
+ {
+  "file": "img/frame.jpg",
+  "event": "フレーム問題",
+  "year": 1969,
+  "sec": [
+   "t2"
+  ],
+  "caption": "フレーム問題を提起したジョン・マッカーシー（2006年）",
+  "author": "Tom Varco",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:John_McCarthy_2006.jpg"
+ },
+ {
+  "file": "img/shrdlu.jpg",
+  "event": "SHRDLU",
+  "year": 1970,
+  "sec": [
+   "t3"
+  ],
+  "caption": "SHRDLUを作ったテリー・ウィノグラード（2006年）",
+  "author": "boltron",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:WinogradSkeleton.jpg"
+ },
+ {
+  "file": "img/shakey.jpg",
+  "event": "STRIPS",
+  "year": 1971,
+  "sec": [
+   "t3"
+  ],
+  "caption": "STRIPSで行動計画を立てた移動ロボットShakey",
+  "author": "SRI International",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:SRI_Shakey_with_callouts.jpg"
+ },
+ {
+  "file": "img/searle.jpg",
+  "event": "中国語の部屋",
+  "year": 1980,
+  "sec": [
+   "t2"
+  ],
+  "caption": "中国語の部屋を提唱したジョン・サール（2015年）",
+  "author": "FranksValli",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:John_Searle_speaking_at_Google_1.jpg"
+ },
+ {
+  "file": "img/cyc.jpg",
+  "event": "Cycプロジェクト",
+  "year": 1984,
+  "sec": [
+   "t4"
+  ],
+  "caption": "Cycを率いたダグラス・レナート（Cycorpの執務室、2015年）",
+  "author": "LordRedthorn",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Dbl-smiling.jpg"
+ },
+ {
+  "file": "img/backprop.jpg",
+  "event": "誤差逆伝播法",
+  "year": 1986,
+  "sec": [
+   "t15",
+   "t11"
+  ],
+  "caption": "誤差逆伝播法を示したデビッド・ラメルハート（1991年）",
+  "author": "Rolf Kickuth",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:DavidRumelhart-IJCNNseattle1991-07-08.jpg"
+ },
+ {
+  "file": "img/loebner.jpg",
+  "event": "ローブナーコンテスト",
+  "year": 1991,
+  "sec": [
+   "t2"
+  ],
+  "caption": "大会を創設したヒュー・ローブナー（2004年）",
+  "author": "Hugh Loebner",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Hugh_Loebner.jpg"
+ },
+ {
+  "file": "img/deepblue.jpg",
+  "event": "Deep Blue",
+  "year": 1997,
+  "sec": [
+   "t3"
+  ],
+  "caption": "Deep Blue（コンピュータ歴史博物館の展示）",
+  "author": "James the photographer",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Deep_Blue.jpg"
+ },
+ {
+  "file": "img/lstm.jpg",
+  "event": "LSTM",
+  "year": 1997,
+  "sec": [
+   "t22"
+  ],
+  "caption": "LSTMを提案したゼップ・ホッフライター（2015年）",
+  "author": "Eulenreich",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Sepp_Hochreiter.JPG"
+ },
+ {
+  "file": "img/lenet.jpg",
+  "event": "LeNet-5",
+  "year": 1998,
+  "sec": [
+   "t6",
+   "t18"
+  ],
+  "caption": "LeNetを開発したヤン・ルカン（2018年）",
+  "author": "Jérémy Barande / Ecole polytechnique Université Paris-Saclay",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Yann_LeCun_-_2018_(cropped).jpg"
+ },
+ {
+  "file": "img/kurzweil.jpg",
+  "event": "シンギュラリティ2045年",
+  "year": 2005,
+  "sec": [
+   "t2"
+  ],
+  "caption": "2045年の特異点を予測したレイ・カーツワイル（2006年）",
+  "author": "null0",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Raymond_Kurzweil,_Stanford_2006_(square_crop).jpg"
+ },
+ {
+  "file": "img/hinton.jpg",
+  "event": "深層の事前学習",
+  "year": 2006,
+  "sec": [
+   "t6",
+   "t24"
+  ],
+  "caption": "ノーベル賞講演で話すジェフリー・ヒントン（2024年）",
+  "author": "Jay Dixit",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_at_the_2024_Nobel_Lectures.jpg"
+ },
+ {
+  "file": "img/imagenet.jpg",
+  "event": "ImageNet",
+  "year": 2009,
+  "sec": [
+   "t6",
+   "t36"
+  ],
+  "caption": "ImageNetを構築したフェイフェイ・リー（2017年）",
+  "author": "ITU Pictures",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Fei-Fei_Li_at_AI_for_Good_2017.jpg"
+ },
+ {
+  "file": "img/watson.jpg",
+  "event": "Watson",
+  "year": 2011,
+  "sec": [
+   "t4"
+  ],
+  "caption": "Jeopardy!対戦の舞台を再現した展示（中央がWatson）",
+  "author": "Atomic Taco",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:IBM_Watson_w_Jeopardy.jpg"
+ },
+ {
+  "file": "img/word2vec.jpg",
+  "event": "word2vec",
+  "year": 2013,
+  "sec": [
+   "t27"
+  ],
+  "caption": "word2vecを開発したトマーシュ・ミコロフ（2020年）",
+  "author": "Jindřich Nosek (NoJin)",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Tomáš_Mikolov_(2020).jpg"
+ },
+ {
+  "file": "img/dqn.jpg",
+  "event": "DQN・VAE",
+  "year": 2013,
+  "sec": [
+   "t29",
+   "t24"
+  ],
+  "caption": "DQNを発表したDeepMindのデミス・ハサビス（2018年）",
+  "author": "Duncan.Hull",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Demis_Hassabis_Royal_Society.jpg"
+ },
+ {
+  "file": "img/gan.jpg",
+  "event": "GAN",
+  "year": 2014,
+  "sec": [
+   "t30"
+  ],
+  "caption": "GANを提案したイアン・グッドフェロー（2017年）",
+  "author": "Ian Goodfellow",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Ian_Goodfellow.jpg"
+ },
+ {
+  "file": "img/seq2seq.jpg",
+  "event": "Seq2Seq・Attention",
+  "year": 2014,
+  "sec": [
+   "t23",
+   "t27"
+  ],
+  "caption": "Attentionの論文の共著者ヨシュア・ベンジオ（2019年）",
+  "author": "Maryse Boyce",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Yoshua_Bengio_2019.jpg"
+ },
+ {
+  "file": "img/alphago.jpg",
+  "event": "AlphaGo",
+  "year": 2016,
+  "sec": [
+   "t6",
+   "t29"
+  ],
+  "caption": "AlphaGoと対局したイ・セドル九段（2016年5月）",
+  "author": "LG Electronics",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Lee_Se-Dol_-_2016_(cropped).jpg"
+ },
+ {
+  "file": "img/g7.jpg",
+  "event": "広島AIプロセス",
+  "year": 2023,
+  "sec": [
+   "l8"
+  ],
+  "caption": "広島AIプロセスを始めたG7広島サミットの会合（2023年）",
+  "author": "European Commission (Dati Bendo)",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:49th_G7_summit_in_Hiroshima_-_2023_-_P061116-31481.jpg"
+ },
+ {
+  "file": "img/fan-hui.jpg",
+  "event": "ファン・フイ",
+  "year": 2005,
+  "sec": [
+   "t6"
+  ],
+  "caption": "パリ名人戦で5回目の優勝をしたときの樊麾（ファン・フイ、右）、2005年",
+  "author": "Gofrance",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:FanHui.jpg",
+  "inline": true
+ },
+ {
+  "file": "img/lee-sedol.jpg",
+  "event": "イ・セドル",
+  "year": 2016,
+  "sec": [
+   "t6"
+  ],
+  "caption": "LG電子の行事に出席した李世乭（イ・セドル）、2016年5月",
+  "author": "LG Electronics",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Lee_Se-Dol_-_2016_(cropped).jpg",
+  "inline": true
+ },
+ {
+  "file": "img/frame.jpg",
+  "event": "ジョン・マッカーシー",
+  "year": 2006,
+  "sec": [
+   "t1"
+  ],
+  "caption": "ジョン・マッカーシー（2006年）",
+  "author": "Tom Varco",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:John_McCarthy_2006.jpg",
+  "inline": true
+ },
+ {
+  "file": "img/minsky-face.jpg",
+  "event": "マービン・ミンスキー",
+  "year": 2008,
+  "sec": [
+   "t2"
+  ],
+  "caption": "マービン・ミンスキー（2008年ごろ、一部を切り出し）",
+  "author": "Sethwoodworth",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Marvin_Minsky_at_OLPCb.jpg",
+  "inline": true
+ },
+ {
+  "file": "img/matsuo.jpg",
+  "event": "松尾豊",
+  "year": 2018,
+  "sec": [
+   "t1"
+  ],
+  "caption": "講演する松尾豊（2018年）",
+  "author": "関東総合通信局（総務省）",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Yutaka_Matsuo_20180601.jpg",
+  "inline": true
+ },
+ {
+  "file": "img/russell.jpg",
+  "event": "スチュアート・ラッセル",
+  "year": 2019,
+  "sec": [
+   "t1"
+  ],
+  "caption": "スチュアート・ラッセル（2019年）",
+  "author": "Bengt Oberger",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Stuart_Russell_01.jpg",
+  "inline": true
+ },
+ {
+  "file": "img/norvig.jpg",
+  "event": "ピーター・ノーヴィグ",
+  "year": 2019,
+  "sec": [
+   "t1"
+  ],
+  "caption": "ピーター・ノーヴィグ（2019年）",
+  "author": "Christopher Michel",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_Norvig_in_2019_(cropped).jpg",
+  "inline": true
+ },
+ {
+  "file": "img/shannon.jpg",
+  "event": "クロード・シャノン",
+  "year": 1958,
+  "sec": [
+   "t2"
+  ],
+  "caption": "クロード・シャノン（1958年）",
+  "author": "MIT Photo Service",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Claude_Shannon_1958_MIT_portrait_cropped.jpg",
+  "inline": true
+ },
+ {
+  "file": "img/newell-simon.jpg",
+  "event": "ニューウェルとサイモン",
+  "year": 1958,
+  "sec": [
+   "t2"
+  ],
+  "caption": "チェスを指すサイモンとニューウェル（1958年ごろ）",
+  "author": "Paolo Massa",
+  "license": "Public domain",
+  "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Herbert_A._Simon_and_Allen_Newell_Chess_Match.jpg",
+  "inline": true
+ },
+ {
+  "file": "img/dennett.jpg",
+  "event": "ダニエル・デネット",
+  "year": 2008,
+  "sec": [
+   "t2"
+  ],
+  "caption": "ダニエル・デネット（2008年）",
+  "author": "Mathias Schindler",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Daniel_dennett_Oct2008_(portrait).JPG",
+  "inline": true
+ }
+]

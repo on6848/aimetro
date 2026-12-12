@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G検定対策サイト「AIメトロ」</title>
+<meta name="claude:search" content="G検定（JDLAジェネラリスト検定）のシラバス2024第1.4版の全10章55節を、白地に黒線と黄色の参考書の体裁で図解した学習サイト。目次は章を路線、節を駅に見立てた路線図で、見開きのページ送りと段階表示を備える。下線の用語を押すと定義がポップアップで開き、一部の図は動く図である。独立した確認クイズのページには出題のねらいと頻出度を付けた415問があり、これまでの成績を見られる。各章は新しいページから始まり、1ページ目にその章の学習目標とキーワード、その章の年表を載せる。本文は学習目標ごとの箇条書きと図解で、シラバスを超える発展の内容には印と出典番号を付け、年表の全体はポップアップで開く。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&family=Inter+Tight:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/*@CSS@*/
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="ldg" role="status" aria-live="polite"><div class="ldt"><svg viewBox="0 0 160 160" width="150" height="150" aria-hidden="true">
+<circle cx="80" cy="80" r="56" fill="none" stroke="#161616" stroke-width="10"/><circle cx="80" cy="80" r="56" fill="none" stroke="#ffd23f" stroke-width="5"/>
+<g fill="#fff" stroke="#161616" stroke-width="2.5"><circle cx="80" cy="24" r="6"/><circle cx="136" cy="80" r="6"/><circle cx="80" cy="136" r="6"/><circle cx="24" cy="80" r="6"/></g>
+</svg><div class="trn"><svg viewBox="0 0 160 160" width="150" height="150" aria-hidden="true"><rect x="58" y="15" width="44" height="18" rx="7" fill="#161616"/><rect x="62" y="19" width="8" height="6" rx="1.5" fill="#ffd23f"/><rect x="73" y="19" width="8" height="6" rx="1.5" fill="#ffd23f"/><rect x="84" y="19" width="8" height="6" rx="1.5" fill="#ffd23f"/><rect x="95" y="19" width="5" height="6" rx="1.5" fill="#fff"/></svg></div></div><p>読み込み中…</p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="dt" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.15" fill="#161616"/></pattern>
+<g id="icons" fill="none" stroke="#161616" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<symbol id="i-robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3" fill="#ffd23f"/><circle cx="9.5" cy="13" r="1.3" fill="#161616" stroke="none"/><circle cx="14.5" cy="13" r="1.3" fill="#161616" stroke="none"/><path d="M12 8V4.5M10 4h4M3 12v3M21 12v3"/></symbol>
+<symbol id="i-brain" viewBox="0 0 24 24"><path d="M12 5c-1.5-2-5-1.5-5 1.2-2.4.3-3 3-1.5 4.3-1.7 1.2-1 4 1 4.3.2 2.4 3.3 3.2 5.5 1.2z" fill="#ffd23f"/><path d="M12 5c1.5-2 5-1.5 5 1.2 2.4.3 3 3 1.5 4.3 1.7 1.2 1 4-1 4.3-.2 2.4-3.3 3.2-5.5 1.2z" fill="#fff"/><path d="M12 5v11M12 16v4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="#ffd23f"/><path d="M15 15l5.5 5.5"/></symbol>
+<symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 7.3v8.4M11 7L6.8 15.8M13 7l4.2 8.8"/><circle cx="12" cy="5" r="2.3" fill="#ffd23f"/><circle cx="6" cy="18" r="2.3" fill="#fff"/><circle cx="12" cy="18" r="2.3" fill="#fff"/><circle cx="18" cy="18" r="2.3" fill="#fff"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5c3-1.3 6-1.3 9 .5v13c-3-1.8-6-1.8-9-.5z" fill="#ffd23f"/><path d="M21 5.5c-3-1.3-6-1.3-9 .5v13c3-1.8 6-1.8 9-.5z" fill="#fff"/></symbol>
+<symbol id="i-chip" viewBox="0 0 24 24"><path d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"/><rect x="6" y="6" width="12" height="12" rx="2" fill="#ffd23f"/><rect x="9.5" y="9.5" width="5" height="5" fill="#fff"/></symbol>
+<symbol id="i-data" viewBox="0 0 24 24"><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6" fill="#fff"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/><ellipse cx="12" cy="6" rx="7" ry="2.6" fill="#ffd23f"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M4 4v16"/><rect x="7" y="12" width="3" height="6" fill="#ffd23f"/><rect x="12" y="8" width="3" height="10" fill="#fff"/><rect x="17" y="5" width="3" height="13" fill="#ffd23f"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#fff"/><circle cx="12" cy="12" r="4.8" fill="#ffd23f"/><circle cx="12" cy="12" r="1.4" fill="#161616" stroke="none"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.2" fill="#ffd23f"/><circle cx="12" cy="12" r="2.6" fill="#fff"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M3 16.5l9 4.5 9-4.5M3 12.5l9 4.5 9-4.5"/><path d="M12 4l9 4.5-9 4.5-9-4.5z" fill="#ffd23f"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z" fill="#fff"/><circle cx="12" cy="12" r="3.3" fill="#ffd23f"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z" fill="#ffd23f"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="#fff"/><circle cx="9" cy="10" r="1.8" fill="#ffd23f"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z" fill="#ffd23f"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="i-game" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="10" rx="5" fill="#ffd23f"/><path d="M7.5 11v4M5.5 13h4"/><circle cx="15.5" cy="12" r="1" fill="#161616" stroke="none"/><circle cx="17.5" cy="14.3" r="1" fill="#161616" stroke="none"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="#ffd23f"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/><circle cx="12" cy="12" r="1.6" fill="#ffd23f"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14"/><path d="M5 7l-2.5 6h5z" fill="#ffd23f"/><path d="M19 7l-2.5 6h5z" fill="#fff"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z" fill="#ffd23f"/><path d="M8.8 12l2.3 2.3 4.2-4.3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><rect x="5" y="10.5" width="14" height="10" rx="2" fill="#ffd23f"/><path d="M12 14.5v2.5"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="16.5" cy="9.5" r="2.5" fill="#fff"/><path d="M15.5 14.3c3 .1 5 2.2 5 5.2h-4.3"/><circle cx="9" cy="8.5" r="3" fill="#ffd23f"/><path d="M3.5 19.5c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5z" fill="#ffd23f"/></symbol>
+<symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#fff"/><path d="M12 3.5c-3 3.3-3 13.7 0 17z" fill="#ffd23f"/><path d="M3.5 12h17M12 3.5c3 3.3 3 13.7 0 17"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 9-5 15-13 15z" fill="#ffd23f"/><path d="M5 19c3-5 6-8 10-10"/></symbol>
+<symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="5" rx="1.5" fill="#ffd23f"/><rect x="14" y="15" width="7" height="5" rx="1.5" fill="#fff"/><path d="M6.5 9v4.5c0 2 1 3 3 3H14M11.5 14.5l2.5 2-2.5 2"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2" fill="#fff"/><rect x="7.5" y="5.5" width="9" height="4" fill="#ffd23f"/><path d="M8.5 13h.01M12 13h.01M15.5 13h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01" stroke-width="2.6"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="#fff"/><path d="M14 3v4h4z" fill="#ffd23f"/><path d="M9 11h6M9 14h6M9 17h4"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#ffd23f"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 16.5c0-2-3-3.4-3-7a6 6 0 0 1 12 0c0 3.6-3 5-3 7z" fill="#ffd23f"/><path d="M9.5 19.5h5M10.5 22h3"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19z" fill="#ffd23f"/><path d="M12 10v4.5"/><circle cx="12" cy="17.3" r="1" fill="#161616" stroke="none"/></symbol>
+<symbol id="i-money" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="#ffd23f"/><path d="M8.5 7.5l3.5 4.5 3.5-4.5M12 12v5M9.5 12.5h5M9.5 15h5"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8h4l1.5-2.5h6L16.5 8h4v11h-17z" fill="#fff"/><circle cx="12" cy="13" r="3.5" fill="#ffd23f"/></symbol>
+<symbol id="i-adv" viewBox="0 0 24 24"><path d="M2.5 20l7-11 4 6 2.5-3.5 5.5 8.5z" fill="#ffd23f"/><path d="M9.5 9V3.5l4.5 1.8-4.5 1.8"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path d="M3.5 12.5V4h8.5l8.5 8.5-8.5 8.5z" fill="#ffd23f"/><circle cx="8" cy="8.5" r="1.5" fill="#fff"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3 7h7l4 4h7M3 17h7l4-4"/><circle cx="10" cy="7" r="2" fill="#fff"/><circle cx="14" cy="11" r="2" fill="#ffd23f"/><circle cx="10" cy="17" r="2" fill="#fff"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z" fill="#ffd23f"/><path d="M13 7l4 4"/></symbol>
+<symbol id="i-step" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z" fill="#fff"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-bm" viewBox="0 0 24 24"><path d="M7 3h10v18l-5-4.2L7 21z" fill="#ffd23f"/></symbol>
+<symbol id="i-spread" viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1" fill="#fff"/><rect x="13" y="5" width="8" height="14" rx="1" fill="#fff"/></symbol>
+</g></defs></svg>
+<header class="topbar"><a class="ttl" href="#top">G検定対策サイト「<mark>AIメトロ</mark>」</a><span class="run" id="run"></span><span id="pinfo" aria-live="polite"></span></header>
+<div class="frame"><div class="paper" aria-hidden="true"><i class="l"></i><i class="r"></i><span class="memo l" aria-hidden="true"><b>メモ</b></span><span class="memo r" aria-hidden="true"><b>メモ</b></span><span class="rib l" hidden></span><span class="rib r" hidden></span><span class="hsr l"></span><span class="hsr r"></span><span class="pno l"></span><span class="pno r"></span></div><button class="fnext" id="fnext" type="button" hidden></button>
+<div id="book"><div id="flow">
+<header class="band hero" id="top" data-run="表紙"><div class="wrap"><div class="hgrid"><div>
+<p class="kick">図解で読む G検定の参考書</p>
+<h1>G検定対策サイト「<mark>AIメトロ</mark>」</h1>
+<p class="meta"><span>準拠：<b>シラバス2024 第1.4版</b>（2026年5月11日改訂、G2024#6以降に適用）<cite data-ref="jdla-about"></cite><cite data-ref="jdla-syllabus"></cite></span><span id="stat"></span></p>
+<p class="marks"><span><svg class="ic"><use href="#i-bulb"/></svg>試験のポイント</span><span><svg class="ic"><use href="#i-adv"/></svg>発展（シラバスを超える内容。出典付き）</span><span><svg class="ic"><use href="#i-clock"/></svg>年表（押すと全体を表示）</span></p>
+</div><svg class="art" viewBox="0 46 420 192" role="img" aria-label="線路に探索、機械学習、深層学習の3つの駅が並ぶ挿絵。電車は探索駅に止まり、降りた学習者が手を振る。機械学習駅ではベンチで本を読み、深層学習駅では手を挙げる人とノートに書く人が学ぶ" fill="none" stroke="#161616" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<ellipse cx="210" cy="226" rx="206" ry="8" fill="url(#dt)" stroke="none"/>
+<g stroke-width="2.2"><rect x="-6" y="204" width="10" height="6" fill="#fff"/><rect x="14" y="204" width="10" height="6" fill="#fff"/><rect x="34" y="204" width="10" height="6" fill="#fff"/><rect x="54" y="204" width="10" height="6" fill="#fff"/><rect x="74" y="204" width="10" height="6" fill="#fff"/><rect x="94" y="204" width="10" height="6" fill="#fff"/><rect x="114" y="204" width="10" height="6" fill="#fff"/><rect x="134" y="204" width="10" height="6" fill="#fff"/><rect x="154" y="204" width="10" height="6" fill="#fff"/><rect x="174" y="204" width="10" height="6" fill="#fff"/><rect x="194" y="204" width="10" height="6" fill="#fff"/><rect x="214" y="204" width="10" height="6" fill="#fff"/><rect x="234" y="204" width="10" height="6" fill="#fff"/><rect x="254" y="204" width="10" height="6" fill="#fff"/><rect x="274" y="204" width="10" height="6" fill="#fff"/><rect x="294" y="204" width="10" height="6" fill="#fff"/><rect x="314" y="204" width="10" height="6" fill="#fff"/><rect x="334" y="204" width="10" height="6" fill="#fff"/><rect x="354" y="204" width="10" height="6" fill="#fff"/><rect x="374" y="204" width="10" height="6" fill="#fff"/><rect x="394" y="204" width="10" height="6" fill="#fff"/><rect x="414" y="204" width="10" height="6" fill="#fff"/></g>
+<line x1="0" y1="204" x2="420" y2="204"/>
+<path d="M20 118 L40 100 L60 118 M40 100 V92 M24 92 H56" stroke-width="2.6"/>
+<path d="M-20 118 H78 Q106 118 112 152 L114 186 Q114 192 106 192 H-22 Q-30 192 -30 184 V128 Q-30 118 -20 118 Z" transform="translate(5 5)" fill="url(#dt)" stroke="none"/>
+<path d="M-20 118 H78 Q106 118 112 152 L114 186 Q114 192 106 192 H-22 Q-30 192 -30 184 V128 Q-30 118 -20 118 Z" fill="#ffd23f"/>
+<path d="M-30 164 H113.6 L114 186 Q114 192 106 192 H-22 Q-30 192 -30 184 Z" fill="url(#dt)" stroke="none"/>
+<line x1="-30" y1="164" x2="113.6" y2="164"/>
+<rect x="10" y="130" width="22" height="20" rx="4" fill="#fff"/>
+<rect x="38" y="130" width="22" height="20" rx="4" fill="#fff"/>
+<path d="M74 130 H86 Q98 132 103 150 H74 Z" fill="#fff"/>
+<rect x="1" y="193" width="174" height="26" fill="url(#dt)" stroke="none"/>
+<rect x="-4" y="188" width="174" height="26" fill="#fff"/>
+<rect x="-4" y="188" width="174" height="6" fill="#ffd23f"/>
+<rect x="187" y="193" width="114" height="26" fill="url(#dt)" stroke="none"/>
+<rect x="182" y="188" width="114" height="26" fill="#fff"/>
+<rect x="182" y="188" width="114" height="6" fill="#ffd23f"/>
+<rect x="313" y="193" width="108" height="26" fill="url(#dt)" stroke="none"/>
+<rect x="308" y="188" width="108" height="26" fill="#fff"/>
+<rect x="308" y="188" width="108" height="6" fill="#ffd23f"/>
+<line x1="160" y1="188" x2="160" y2="84" stroke-width="2.6"/>
+<rect x="126.0" y="61" width="58" height="28" rx="5" fill="url(#dt)" stroke="none"/>
+<rect x="121.0" y="56" width="58" height="28" rx="5" fill="#fff"/>
+<line x1="127.0" y1="78" x2="173.0" y2="78" stroke="#ffd23f" stroke-width="3"/>
+<text x="150" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">探索</text>
+<line x1="286" y1="188" x2="286" y2="84" stroke-width="2.6"/>
+<rect x="218.0" y="61" width="82" height="28" rx="5" fill="url(#dt)" stroke="none"/>
+<rect x="213.0" y="56" width="82" height="28" rx="5" fill="#fff"/>
+<line x1="219.0" y1="78" x2="289.0" y2="78" stroke="#ffd23f" stroke-width="3"/>
+<text x="254" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">機械学習</text>
+<line x1="404" y1="188" x2="404" y2="84" stroke-width="2.6"/>
+<rect x="330.0" y="61" width="82" height="28" rx="5" fill="url(#dt)" stroke="none"/>
+<rect x="325.0" y="56" width="82" height="28" rx="5" fill="#fff"/>
+<line x1="331.0" y1="78" x2="401.0" y2="78" stroke="#ffd23f" stroke-width="3"/>
+<text x="366" y="74" text-anchor="middle" font-size="15" font-weight="700" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">深層学習</text>
+<path d="M129 145.5 130 169.2"/>
+<path d="M121 188 126 178 130 169.2 136 179.2 139 188"/>
+<path d="M129 150.5 139 140.5 143 125.5"/>
+<path d="M129 150.5 123 161.8 121 169.2"/>
+<path d="M115 169.2 127 169.2 127 181.8 115 181.8Z" fill="#ffd23f" stroke-width="2.4"/>
+<circle cx="128" cy="134.2" r="9.4" fill="#fff"/>
+<path d="M149 118 152 125.5 151 133" stroke-width="2.2"/>
+<path d="M138 113 143 110.5 148 113" stroke-width="2.2"/>
+<path d="M192 169.2 240 169.2" stroke-width="2.6"/>
+<path d="M197 169.2 197 188" stroke-width="2.6"/>
+<path d="M235 169.2 235 188" stroke-width="2.6"/>
+<path d="M206 141.8 208 168"/>
+<path d="M208 168 221 168 222 188"/>
+<path d="M207 149.2 216 159.2 222 154.2"/>
+<circle cx="205" cy="131.8" r="9.4" fill="#fff"/>
+<path d="M219 153 225 143 233 146.8 227 156.8Z" fill="#ffd23f" stroke-width="2.4"/>
+<path d="M227 156.8 225 143" stroke-width="1.8"/>
+<path d="M332 145.5 332 169.2"/>
+<path d="M324 188 332 169.2 340 188"/>
+<path d="M332 150.5 337 135.5 339 118"/>
+<path d="M332 150.5 325 159.2 330 164.2"/>
+<path d="M320 146.8 329 146.8 329 164.2 320 164.2Z" fill="#ffd23f" stroke-width="2.4"/>
+<circle cx="331" cy="134.2" r="9.4" fill="#fff"/>
+<path d="M372 145.5 372 169.2"/>
+<path d="M365 188 372 169.2 379 188"/>
+<path d="M372 150.5 364 156.8 360 151.8"/>
+<path d="M372 150.5 368 161.8 361 160.5"/>
+<path d="M349 144.2 361 144.2 361 163 349 163Z" fill="#fff" stroke-width="2.4"/>
+<path d="M352 150.5 358 150.5" stroke-width="1.6"/>
+<path d="M352 156.8 358 156.8" stroke-width="1.6"/>
+<circle cx="373" cy="134.2" r="9.4" fill="#fff"/>
+<g class="smoke"><path d="M345 101.5 347 108.5 354 110.5 347 112.5 345 119.5 343 112.5 336 110.5 343 108.5Z" fill="#ffd23f"/><path d="M226 119 227.5 124 232.5 125.5 227.5 127 226 132 224.5 127 219.5 125.5 224.5 124Z" fill="#ffd23f" stroke-width="2.4"/><path d="M186 98 187.4 102.6 192 104 187.4 105.4 186 110 184.6 105.4 180 104 184.6 102.6Z" fill="#ffd23f" stroke-width="2.2"/><circle cx="319" cy="106.5" r="3.5" fill="#fff" stroke-width="2.2"/></g>
+</svg></div></div></header>
+<section class="intro" id="intro" data-run="はじめに"><p class="mtitle">はじめに</p>
+<p>本書は、G検定（日本ディープラーニング協会のジェネラリスト検定）を受ける人のための参考書である。G検定は、ディープラーニングの基礎知識と、それを事業に活用する知識を問う試験である<cite data-ref="jdla-about"></cite>。本書の目的は、出題範囲の用語と仕組みを、図を使って正確に理解できるようにすることである。</p>
+<p>本書の章と節は、公式シラバス2024（第1.4版）の大項目と中項目の順に並ぶ<cite data-ref="jdla-syllabus"></cite>。全体は10章55節である。目次の路線図では、章を路線、節を駅として描く。同じ用語が出てくる節どうしは「乗換」で結ぶ。章どうしのつながりは「本書の構成」の図に示す。</p>
+<p>各章の1ページ目には、その章のシラバス（学習目標とキーワード）と年表を載せる。本文は、学習目標ごとに箇条書きと図で説明する。確認クイズは画面下の「クイズ」から開き、範囲と形式を選んで解く。</p>
+</section>
+<section class="tocmap" id="tocmap" data-run="目次（路線図）"><p class="mtitle">目次（路線図）</p>
+<figure class="metro"><div id="metro"></div><button type="button" class="lnk mbig" id="mapbig">路線図を画面いっぱいに拡大する</button></figure>
+</section>
+<nav class="toc" id="toc" aria-label="目次" data-run="目次"><p>目次</p><ol id="toclist"></ol></nav>
+<section class="plan" id="plan" data-run="本書の構成"><p class="mtitle">本書の構成</p>
+<p class="psub">10の章はシラバスの大項目の順に並ぶ。章のつながりを次の図に示す。</p>
+<figure class="pfig"><svg class="pd" viewBox="0 0 540 500" role="img" aria-label="本書の構成。第1章と第2章でAIの定義と歴史をつかみ、第3章から第6章で機械学習とディープラーニングの仕組みと応用を学び、第7章で事業での使い方を学ぶ。第3章の機械学習の枠の中に、第4章から第6章のディープラーニングの枠が入る。ディープラーニングは機械学習の一つの方法である。第8章の数理・統計は第3章から第6章の土台、第9章の法律と第10章の倫理は第7章で守るルールにあたる" fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<rect x="2" y="128" width="536" height="156" rx="12" fill="#efeeea" stroke="none"/>
+<text x="12" y="18" text-anchor="start" font-size="11.5" font-weight="700" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">導入：AIとは何か、どう発展したか</text>
+<text x="530" y="146" text-anchor="end" font-size="11.5" font-weight="700" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">技術：仕組みを学ぶ</text>
+<rect x="65" y="39" width="180" height="58" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="60" y="34" width="180" height="58" rx="8" fill="#fff"/>
+<circle cx="76" cy="34" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="76" y="38.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">1</text>
+<text x="150.0" y="60" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">人工知能とは</text>
+<text x="150.0" y="79" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">AIの定義と議論される問題</text>
+<rect x="305" y="39" width="180" height="58" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="300" y="34" width="180" height="58" rx="8" fill="#fff"/>
+<circle cx="316" cy="34" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="316" y="38.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">2</text>
+<text x="390.0" y="60" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">人工知能をめぐる動向</text>
+<text x="390.0" y="79" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">探索→知識→機械学習→DL</text>
+<path d="M244 63H294"/><path d="M289.9 59.5 L296 63 L289.9 66.5"/>
+<path d="M390 96V112H72V150"/><path d="M68.5 149.9 L72 156 L75.5 149.9"/>
+<text x="232" y="107" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">機械学習とディープラーニングを詳しく</text>
+<rect x="15" y="161" width="520" height="120" rx="12" fill="url(#dt)" stroke="none"/><rect x="10" y="156" width="520" height="120" rx="12" fill="#fff"/>
+<circle cx="26" cy="156" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="26" y="160.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">3</text>
+<text x="26" y="188" text-anchor="start" font-size="13" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">機械学習の概要</text>
+<text x="26" y="207" text-anchor="start" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">学習の枠組みと評価</text>
+<text x="26" y="262" text-anchor="start" font-size="12" font-weight="700" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">機械学習</text>
+<rect x="175" y="173" width="354" height="100" rx="12" fill="url(#dt)" stroke="none"/><rect x="170" y="168" width="354" height="100" rx="12" fill="#fff6cc"/>
+<text x="182" y="186" text-anchor="start" font-size="12" font-weight="700" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">ディープラーニング</text>
+<rect x="187" y="207" width="102" height="58" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="182" y="202" width="102" height="58" rx="8" fill="#fff"/>
+<circle cx="198" cy="202" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="198" y="206.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">4</text>
+<text x="233.0" y="229.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">概要</text>
+<text x="233.0" y="247.0" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">基本の部品と学習</text>
+<path d="M286 231.0H292"/><path d="M287.9 227.5 L294 231.0 L287.9 234.5"/>
+<rect x="301" y="207" width="102" height="58" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="296" y="202" width="102" height="58" rx="8" fill="#fff"/>
+<circle cx="312" cy="202" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="312" y="206.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">5</text>
+<text x="347.0" y="229.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">要素技術</text>
+<text x="347.0" y="247.0" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">層・Attention</text>
+<path d="M400 231.0H406"/><path d="M401.9 227.5 L408 231.0 L401.9 234.5"/>
+<rect x="415" y="207" width="102" height="58" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="410" y="202" width="102" height="58" rx="8" fill="#fff"/>
+<circle cx="426" cy="202" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="426" y="206.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">6</text>
+<text x="461.0" y="229.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">応用例</text>
+<text x="461.0" y="247.0" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">画像・言語・生成</text>
+<path d="M461.0 262V348H352"/><path d="M352.1 344.5 L346 348 L352.1 351.5"/>
+<text x="469.0" y="330" text-anchor="start" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">事業で使う</text>
+<rect x="205" y="323" width="140" height="60" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="200" y="318" width="140" height="60" rx="8" fill="#ffd23f"/>
+<circle cx="216" cy="318" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="216" y="322.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">7</text>
+<text x="270.0" y="344" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">AIの社会実装</text>
+<text x="270.0" y="363" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">進め方とデータ</text>
+<text x="270" y="312" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">活用：事業で使う</text>
+<rect x="16" y="433" width="122" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="11" y="428" width="122" height="56" rx="8" fill="#fff"/>
+<circle cx="27" cy="428" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="27" y="432.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">8</text>
+<text x="72.0" y="454" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">数理・統計</text>
+<text x="72.0" y="473" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">確率・統計と数学</text>
+<path d="M72 424V286" stroke-dasharray="5 4"/><path d="M68.5 288.1 L72 282 L75.5 288.1"/>
+<text x="82" y="398" text-anchor="start" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">式の土台</text>
+<rect x="295" y="433" width="116" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="290" y="428" width="116" height="56" rx="8" fill="#fff"/>
+<circle cx="306" cy="428" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="306" y="432.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">9</text>
+<text x="348.0" y="454" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">法律と契約</text>
+<text x="348.0" y="473" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">個人情報・知財</text>
+<rect x="423" y="433" width="116" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="418" y="428" width="116" height="56" rx="8" fill="#fff"/>
+<circle cx="434" cy="428" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="434" y="432.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">10</text>
+<text x="476.0" y="454" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">倫理</text>
+<text x="476.0" y="473" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">ガバナンス・指針</text>
+<path d="M348 424V410H476V424M412 410V388" stroke-dasharray="5 4"/><path d="M408.5 390.1 L412 384 L415.5 390.1"/>
+<text x="420" y="402" text-anchor="start" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">守るルール</text>
+</svg>
+<svg class="pm" viewBox="0 0 340 506" role="img" aria-label="本書の構成（縦長の図）。第3章の機械学習の枠の中に、第4章から第6章のディープラーニングの枠が入る" fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<text x="6" y="16" text-anchor="start" font-size="11.5" font-weight="700" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">導入：AIとは何か、どう発展したか</text>
+<rect x="15" y="35" width="150" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="10" y="30" width="150" height="56" rx="8" fill="#fff"/>
+<circle cx="26" cy="30" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="26" y="34.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">1</text>
+<text x="85.0" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">人工知能とは</text>
+<text x="85.0" y="75" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">AIの定義と問題</text>
+<rect x="185" y="35" width="150" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="180" y="30" width="150" height="56" rx="8" fill="#fff"/>
+<circle cx="196" cy="30" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="196" y="34.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">2</text>
+<text x="255.0" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">AIをめぐる動向</text>
+<text x="255.0" y="75" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">探索→知識→機械学習</text>
+<path d="M163 58H172"/><path d="M169.9 54.5 L176 58 L169.9 61.5"/>
+<rect x="2" y="122" width="336" height="194" rx="12" fill="#efeeea" stroke="none"/>
+<text x="332" y="140" text-anchor="end" font-size="11.5" font-weight="700" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">技術：仕組みを学ぶ</text>
+<path d="M255 90V102H60V144"/><path d="M56.5 143.9 L60 150 L63.5 143.9"/>
+<text x="176" y="117" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">機械学習とDLを詳しく</text>
+<rect x="13" y="155" width="322" height="152" rx="12" fill="url(#dt)" stroke="none"/><rect x="8" y="150" width="322" height="152" rx="12" fill="#fff"/>
+<circle cx="24" cy="150" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="24" y="154.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">3</text>
+<text x="40" y="172" text-anchor="start" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">機械学習の概要</text>
+<text x="320" y="172" text-anchor="end" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">学習の枠組みと評価</text>
+<rect x="23" y="189" width="302" height="108" rx="12" fill="url(#dt)" stroke="none"/><rect x="18" y="184" width="302" height="108" rx="12" fill="#fff6cc"/>
+<text x="28" y="202" text-anchor="start" font-size="11.5" font-weight="700" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">ディープラーニング</text>
+<rect x="33" y="227" width="88" height="60" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="28" y="222" width="88" height="60" rx="8" fill="#fff"/>
+<circle cx="44" cy="222" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="44" y="226.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">4</text>
+<text x="72.0" y="251.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">概要</text>
+<text x="72.0" y="267.0" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">部品と学習</text>
+<rect x="130" y="227" width="88" height="60" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="125" y="222" width="88" height="60" rx="8" fill="#fff"/>
+<circle cx="141" cy="222" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="141" y="226.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">5</text>
+<text x="169.0" y="251.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">要素技術</text>
+<text x="169.0" y="267.0" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">層・Attention</text>
+<rect x="227" y="227" width="88" height="60" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="222" y="222" width="88" height="60" rx="8" fill="#fff"/>
+<circle cx="238" cy="222" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="238" y="226.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">6</text>
+<text x="266.0" y="251.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">応用例</text>
+<text x="266.0" y="267.0" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">画像・言語</text>
+<path d="M266.0 284V369H248"/><path d="M250.1 365.5 L244 369 L250.1 372.5"/>
+<text x="273.0" y="348" text-anchor="start" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">事業で使う</text>
+<rect x="105" y="345" width="140" height="58" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="100" y="340" width="140" height="58" rx="8" fill="#ffd23f"/>
+<circle cx="116" cy="340" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="116" y="344.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">7</text>
+<text x="170.0" y="366" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">AIの社会実装</text>
+<text x="170.0" y="385" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">進め方とデータ</text>
+<text x="170" y="332" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">活用：事業で使う</text>
+<rect x="11" y="445" width="104" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="6" y="440" width="104" height="56" rx="8" fill="#fff"/>
+<circle cx="22" cy="440" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="22" y="444.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">8</text>
+<text x="58.0" y="466" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">数理・統計</text>
+<text x="58.0" y="485" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">確率・統計</text>
+<path d="M58 436V312" stroke-dasharray="5 4"/><path d="M54.5 314.1 L58 308 L61.5 314.1"/>
+<text x="52" y="384" text-anchor="end" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">式の土台</text>
+<rect x="123" y="445" width="104" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="118" y="440" width="104" height="56" rx="8" fill="#fff"/>
+<circle cx="134" cy="440" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="134" y="444.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">9</text>
+<text x="170.0" y="466" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">法律と契約</text>
+<text x="170.0" y="485" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">個人情報・知財</text>
+<rect x="235" y="445" width="104" height="56" rx="8" fill="url(#dt)" stroke="none"/>
+<rect x="230" y="440" width="104" height="56" rx="8" fill="#fff"/>
+<circle cx="246" cy="440" r="11" fill="#161616" stroke="#fff" stroke-width="2"/><text x="246" y="444.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Inter Tight,sans-serif" stroke="none">10</text>
+<text x="282.0" y="466" text-anchor="middle" font-size="12.5" font-weight="700" fill="#161616" font-family="Noto Sans JP,sans-serif" stroke="none">倫理</text>
+<text x="282.0" y="485" text-anchor="middle" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">ガバナンス</text>
+<path d="M170 436V422H282V436M226 422V406" stroke-dasharray="5 4"/><path d="M222.5 408.1 L226 402 L229.5 408.1"/>
+<text x="236" y="416" text-anchor="start" font-size="11" fill="#5d5d5d" font-family="Noto Sans JP,sans-serif" stroke="none">守るルール</text>
+</svg>
+<p class="cap">図の上から、導入→技術→活用の順に進む。第4〜6章のディープラーニングは、第3章の機械学習に含まれる。第8〜10章は、技術と活用を支える土台とルールである。</p></figure></section>
+<!--@JOSHO@-->
+<div id="chapters"></div>
+<section class="chapter" id="lineage" data-cn="A" data-run="付録A モデルの系譜">
+<header class="chap"><div class="no" aria-hidden="true"><span>A</span></div><p class="lbl">付録A</p><h2>モデルの系譜</h2></header>
+<p class="sub">シラバスに名前が出てくるモデルを発表年の順に並べ、どのモデルから何を受け継いだかをたどる。各節の「系譜図で見る」から、この図のモデルに移れる。</p>
+<div class="sec"><h3><span class="num">A.1</span>発表年で並べた系譜図</h3>
+<p class="sub">モデルは発表年（arXivなどへの初出）の順に並ぶ。円の色は分野、線は「前のモデルから何を受け継いだか」を表す。モデルを押すと、祖先と子孫だけが残る。破線の円はシラバス外の参考モデルである。</p>
+<div class="legend" id="legend"></div>
+<div class="lgrid">
+<figure><div class="scroll" id="lfig" role="group" aria-label="モデルの系譜図"></div><p class="cap"><b></b>シラバスに出てくるモデルの系譜。横軸は発表年、帯は分野である。図が画面より広いときは横にスクロールできる。</p></figure>
+<aside class="panel" id="lpanel" aria-live="polite"></aside>
+</div></div>
+</section>
+<section class="chapter" id="terms" data-cn="B" data-run="付録B 用語索引と小テスト">
+<header class="chap"><div class="no" aria-hidden="true"><span>B</span></div><p class="lbl">付録B</p><h2>用語索引と小テスト</h2></header>
+<p class="sub">シラバスのキーワードがどの節に出てくるかを、小テストと索引で確かめる。節の名前を押すと、その節に移る。</p>
+<div class="sec"><h3><span class="num">B.1</span>小テスト（4択）</h3>
+<div class="quiz" id="kwq"></div></div>
+<div class="sec"><h3><span class="num">B.2</span>確認クイズ</h3><p class="sub">4択問題と記入問題を、範囲と形式を選んで解く。成績は記録され、章ごとの正答率と苦手な節を見られる。画面下の「クイズ」からも開ける。</p><a class="btn" href="#quiz">クイズを開く</a></div>
+<div class="sec"><h3><span class="num">B.3</span>用語索引</h3>
+<label for="q" style="font-weight:700;display:block;margin-bottom:6px">用語を探す</label>
+<input id="q" class="search" type="search" placeholder="例：勾配、Attention、加工情報" autocomplete="off">
+<p id="qn" class="sub" style="margin-top:8px"></p>
+<div class="tl" id="tl"></div></div>
+</section>
+<footer class="band src" id="refs" data-run="参考文献"><div class="wrap">
+<h3>参考文献</h3>
+<p>章と節の順は、公式シラバス <cite data-ref="jdla-syllabus"></cite> の大項目と中項目の順に従った。各章の1ページ目の「この章のシラバス」は、同シラバスの学習目標とキーワードを引用し、PDFから取り出したときに入った空白と改行だけを整えた。キーワードの明らかな綴りの誤り（RandAugument、Netwok）は直した。「発展」の囲みと印の付いた項目は、シラバスに書かれていない内容であり、各項目の出典番号の文献で内容を確かめた。記入式クイズは、JDLAが公開している例題 <cite data-ref="jdla-examples"></cite> の問い方を参考に、この参考書のために作った問題である。モデルの系譜図の各モデルの原論文は、系譜図でモデルを押すと表示される。法律の説明は試験対策用の要約であり、実務の判断には原文を確認する必要がある。</p>
+<ol id="reflist">
+<!--@REFLIST@-->
+</ol>
+
+</div></footer>
+</div></div></div>
+<nav id="mbar" aria-label="メニュー"><button class="pg" id="prev" type="button" aria-label="前のページ">‹</button>
+<div class="menu"><button class="mi" id="btoc" type="button" aria-pressed="false" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-list"/></svg><span>目次</span></button><button class="mi" id="bbm" type="button" aria-pressed="false" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#i-bm"/></svg><span>しおり</span></button><button class="mi" id="btl" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>年表</span></button><button class="mi" id="bquiz" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-pen"/></svg><span>クイズ</span></button><button class="mi" id="bstudy" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-step"/></svg><span>段階表示</span></button><button class="mi" id="bview" type="button" aria-pressed="false"><svg aria-hidden="true"><use href="#i-spread"/></svg><span>見開き</span></button></div>
+<button class="pg" id="next" type="button" aria-label="次のページ">›</button></nav>
+<section id="qp" hidden aria-labelledby="qph">
+<header class="qphd"><button class="btn" id="qpback" type="button">‹ 本に戻る</button><h1 id="qph" tabindex="-1">確認<mark>クイズ</mark><small>全<span id="qpn" class="num">0</span>問</small></h1><nav class="qtabs" aria-label="クイズの表示"><button type="button" class="btn" data-tab="play" aria-pressed="true">出題</button><button type="button" class="btn" data-tab="stats" aria-pressed="false">成績</button></nav></header>
+<div class="qpw">
+<div id="qpplay">
+<div id="qpset">
+<p class="sub" id="qpmsg">G検定と同じ4択問題と、用語を書き込む記入問題がある。範囲と形式を選んで始める。</p>
+<div id="qpnow"></div>
+<h2>範囲<button type="button" class="lnk" id="qpall">全章／第1章だけ</button></h2><div class="chips" id="qpch"></div>
+<h2>形式</h2><div class="seg"><button type="button" data-o="t" data-v="all">すべて</button><button type="button" data-o="t" data-v="mc">4択</button><button type="button" data-o="t" data-v="fill">記入</button><button type="button" data-o="t" data-v="num">計算</button><button type="button" data-o="t" data-v="multi">複数選択</button><button type="button" data-o="t" data-v="order">並べ替え</button><button type="button" data-o="t" data-v="match">組み合わせ</button></div>
+<h2>頻出度</h2><div class="seg"><button type="button" data-o="f" data-v="all">すべて</button><button type="button" data-o="f" data-v="AB">A・Bだけ</button><button type="button" data-o="f" data-v="A">Aだけ（ほぼ毎回出る）</button></div>
+<h2>出し方</h2><div class="seg"><button type="button" data-o="m" data-v="smart">まだ解いていない問題と苦手な問題から</button><button type="button" data-o="m" data-v="rand">ランダム</button><button type="button" data-o="m" data-v="wrong">前回間違えた問題だけ<span id="qpwrong"></span></button></div>
+<h2>問題数</h2><div class="seg"><button type="button" data-o="n" data-v="10">10問</button><button type="button" data-o="n" data-v="20">20問</button><button type="button" data-o="n" data-v="50">50問</button><button type="button" data-o="n" data-v="0">すべて</button></div>
+<p><button type="button" class="btn big" id="qpstart">始める</button></p>
+</div>
+<div id="qprun" hidden>
+<div class="qptop"><span class="num" id="qpprog"></span><span class="qpbar"><i id="qpbar"></i></span><button type="button" class="lnk" id="qpquit">中断</button></div>
+<p class="qsec" id="qpsec"></p><div class="qq" id="qpq"></div><div id="qpa"></div>
+<div id="qpfb" aria-live="polite"></div><p><button type="button" class="btn big" id="qpnext" hidden>次の問題</button></p>
+</div>
+<div id="qpend" hidden><h2>結果</h2><div id="qpres"></div><p class="qbtns"><button type="button" class="btn" id="qpretry">間違えた問題をもう一度</button><button type="button" class="btn" id="qpagain">条件を変えて出題</button><a class="btn" href="#quiz-stats">成績を見る</a></p></div>
+</div>
+<div id="qpstats" hidden>
+<div class="qtiles" id="qpsum"></div>
+<p class="sub" id="qpsync">成績はこの端末のブラウザに保存される。</p>
+<h2>章ごとの進み具合</h2><div id="qpbych"></div>
+<h2>苦手な節</h2><div id="qpweak"></div>
+<h2>これまでの回答（新しい順、15回分）</h2><div class="scroll" id="qphist"></div>
+<p><button type="button" class="lnk" id="qpreset">成績を消す</button></p>
+<div id="qpconf" class="qconf" hidden><p>これまでの成績をすべて消す。元に戻せない。</p><button type="button" class="btn" id="qpyes">消す</button><button type="button" class="btn" id="qpno">やめる</button></div>
+</div>
+</div>
+</section>
+<div id="tlm" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="tlh">
+<div class="mhead"><h2 id="tlh"><svg class="ic"><use href="#i-clock"/></svg>年表<mark>全体</mark></h2><label class="qrow">強調 <select id="tlsel"></select></label><button class="x" id="tlx" type="button" aria-label="閉じる" title="閉じる">✕</button></div>
+<div class="mbody"><div class="tlk"><span><i class="h"></i>選んだ章に関係する出来事</span><span><i></i>そのほかの出来事</span><span><i class="a"></i>発展（出典付き）</span></div>
+<ol class="tll" id="tll"></ol></div></div></div>
+<div id="tocm" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="toch">
+<div class="mhead"><h2 id="toch"><svg class="ic"><use href="#i-list"/></svg>目次</h2><button class="x" id="tocx" type="button" aria-label="閉じる" title="閉じる">✕</button></div>
+<div class="mbody"><ol class="tocp" id="tocp"></ol></div></div></div>
+<div id="bmm" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="bmh">
+<div class="mhead"><h2 id="bmh"><svg class="ic"><use href="#i-bm"/></svg>しおり</h2><button class="x" id="bmx" type="button" aria-label="閉じる" title="閉じる">✕</button></div>
+<div class="mbody"><button class="btn" id="bmadd" type="button"></button><ol class="bml" id="bml"></ol><p class="bmnone" id="bmnone">しおりはまだない。</p></div></div></div>
+<div id="mapm" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="maph">
+<div class="mhead"><h2 id="maph"><svg class="ic"><use href="#i-map"/></svg>目次（路線図）</h2><span class="tocn">駅を押すとその節に移る</span><button class="x" id="mapx" type="button" aria-label="閉じる" title="閉じる">✕</button></div>
+<div class="mbody metro" id="mapb"></div></div></div>
+<div id="refpop" role="dialog" aria-live="polite" hidden></div>
+<div id="parts" hidden>
+<div data-slot="t10"><p class="sub">4つのマスの件数を変えると、指標が計算し直される。正例が少ないデータでは、正解率が高くても見逃しが多い場合がある。</p><figure><div class="widget">
+<div>
+<div class="cm" id="cm">
+<span></span><span class="h">予測：陽性</span><span class="h">予測：陰性</span>
+<span class="v">実際：陽性</span>
+<label class="cell ok"><b>真陽性 TP</b><input type="number" min="0" id="tp" value="40"></label>
+<label class="cell ng"><b>偽陰性 FN（見逃し）</b><input type="number" min="0" id="fn" value="20"></label>
+<span class="v">実際：陰性</span>
+<label class="cell ng"><b>偽陽性 FP（誤検出）</b><input type="number" min="0" id="fp" value="10"></label>
+<label class="cell ok"><b>真陰性 TN</b><input type="number" min="0" id="tn" value="130"></label>
+</div>
+<div class="btns" id="presets">
+<button class="btn" data-p="40,20,10,130">初期値</button>
+<button class="btn" data-p="5,45,0,950">正例が少ないデータ</button>
+<button class="btn" data-p="48,2,60,90">見逃しを減らした検診</button>
+<button class="btn" data-p="30,30,1,139">誤検出を減らしたスパム判定</button>
+</div>
+</div>
+<div class="mt" id="metrics"></div>
+</div><p class="cap"><b></b>混同行列と4つの評価指標。マスの数字は書き換えられる。</p></figure></div>
+<div data-slot="t16"><figure><div class="chain" id="chain"></div><p class="cap"><b></b>最適化手法の改良の流れ</p></figure></div>
+<div data-slot="t19"><p class="sub">図の縦はバッチ内のデータ（N）、横はチャンネル（C）である。1マスは1枚の特徴マップを表し、黄色のマスが平均と分散をまとめて計算する範囲である。</p><figure><div class="widget">
+<div>
+<div class="btns" id="nbtn">
+<button class="btn" data-n="b" aria-pressed="true">バッチ正規化</button>
+<button class="btn" data-n="l">レイヤー正規化</button>
+<button class="btn" data-n="i">インスタンス正規化</button>
+<button class="btn" data-n="g">グループ正規化</button>
+</div>
+<p id="ntext" style="margin-top:12px"></p>
+</div>
+<div><div class="ng-grid" id="ngrid"></div><p style="font-size:13px;color:var(--mute);margin-top:8px">グループ正規化はチャンネルを4つずつ2グループに分けた例である。図の考え方は Wu と He のグループ正規化の論文 <cite data-ref="wu2018group"></cite> による。</p></div>
+</div>
+<p class="cap"><b></b>正規化層ごとの、平均と分散を計算する範囲。マスを押すと基準のマスが変わる。</p></figure></div>
+<div data-slot="l1"><figure><div class="lawgrid">
+<div>
+<div class="nest" style="--c:#9a6b00"><b>個人情報</b><p>生存する個人に関する情報で、氏名などで特定の個人を識別できるもの（ほかの情報と容易に照合して識別できるものを含む）。個人識別符号を含むものも当たる。</p>
+<div class="nest" style="--c:#c08a1a"><b>個人データ</b><p>個人情報データベース等（検索できるよう体系的に構成したもの）を構成する個人情報。第三者提供の制限は個人データにかかる。</p>
+<div class="nest" style="--c:#d8a93c"><b>保有個人データ</b><p>事業者が開示・訂正・利用停止などを行う権限を持つ個人データ。本人からの開示請求などの対象になる。</p></div>
+</div></div>
+</div>
+<div class="side">
+<div><b>個人識別符号</b>それ単体で個人を識別できる符号。顔認識データや指紋データのように身体の特徴を変換したもの、旅券番号や運転免許証番号などの公的な番号が当たる。</div>
+<div><b>要配慮個人情報</b>人種、信条、病歴、犯罪の経歴など、差別や偏見につながりうる情報。取得には原則として本人の同意が必要で、オプトアウトによる第三者提供はできない。</div>
+<div><b>仮名加工情報</b>ほかの情報と照合しない限り個人を識別できないよう加工した情報。社内での分析に使う。第三者提供は原則としてできない。2020年改正（2022年施行）で新設された。</div>
+<div><b>匿名加工情報</b>個人を識別できず、元に戻せないよう加工した情報。作成時の公表などの義務を守れば、本人の同意なく第三者に提供できる。</div>
+<div><b>第三者提供と委託</b>個人データの第三者提供には原則として本人の同意が必要である。委託先への提供は第三者提供に当たらないが、委託元に監督の義務がある。</div>
+<div><b>GDPR</b>EUの一般データ保護規則。EU域外の事業者でも、EU域内の人の個人データを扱う場合に適用されうる。</div>
+</div>
+</div>
+<p class="cap"><b></b>個人情報・個人データ・保有個人データの入れ子と、関連する用語 <cite data-ref="law-kojinjoho"></cite></p></figure></div>
+<div data-slot="l2"><p class="cap top"><b></b>知的財産の制度ごとの比較</p><div class="scroll"><table class="stack" id="ip"><thead><tr><th>制度</th><th>守るもの</th><th>主な要件</th><th>登録</th><th>AIでの論点</th></tr></thead><tbody></tbody></table></div></div>
+<div data-slot="l6"><figure><div class="flow">
+<div style="--c:#9a6b00"><b>1 アセスメント</b>一部のデータで、学習済みモデルを作れそうかを検討する。<br><em>秘密保持契約（NDA）</em></div>
+<div style="--c:#b07d00"><b>2 PoC</b>試作して、実際に使えるかを検証する。<br><em>導入検証契約（準委任）</em></div>
+<div style="--c:#c08a1a"><b>3 開発</b>学習済みモデルを作る。<br><em>開発契約（ガイドラインのモデル契約は準委任型）</em></div>
+<div style="--c:#d8a93c"><b>4 追加学習</b>運用中のデータでモデルを学習し直す。<br><em>個別に検討</em></div>
+</div>
+<p class="cap"><b></b>探索的段階型の4段階と、各段階で結ぶ契約 <cite data-ref="gl-meti-contract2018"></cite></p></figure><div class="card"><h3>請負と準委任</h3><div class="cols"><div><b>請負</b>仕事の完成を約束し、成果物に対して報酬を払う。完成しなければ報酬の請求ができず、契約不適合責任を負う。</div><div><b>準委任</b>事務の処理を約束し、専門家として注意を尽くす義務（善管注意義務）を負う。完成の義務は負わない。</div></div><p class="trap"><b>見分け方</b>：AIの精度は事前に保証しにくいため、PoCや開発では準委任が選ばれやすい。</p></div></div>
+<div data-slot="l7"><div class="card"><h3>AIサービス提供契約</h3><p style="font-size:14px">SaaS型では、多数の利用者に同じ条件で提供するため、個別契約ではなく利用規約で条件を定めることが多い。利用者が入力したデータを提供者が学習に使えるか（データ利用権）と、精度を保証しないことが主な論点である。</p></div></div>
+<div data-slot="l8"><div class="card"><h3>ソフトローとハードロー</h3><div class="cols"><div><b>ソフトロー</b>法的な強制力のないガイドラインや原則。日本の「AI事業者ガイドライン」（2024年）が例である。</div><div><b>ハードロー</b>法的な強制力のある法律。EUのAI法（2024年成立）が例である。</div></div><p class="trap"><b>リスクベースアプローチ</b>：リスクの大きさに応じて規制の強さを変える考え方。EUのAI法は、許容できないリスク・高リスク・限定的リスク・最小リスクに分ける。</p></div></div>
+<!--@PARTS@-->
+</div>
+<script>
+{
+/*@JS@*/
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="window.__math&&window.__math()"></script>
+</body>
+</html>
