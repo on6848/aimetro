@@ -258,10 +258,11 @@ const fr=$('.frame');
 /* 縮小表示（zm）：1ページを PW×SH で組み、画面の幅と高さに収まる率 z で縮小する。zoom の使えないブラウザでは従来の1ページ表示にする */
 const zm=one&&CSS.supports('zoom','0.5');H.classList.toggle('zm',zm);
 /* 縮小率は画面の幅と高さ（.frame は上48px・下58px を空ける）から計算する。組版の結果を読まないので、本全体のレイアウトを待たない */
-let z=1,FW0=0,FH0=0;if(zm){const rw=document.documentElement.clientWidth,rh=innerHeight-106;z=Math.min(1,rw/(TYPO.PW+16),rh/(TYPO.SH+16));FW0=rw/z;FH0=rh/z}
+/* 縮小表示（スマホ）のページは、幅と高さの比を 1:√2（A判・B判の紙と同じ）に固定する。画面の幅と高さの両方に収まる率で縮小する */
+let z=1,FW0=0,FH0=0,SHZ=TYPO.SH;if(zm){const rw=document.documentElement.clientWidth,rh=innerHeight-106;SHZ=Math.round(TYPO.PW*Math.SQRT2);z=Math.min(1,rw/(TYPO.PW+16),rh/(SHZ+16));FW0=rw/z;FH0=rh/z}
 if(fr.style.getPropertyValue('--z')!==String(z))fr.style.setProperty('--z',z);ZF=zm&&ZS&&z<.999?z:1;
 const pc=!one||zm,FW=zm?FW0:fr.clientWidth,FH=zm?FH0:fr.clientHeight,LH=TYPO.LH,Q=pc?TYPO.Q:TYPO.Q1,M=pc?TYPO.two:TYPO.one;
-const so=zm?Math.floor((FW-TYPO.PW)/2):one?10:Math.round(Math.min(48,Math.max(16,innerWidth*.03-8))),sy=zm?Math.floor((FH-TYPO.SH)/2):one?8:10,sb=zm?FH-TYPO.SH-sy:8,sg=one?0:16;
+const so=zm?Math.floor((FW-TYPO.PW)/2):one?10:Math.round(Math.min(48,Math.max(16,innerWidth*.03-8))),sy=zm?Math.floor((FH-SHZ)/2):one?8:10,sb=zm?FH-SHZ-sy:8,sg=one?0:16;
 const pw=zm?TYPO.PW:Math.floor((FW-2*so-sg)/cpp),sh=FH-sy-sb;
 /* 小口側の欄の幅。本文が MINC 字以上残るときだけ使う */
 /* 注釈の欄は使わない（メモ欄は置かない）。空いた幅は本文と図に回す */
@@ -504,7 +505,12 @@ const pgOf=e=>{const r=e.getClientRects()[0];if(!r)return -1;return Math.floor((
 PGN=new Map();for(const e of $$('[data-run][id],#chapters article.node'))PGN.set(e.id,pgOf(e));
 HS={ch:$$('[data-run]').map(e=>({p:pgOf(e),t:e.dataset.run,c:e.classList.contains('chapter'),cover:e.id==='top'})).filter(x=>x.p>=0).sort((a,b)=>a.p-b.p),
  sec:$$('#chapters article.node').map(e=>({p:pgOf(e),t:(SECN[e.dataset.s]||'')+'\u2002'+(SM[e.dataset.s]?SM[e.dataset.s].t:'')})).filter(x=>x.p>=0).sort((a,b)=>a.p-b.p)};
+/* 組版中に自分で動かした図・注の変更は、組み直しの合図にしない（拾うと、本全体をもう一度組むことになる） */
+if(flowMO)flowMO.takeRecords();
+/* 組んだときの画面（.frame）の大きさ。ResizeObserver は監視を始めた直後にも1回通知するため、大きさが変わっていなければ組み直さない */
+{const f=$('.frame');MSZ=f.clientWidth+'x'+f.clientHeight+'x'+(innerWidth<900)}
 }
+let MSZ='';
 let BLANK=new Set(),HS={ch:[],sec:[]},PGN=new Map();
 /* 傍注。見開き表示で小口側の欄があるとき、メモの囲み（aside[data-k=memo]）を本文の流れから外し、
    本文には「注n」の印を付け、小口側の欄の、印のある行の高さに置く。欄がないとき（1ページ表示など）は本文中の囲みに戻す */
@@ -524,7 +530,10 @@ function sideNotes(on){
  const L=$('#snl');H.classList.toggle('snon',!!on);H.classList.toggle('snfoot',on==='foot');let ch=on!==SNON;SNON=on;
  /* 欄に移して高さを測る。版面の高さの9割を超える注だけを本文中の囲みのままにする（傍注・脚注とも同じ） */
  const W=on==='foot'?COLW:(GEO?GEO.MW:0),lim=GEO?GEO.L*TYPO.LH*.9:0;
- for(const a of SNL){let side=false;if(on){a.classList.add('sn');a.hidden=false;a.style.width=W+'px';if(a.parentElement!==L)L.append(a);side=a.offsetHeight<=lim}
+ /* 先に全部の注を欄に移し、あとで高さをまとめて読む（1つ移すたびに読むと、そのたびに本全体のレイアウトが計算し直される） */
+ if(on){const fr=document.createDocumentFragment();for(const a of SNL){a.classList.add('sn');a.hidden=false;a.style.width=W+'px';if(a.parentElement!==L)fr.append(a)}L.append(fr)}
+ const HT=on?SNL.map(a=>a.offsetHeight):null;
+ for(const [i,a] of SNL.entries()){const side=on?HT[i]<=lim:false;
   if(!side){a.classList.remove('sn');a.hidden=false;a.style.cssText='';if(a.previousElementSibling!==a._ph)a._ph.after(a)}
   a._m.hidden=!side;if(a._side!==side){a._side=side;ch=true}}
  if(ch){SNAP=null;foldKey=''}}
@@ -671,8 +680,11 @@ if(paged){measure();const sp=spreadOf(el);if(sp>=0){go(sp);lastKeep=el}}else el.
 if(focus!==false&&el.focus)el.focus({preventScroll:true});
 }
 book.addEventListener('scroll',()=>{if(!paged)return;if(book.scrollTop)book.scrollTop=0;const k=Math.round(book.scrollLeft/STEP);if(Math.abs(book.scrollLeft-k*STEP)>1||k!==K){K=Math.max(0,Math.min(NS-1,k));book.scrollLeft=K*STEP;upd()}});
-new ResizeObserver(()=>{if(paged){clearTimeout(saT);const a=lastKeep||savedA||anchorEl();measure();go(a&&spreadOf(a)>=0?spreadOf(a):Math.min(K,NS-1),true)}}).observe(book);
-flowMO=new MutationObserver(ms=>{if(ms.every(m=>[...m.addedNodes].every(n=>n.classList&&n.classList.contains('segend'))&&!m.removedNodes.length))return;if(paged){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{measure();if(K>NS-1)go(NS-1);else upd()})}});flowMO.observe(flow,{childList:true,subtree:true});
+/* 画面の大きさが変わったら組み直す。#book の幅は組版で決めた値に固定されるため、画面いっぱいに固定した .frame を監視する
+   （#book を監視すると、画面を広げても通知が来ず、狭い幅で組んだページのまま残る）。幅を変える操作の途中では組み直さず、止まって 250ms 後に1回だけ組む */
+{let rzT=0;const frSz=()=>{const f=$('.frame');return f.clientWidth+'x'+f.clientHeight+'x'+(innerWidth<900)};
+new ResizeObserver(()=>{if(!paged)return;clearTimeout(rzT);rzT=setTimeout(()=>{if(!paged||frSz()===MSZ)return;clearTimeout(saT);const a=lastKeep||savedA||anchorEl();measure();go(a&&spreadOf(a)>=0?spreadOf(a):Math.min(K,NS-1),true)},250)}).observe($('.frame'))}
+flowMO=new MutationObserver(ms=>{/* 年表パネル（#lpanel）の描き直しは本文の組版に関係しないので、組み直しの合図にしない */ms=ms.filter(m=>!(m.target.closest&&m.target.closest('#lpanel,#lfig')));if(!ms.length)return;if(ms.every(m=>[...m.addedNodes].every(n=>n.classList&&n.classList.contains('segend'))&&!m.removedNodes.length))return;if(paged){cancelAnimationFrame(rq);rq=requestAnimationFrame(()=>{measure();if(K>NS-1)go(NS-1);else upd()})}});flowMO.observe(flow,{childList:true,subtree:true});
 function scrollableUp(t){for(let e=t;e&&e!==book;e=e.parentElement){if(e.nodeType!==1)continue;const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY+cs.overflowX)&&(e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1))return true}return false}
 let wacc=0,wlock=0;
 book.addEventListener('wheel',e=>{if(!paged||scrollableUp(e.target))return;e.preventDefault();const now=Date.now();if(now<wlock)return;wacc+=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;if(Math.abs(wacc)>=50){go(K+(wacc>0?1:-1));wacc=0;wlock=now+420}},{passive:false});
@@ -772,11 +784,12 @@ const refit=()=>{if(paged){const a=lastKeep||savedA||anchorEl();measure();go(a&&
 window.__math=()=>{try{renderMathInElement($('#chapters'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(err){}mathDone();if(!H.classList.contains('fwait')){foldKey='';refit()}};
 if(window.renderMathInElement)window.__math();
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let FONTPRE=[],FONTOK=false;
 const fontsReady=(async()=>{try{await Promise.race([mathP,sleep(3000)]);if(!document.fonts||!document.fonts.load)return;const tx=[...new Set(flow.textContent.replace(/\s+/g,''))].join('');
-const fs=['500 15px "Noto Serif JP"','700 15px "Noto Serif JP"','400 15px "Noto Sans JP"','500 15px "Noto Sans JP"','700 15px "Noto Sans JP"','600 15px "Inter Tight"','700 15px "Inter Tight"','800 15px "Inter Tight"'];
+const fs=FONTPRE=['500 15px "Noto Serif JP"','700 15px "Noto Serif JP"','400 15px "Noto Sans JP"','500 15px "Noto Sans JP"','700 15px "Noto Sans JP"','600 15px "Inter Tight"','700 15px "Inter Tight"','800 15px "Inter Tight"'];
 const kt=[...new Set([...document.querySelectorAll('#chapters .katex')].map(e=>e.textContent).join('').replace(/\s+/g,''))].join('');
-const kf=kt?['400 15px KaTeX_Main','italic 400 15px KaTeX_Math','700 15px KaTeX_Main','400 15px KaTeX_Size1','400 15px KaTeX_Size2','400 15px KaTeX_AMS']:[];
-await Promise.race([Promise.all([...fs.map(f=>document.fonts.load(f,tx).catch(()=>0)),...kf.map(f=>document.fonts.load(f,kt).catch(()=>0))]),sleep(6000)])}catch(e){}})();
+const kf=kt?['400 15px KaTeX_Main','italic 400 15px KaTeX_Math','700 15px KaTeX_Main','400 15px KaTeX_Size1','400 15px KaTeX_Size2','400 15px KaTeX_Size3','400 15px KaTeX_Size4','400 15px KaTeX_AMS','italic 700 15px KaTeX_Math','400 15px KaTeX_Caligraphic']:[];
+await Promise.race([Promise.all([...fs.map(f=>document.fonts.load(f,tx).catch(()=>0)),...kf.map(f=>document.fonts.load(f,kt).catch(()=>0))]).then(()=>{FONTOK=true}),sleep(6000)])}catch(e){}})();
 plist();
 fontsReady.then(()=>{for(const g of segs())if(!g.lastElementChild||!g.lastElementChild.classList.contains('segend')){const e=document.createElement('i');e.className='segend';e.setAttribute('aria-hidden','true');g.append(e)}
 if(wantPaged){paged=true;const ph=geom();foldKey=ph+'x'+COLW;fitPh(ph);fitOpen(ph)}
@@ -792,7 +805,7 @@ H.classList.add('rdy');if(document.fonts)window.__preF=new Set([...document.font
 (window.requestIdleCallback||setTimeout)(()=>{const im=[...document.querySelectorAll('img[loading="lazy"]')];let i=0;
  const nx=()=>{if(i>=im.length)return;const g=im[i++];g.loading='eager';(g.decode?g.decode():Promise.resolve()).catch(()=>{}).then(nx)};nx();nx();nx()},{timeout:2000});
 /* 組版の後にフォントが届いたときだけ組み直す。組版の前に読み込みが済んでいれば、組み直さない（本全体の組版は数秒かかるため） */
-if(document.fonts&&document.fonts.addEventListener){let ft=0;document.fonts.addEventListener('loadingdone',e=>{if(!H.classList.contains('rdy'))return;const pre=window.__preF||new Set();if(e.fontfaces.every(f=>pre.has(f)))return;clearTimeout(ft);ft=setTimeout(()=>{foldKey='';refit()},400)})}});
+if(document.fonts&&document.fonts.addEventListener){let ft=0;document.fonts.addEventListener('loadingdone',e=>{if(!H.classList.contains('rdy'))return;const pre=window.__preF||new Set();/* 起動時に本文の全字形を読み込んだ書体と太さなら、後から届いた分は本文以外（ボタン・ポップアップ）の字形なので組み直さない */const fw=new Set(FONTPRE.map(x=>{const m=x.match(/^(\d+) \S+ "?([^"]+)"?$/);return m?m[2]+' '+m[1]:''}));if(e.fontfaces.every(f=>pre.has(f)||FONTOK&&fw.has(f.family.replace(/"/g,'')+' '+f.weight)))return;clearTimeout(ft);ft=setTimeout(()=>{foldKey='';refit()},400)})}});
 
 {const mq=matchMedia('(prefers-reduced-motion: reduce)');const f=()=>{for(const v of $$('#chapters figure.il svg'))if(v.querySelector('animate,animateTransform,animateMotion,set')){if(mq.matches){v.pauseAnimations();v.setCurrentTime(+(v.dataset.still||0))}}};f();if(mq.addEventListener)mq.addEventListener('change',f)}
 
