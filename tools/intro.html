@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Inter+Tight:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;width:1600px;background:#fff;color:#161616;font-family:"Noto Sans JP",sans-serif}
+.wrap{padding:44px 48px 48px}
+h1{margin:0;font-size:46px;font-weight:900;line-height:1.2}
+mark{background:linear-gradient(transparent 58%,#ffd23f 58%);color:inherit;padding:0 3px}
+.lead{margin:10px 0 0;font-size:21px;font-weight:500;color:#333}
+.url{display:inline-block;margin-top:14px;font:700 20px "Inter Tight",sans-serif;border:2px solid #161616;border-radius:999px;padding:5px 18px;background:#ffd23f}
+.grid{display:grid;gap:22px;margin-top:30px}
+.r1{grid-template-columns:1fr 290px}.r2{grid-template-columns:1fr 1fr 1fr}
+.card{border:2.5px solid #161616;border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.shot{background:#ecebe6;border-bottom:2.5px solid #161616;overflow:hidden;display:flex;align-items:flex-start;justify-content:center}
+.shot img{display:block;width:100%;height:auto}
+.cap{padding:14px 18px 16px;font-size:17px;line-height:1.6;font-weight:500}
+.cap b{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:900;margin-bottom:4px}
+.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2.5px solid #161616;background:#ffd23f;font:800 16px "Inter Tight",sans-serif;flex:none}
+.r2 .shot{height:430px}
+.r2 .shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.r2 .shot img.fit{object-fit:contain;background:#fff}
+.r1 .phone .shot img{width:100%}
+</style></head><body><div class="wrap">
+<h1>G検定対策サイト「<mark>AIメトロ</mark>」でできること</h1>
+<p class="lead">G検定シラバス2024の全10章55節を、路線図と図解の参考書で学び、確認クイズで定着させる学習サイト。</p>
+<span class="url">https://on6848.github.io/aimetro/</span>
+<div class="grid r1">
+ <div class="card"><div class="shot"><img src="spread.png"></div><div class="cap"><b><span class="n">1</span>見開きで読む図解の参考書</b>章の1ページ目に学習目標・キーワード・年表。本文は学習目標ごとの箇条書きと図464点で説明し、ページ送りで読み進める。</div></div>
+ <div class="card phone"><div class="shot"><img src="phone_p12.png"></div><div class="cap"><b><span class="n">2</span>スマホでも読める</b>1:√2 のページを1枚ずつ表示する。</div></div>
+</div>
+<div class="grid r2">
+ <div class="card"><div class="shot"><img class="fit" src="c_metro.png"></div><div class="cap"><b><span class="n">3</span>路線図の目次</b>章を路線、節を駅として描く。駅を押すとその節へ移る。</div></div>
+ <div class="card"><div class="shot"><img src="c_term.png"></div><div class="cap"><b><span class="n">4</span>用語のポップアップ</b>下線の用語やキーワードを押すと、定義・計算例・関連する節を表示する。</div></div>
+ <div class="card"><div class="shot"><img src="c_quiz.png"></div><div class="cap"><b><span class="n">5</span>確認クイズ 1,278問</b>4択・記入・計算・複数選択・並べ替え・組み合わせ。全選択肢に解説付き。成績はブラウザに保存する。</div></div>
+</div></div></body></html>
