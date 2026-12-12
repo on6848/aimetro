@@ -25,19 +25,32 @@ body = '\n'.join(parts)
 
 # 項目が1つだけの箇条書き（ul.bl、囲み・注の中の ul）は、並列の項目がないので平文として組む。class one を付け、文頭の□の印を付けない（style.css）
 def _one(body):
-    out=[];pos=0
+    """箇条書きの印を決める。
+    ul.bl（□の箇条書き）：「見出し語：説明」で始まる項目を並列の項目とみなして□を付ける。
+    見出し語のない文（導入・まとめ）は class="np" を付けて□を外し、地の文として表示する。
+    そのほかの ul（○の下位項目など）：項目が1つだけなら印を外す（class="one"）。"""
+    rep=[]
     for m in re.finditer(r'<ul(?: class="([^"]*)")?(?=[\s>])', body):
-        i=m.end();d=1;lis=0
+        cls=(m.group(1) or '').split()
+        i=m.end();d=1;lis=[]
         for t in re.finditer(r'<(/?)(ul|ol|li)\b[^>]*>', body[i:]):
             if t.group(2) in ('ul','ol'):
                 d += -1 if t.group(1) else 1
                 if d==0: break
             elif t.group(2)=='li' and not t.group(1) and d==1:
-                lis+=1
-        if lis==1:
-            c=((m.group(1) or '')+' one').strip()
-            out.append(body[pos:m.start()]); out.append(f'<ul class="{c}"'); pos=m.end()
-    out.append(body[pos:]); return ''.join(out)
+                lis.append(i+t.start())
+        if 'bl' in cls:
+            for a in lis:
+                e=body.index('>',a)+1
+                nxt=[x for x in (body.find('<ul',e),body.find('</li>',e)) if x>=0]
+                own=re.sub(r'<[^>]+>','',body[e:min(nxt)]).strip()
+                if not re.match(r'[^。：]{1,80}：',own) and body[a:e]=='<li>':
+                    rep.append((a,e,'<li class="np">'))
+        elif len(lis)==1:
+            c=' '.join(cls+['one'])
+            rep.append((m.start(),m.end(),f'<ul class="{c}"'))
+    for a,e,t in sorted(rep,reverse=True): body=body[:a]+t+body[e:]
+    return body
 body = _one(body)
 
 # 見出しのアイコン
@@ -138,6 +151,14 @@ def _pfli(m):
 body = re.sub(r'<aside class="pt2" data-k="memo"[^>]*>.*?</aside>', lambda a: re.sub(r'<li>(.*?)</li>', _pfli, a.group(0), flags=re.S), body, flags=re.S)
 print(f'people photos: {len(PF_USED)} of {len(PEOPLE)} used', [k for k in PEOPLE if k not in PF_USED])
 body = re.sub(r'<!--@PHOTO:(.+?)@-->', _inl, body)
+# 表の中の小さな写真：<!--@TBIMG:出来事名@--> を、写真とクレジットに置き換える
+def _tbimg(m):
+    ps=[p for p in PHOTOS if p['event']==m.group(1)]
+    if not ps: return ''
+    p=ps[0]
+    return (f'<img class="tbimg" src="{E(p["file"])}" alt="{E(p["caption"])}" loading="lazy" style="aspect-ratio:{_ar(p)[0]}/{_ar(p)[1]}">'
+            f'<small class="tbcr">{_credit(p)}</small>')
+body = re.sub(r'<!--@TBIMG:(.+?)@-->', _tbimg, body)
 # ---- 改行の位置：表・図表の題・見出しの日本語を文節で区切り、<wbr> を入れる（CSSで keep-all と組み合わせる）
 try:
     import budoux as _bx
