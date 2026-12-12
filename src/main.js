@@ -116,6 +116,7 @@ G:'第6章までの技術を、実際の事業で使うための進め方を扱�
 H:'第3章から第5章の手法を支える確率・統計と数学の基礎を扱う。誤差関数や最適化手法の式が分からないときは、この章に戻る。',
 J:'第7章の社会実装で守る法律を扱う。個人情報、知的財産、競争法と、AIの開発や提供で結ぶ契約である。',
 K:'第9章の法律で決まっていない領域も含めて、AIを開発・利用するときの倫理の論点を扱う。あわせて、国内外のガイドラインと、AIを管理する仕組み（AIガバナンス）を扱う。'};
+const tlLab=e=>{const x=TLX[e[1]];return x&&x.ys?x.ys:String(Math.floor(e[0]))};
 const tlYear=y=>{const Y=Math.floor(y),m=Math.round((y-Y)*12)+1;return {Y,m:y%1?m:0}};
 const tlOf=L=>{const ids=new Set(S.filter(s=>s.l===L).map(s=>s.id));return TLINE.filter(e=>e[3].some(x=>ids.has(x)))};
 function stBtn(s){return `<button class="st" data-go="${s.id}" style="--c:${LINES[s.l].c}"><span class="code">${code(s)}</span><span class="nm">${esc(s.t)}</span></button>`}
@@ -131,7 +132,7 @@ ${ss.map(s=>`<div class="sy"><h5><span class="num">${SECN[s.id]}</span><a href="
 <p class="sl">${ic('target')}学習目標</p><ul>${(OBJ[s.id]||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
 <p class="sl">${ic('key')}キーワード ${s.k.length}語</p><div class="chips">${s.k.map(k=>`<button class="chip" data-term="${esc(norm(k))}">${esc(k)}</button>`).join('')}</div><p class="fsum">学習目標${(OBJ[s.id]||[]).length}項目・キーワード${s.k.length}語</p></div>`).join('')}
 <p class="sylmore"><button class="btn" type="button" data-sylall>学習目標とキーワードをすべて見る</button></p></div>
-${ev.length?`<figure class="ctl" data-tl="${L}" tabindex="0" role="button" aria-label="第${n}章の年表。押すと年表の全体を開く"><p class="sh">${ic('clock')}この章の年表<small>押すと全体（${TLINE.length}件）を表示</small></p><ol>${ev.map(e=>{const {Y,m}=tlYear(e[0]);return `<li class="${e[5]?'ad':''}"><span class="y">${Y}</span><i></i><span>${esc(e[1])}${e[5]?' <span class="at">発展</span>':''}</span></li>`}).join('')}</ol><p class="cap"><b></b>第${n}章に関係する出来事（${ev.length}件）</p></figure>`:''}`;
+${ev.length?`<figure class="ctl" data-tl="${L}" tabindex="0" role="button" aria-label="第${n}章の年表。押すと年表の全体を開く"><p class="sh">${ic('clock')}この章の年表<small>押すと全体（${TLINE.length}件）を表示</small></p><ol>${ev.map(e=>{return `<li class="${e[5]?'ad':''}"><span class="y">${esc(tlLab(e))}</span><i></i><span>${esc(e[1])}${e[5]?' <span class="at">発展</span>':''}</span></li>`}).join('')}</ol><p class="cap"><b></b>第${n}章に関係する出来事（${ev.length}件）</p></figure>`:''}`;
 for(const s of ss){
  const xs=(XOF[s.id]||[]).map(nn=>{const e=TERM.get(nn);return `<li><b>${esc(e.label)}</b>${e.secs.filter(x=>x!==s.id).map(sChip).join('')}${NOTE[nn]?`<small>${esc(NOTE[nn])}</small>`:''}</li>`});
  const cs=CONCEPT.filter(c=>c[1].includes(s.id)).map(([t,q,dd])=>`<li><b>${esc(t)}</b>${q.filter(x=>x!==s.id).map(sChip).join('')}<small>${esc(dd)}</small></li>`);
@@ -217,15 +218,80 @@ function metroBox(P,deg){const cx=document.createElement('canvas').getContext('2
 function hotLinks(id){for(const l of $$('#metro .lk,#mapb .lk'))l.classList.toggle('hot',!!id&&(l.dataset.a===id||l.dataset.b===id))}
 
 /* ---------- 年表（全体） ---------- */
-function openTL(L){const sel=$('#tlsel');sel.innerHTML=`<option value="">なし</option>`+CHL.map(x=>`<option value="${x}">第${CN[x]}章 ${esc(LINES[x].n)}</option>`).join('');sel.value=L||'';renderTL();$('#tlm').hidden=false;$('#btl').setAttribute('aria-pressed','true');
-requestAnimationFrame(()=>{const f=$('#tll .hit');const box=$('#tlm .mbox');if(f)box.scrollTop=f.offsetTop-box.offsetTop-90;else box.scrollTop=0;$('#tlx').focus()})}
+/* 表示は2種類：「年表」（時代順の一覧）と「研究分野別」（分野ごとの列とつながりの線）。HTMLの雛形は変えず、切り替えのボタンと分野別の表示はここで作る */
+const tlBox=()=>$('#tlm .mbody');
+let tlView='list';
+function tlScrollHit(){const box=tlBox(),f=box.querySelector(tlView==='lane'?'#tlxl .tlx-ev.hit':'#tll .hit');box.scrollTop=f?Math.max(0,f.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-90):0}
+function tlUI(){if($('#tlvw'))return;const mb=tlBox();
+ const tg=document.createElement('div');tg.className='tlx-tg';tg.id='tlvw';tg.setAttribute('role','group');tg.setAttribute('aria-label','年表の表示方法');
+ tg.innerHTML=`<button type="button" data-v="list" aria-pressed="true">年表</button><button type="button" data-v="lane" aria-pressed="false">研究分野別</button>`;
+ const nt=document.createElement('p');nt.className='tlx-note';nt.innerHTML=ERANOTE;
+ const lv=document.createElement('div');lv.id='tlxl';lv.className='tlx-lv';lv.hidden=true;
+ $('#tlh').after(tg);mb.prepend(nt);$('#tll').after(lv);
+ tg.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b&&b.dataset.v!==tlView){tlView=b.dataset.v;renderTL();tlScrollHit()}});
+ lv.addEventListener('click',e=>{const b=e.target.closest('.tlx-rb');if(!b)return;const li=b.closest('.tlx-ev'),d=li.querySelector('.tlx-d'),o=d.hidden;d.hidden=!o;b.setAttribute('aria-expanded',String(o));li.classList.toggle('open',o);tlxDraw()});
+ new ResizeObserver(()=>{if(tlView==='lane'&&!$('#tlm').hidden)tlxDraw()}).observe(lv)}
+function openTL(L){tlUI();const sel=$('#tlsel');sel.innerHTML=`<option value="">なし</option>`+CHL.map(x=>`<option value="${x}">第${CN[x]}章 ${esc(LINES[x].n)}</option>`).join('');sel.value=L||'';renderTL();$('#tlm').hidden=false;$('#btl').setAttribute('aria-pressed','true');
+requestAnimationFrame(()=>{if(tlView==='lane')tlxDraw();tlScrollHit();$('#tlx').focus()})}
 function closeTL(){$('#tlm').hidden=true;$('#btl').setAttribute('aria-pressed','false')}
-function renderTL(){const L=$('#tlsel').value;const ids=new Set(L?S.filter(s=>s.l===L).map(s=>s.id):[]);let h='',era=-1;
+/* 出来事の詳細（年の種類・提案者・課題・新規性・影響・出典） */
+const tlCites=r=>r.map(k=>`<cite data-ref="${k}"></cite>`).join('');
+function tlDL(e,x){return `<dl class="tlx-dl"><dt>年</dt><dd>${esc(tlLab(e))}<span class="tlx-yk">${esc(x.yk)}</span></dd><dt>提案者・開発者</dt><dd>${esc(x.who)}</dd><dt>当時の課題</dt><dd>${esc(x.prob)}</dd><dt>技術的な新規性</dt><dd>${esc(x.nov)}</dd><dt>後続研究への影響</dt><dd>${esc(x.imp)}</dd><dt>参考文献</dt><dd>${tlCites(x.r)}</dd></dl>`}
+const tlLinkLi=(l,dir)=>{const t=TLTYPE[l[2]];return `<li><i class="tlx-sw tlx-${l[2]}" aria-hidden="true"></i>${dir==='in'?'前':'後'}：<b>${esc(dir==='in'?l[0]:l[1])}</b>（${t[0]}）${l[4]?`。${esc(l[4])}`:''} ${tlCites(l[3])}</li>`};
+function renderTL(){const L=$('#tlsel').value;const ids=new Set(L?S.filter(s=>s.l===L).map(s=>s.id):[]);
+for(const b of $$('#tlvw button'))b.setAttribute('aria-pressed',String(b.dataset.v===tlView));
+const lane=tlView==='lane';$('#tlm').classList.toggle('tlx-wide',lane);$('#tll').hidden=lane;$('#tlm .tlk').hidden=lane;$('#tlxl').hidden=!lane;
+if(lane){renderTLX(ids);linkRefs();return}
+let h='',era=-1;
 for(const e of TLINE){const ei=ERAS.findIndex(r=>e[0]>=r[0]&&e[0]<r[1]);if(ei!==era&&ei>=0){h+=`<li class="era-row"><span class="era">${esc(ERAS[ei][2])}<small>${esc(ERAS[ei][3])}</small></span></li>`}era=ei;
- const {Y,m}=tlYear(e[0]);const hit=e[3].some(x=>ids.has(x));
- h+=`<li class="ev${hit?' hit':''}${e[5]?' ad':''}"><span class="y">${Y}</span><i></i><div><b>${esc(e[1])}</b>${e[5]?' <span class="at">発展</span>':''}<p>${esc(e[2])}${e[4]?` <cite data-ref="${e[4]}"></cite>`:''}</p>${(PHOTOS[e[1]]||[]).map(p=>`<figure class="tlph"><img src="${p.f}" alt="${esc(p.c)}" loading="lazy"><figcaption>${esc(p.c)}<small>${p.cr}</small></figcaption></figure>`).join('')}<div class="chips">${e[3].map(sChip).join('')}</div></div></li>`}
+ const hit=e[3].some(x=>ids.has(x));const x=TLX[e[1]];
+ h+=`<li class="ev${hit?' hit':''}${e[5]?' ad':''}"><span class="y">${esc(tlLab(e))}</span><i></i><div><b>${esc(e[1])}</b>${e[5]?' <span class="at">発展</span>':''}<p>${esc(e[2])}${e[4]?` <cite data-ref="${e[4]}"></cite>`:''}</p>${(PHOTOS[e[1]]||[]).map(p=>`<figure class="tlph"><img src="${p.f}" alt="${esc(p.c)}" loading="lazy"><figcaption>${esc(p.c)}<small>${p.cr}</small></figcaption></figure>`).join('')}${x?`<details class="tlx-ld"><summary>課題・新規性・影響</summary>${tlDL(e,x)}</details>`:''}<div class="chips">${e[3].map(sChip).join('')}</div></div></li>`}
 $('#tll').innerHTML=h;linkRefs()}
-$('#tlsel').addEventListener('change',()=>{renderTL();const f=$('#tll .hit');if(f){const box=$('#tlm .mbox');box.scrollTop=f.offsetTop-box.offsetTop-90}});
+/* 研究分野別：行は出来事（時代順）、列は分野。線は描画後に行の位置を測って SVG で引く */
+function renderTLX(ids){const LI=Object.fromEntries(TLANES.map((l,i)=>[l[0],i]));
+ const ev=TLINE.filter(e=>TLX[e[1]]);
+ let h=`<div class="tlx-key"><p class="tlx-kh">分野（列）</p><ul class="tlx-kl">${TLANES.map(l=>`<li><b>${esc(l[2])}</b>${esc(l[1])}</li>`).join('')}</ul><p class="tlx-kh">つながり（線）</p><ul class="tlx-kt">${Object.entries(TLTYPE).map(([k,t])=>`<li><svg viewBox="0 0 44 12" aria-hidden="true">${tlxStroke(k,'M2 6H40')}</svg><span><b>${t[0]}</b>${esc(t[1])}</span></li>`).join('')}</ul><p class="tlx-kn">線は、出典で確かめられたつながりに限って描く。出典のないつながりは描かない。列の線は分野の研究が続いていることを示し、ブームが終わっても途切れない。行を押すと、課題・新規性・影響と出典を表示する。</p></div>`;
+ h+=`<div class="tlx-wrap"><div class="tlx-hd" aria-hidden="true"><span class="tlx-y"></span><span class="tlx-g">${TLANES.map(l=>`<b title="${esc(l[1])}">${esc(l[2])}</b>`).join('')}</span><span></span></div><svg class="tlx-svg" aria-hidden="true"></svg><ol class="tlx-ol">`;
+ let era=-1;
+ ev.forEach((e,k)=>{const x=TLX[e[1]];const ei=ERAS.findIndex(r=>e[0]>=r[0]&&e[0]<r[1]);
+  if(ei!==era&&ei>=0)h+=`<li class="tlx-era"><span>${esc(ERAS[ei][2])}<small>${ERAS[ei][1]>2026?ERAS[ei][0]+'年〜':ERAS[ei][0]+'〜'+ERAS[ei][1]+'年ごろ'}（目安）</small></span></li>`;
+  else if(ei!==era&&era>=0)h+=`<li class="tlx-era tlx-gap"><span>${esc(ERAS[era][2])}の後</span></li>`;
+  era=ei;const hit=e[3].some(s=>ids.has(s));
+  const ins=TLINKS.filter(l=>l[1]===e[1]),outs=TLINKS.filter(l=>l[0]===e[1]);
+  h+=`<li class="tlx-ev${hit?' hit':''}${e[5]?' ad':''}${ei>=0?' tlx-b':''}" data-t="${esc(e[1])}" data-l="${LI[x.l]}"><button type="button" class="tlx-rb" aria-expanded="false" aria-controls="tlxd${k}"><span class="tlx-y">${esc(tlLab(e))}</span><span class="tlx-g"></span><span class="tlx-t"><b>${esc(e[1])}</b>${e[5]?'<span class="at">発展</span>':''}<small><span class="tlx-ln">${esc(TLANES[LI[x.l]][1])}${ins.length+outs.length?'・':''}</span>${ins.length+outs.length?`つながり${ins.length+outs.length}`:''}</small><span class="tlx-s">${esc(e[2])}</span></span></button><div class="tlx-d" id="tlxd${k}" hidden><p>${esc(e[2])}</p>${tlDL(e,x)}${ins.length+outs.length?`<p class="tlx-dh">つながり</p><ul class="tlx-dlk">${ins.map(l=>tlLinkLi(l,'in')).join('')}${outs.map(l=>tlLinkLi(l,'out')).join('')}</ul>`:''}<div class="chips">${e[3].map(sChip).join('')}</div></div></li>`});
+ h+=`<li class="tlx-end"><span>各分野の研究は現在も続いている</span></li></ol></div>`;
+ h+=`<details class="tlx-all"><summary>つながりの一覧（${TLINKS.length}件）</summary><ul>${TLINKS.map(l=>`<li><i class="tlx-sw tlx-${l[2]}" aria-hidden="true"></i>${esc(l[0])} → ${esc(l[1])}（${TLTYPE[l[2]][0]}）${l[4]?`。${esc(l[4])}`:''} ${tlCites(l[3])}</li>`).join('')}</ul></details>`;
+ $('#tlxl').innerHTML=h}
+/* 線の書式。組合せは黒の縁取りに黄色の芯の二重線 */
+function tlxStroke(k,d,mk){const m=mk&&k!=='same'?` marker-end="url(#tlxa)"`:'';
+ if(k==='comb')return `<path d="${d}" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round"${m}/><path d="${d}" fill="none" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round"/>`;
+ if(k==='inf')return `<path d="${d}" fill="none" stroke="#161616" stroke-width="1.8" stroke-dasharray="6 4"${m}/>`;
+ if(k==='same')return `<path d="${d}" fill="none" stroke="#8c8b86" stroke-width="2.2" stroke-dasharray="1 4.5" stroke-linecap="round"/>`;
+ return `<path d="${d}" fill="none" stroke="#161616" stroke-width="2.4"${m}/>`}
+function tlxDraw(){const wrap=$('#tlxl .tlx-wrap');if(!wrap||!wrap.offsetParent)return;const svg=wrap.querySelector('.tlx-svg');
+ const W=wrap.getBoundingClientRect();const g0=wrap.querySelector('.tlx-ev .tlx-g');if(!g0)return;const G=g0.getBoundingClientRect();
+ const LW=G.width/TLANES.length,gx=G.left-W.left,H=wrap.scrollHeight,R=LW<28?5:6;
+ const lx=i=>gx+LW*(i+.5);
+ const rows=[...wrap.querySelectorAll('.tlx-ev')];const pos={};
+ for(const li of rows){const b=li.querySelector('.tlx-rb').getBoundingClientRect();pos[li.dataset.t]={x:lx(+li.dataset.l),y:b.top-W.top+Math.min(b.height/2,20),l:+li.dataset.l,li}}
+ const end=wrap.querySelector('.tlx-end').getBoundingClientRect().top-W.top+10;
+ let s=`<defs><marker id="tlxa" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="${R<6?8:9}" markerHeight="${R<6?8:9}" orient="auto"><path d="M0 0L10 5L0 10z" fill="#161616"/></marker></defs>`;
+ /* 列の線：分野の最初の出来事から下端まで */
+ TLANES.forEach((l,i)=>{const ys=Object.values(pos).filter(p=>p.l===i).map(p=>p.y);if(!ys.length)return;const y0=Math.min(...ys);s+=`<path d="M${lx(i)} ${y0}V${end}" stroke="#c9c8c3" stroke-width="3.5" stroke-linecap="round"/><path d="M${lx(i)-4} ${end-5}L${lx(i)} ${end+1}L${lx(i)+4} ${end-5}" fill="none" stroke="#c9c8c3" stroke-width="2.2"/>`});
+ /* つながり：列が違えば、出発の列の脇を下りて、到着の行で横から入る。同じ列なら右へふくらむ弧 */
+ const used={};let lines='';
+ for(const l of [...TLINKS].sort((a,b)=>pos[a[0]].y-pos[b[0]].y)){const a=pos[l[0]],b=pos[l[1]];if(!a||!b)continue;let d;
+  const trk=key=>{const occ=used[key]||(used[key]=[]);let t=0;while(occ.some(o=>o.t===t&&!(o.y1<=a.y||o.y0>=b.y)))t++;occ.push({t,y0:a.y,y1:b.y});return t};
+  if(a.l===b.l){const t=trk(a.l+':1'),o=LW*(.3+.14*(t%3)),c=Math.min(16,(b.y-a.y)/2);d=`M${a.x+R*.7} ${a.y+R*.7}Q${a.x+o} ${a.y+R} ${a.x+o} ${a.y+c}V${b.y-c}Q${b.x+o} ${b.y-R} ${b.x+R*.7} ${b.y-R*.7}`}
+  else{const sg=b.l>a.l?1:-1,t=trk(a.l+':'+sg);
+   const o=sg*LW*(.3+.14*(t%3)),tx=a.x+o,ex=b.x-sg*(R+1.5),dy=b.y-a.y,c=Math.min(26,dy/2);
+   d=dy>2*c+4?`M${a.x+sg*R*.7} ${a.y+R*.7}Q${tx} ${a.y+R} ${tx} ${a.y+c}V${b.y-c}C${tx} ${b.y-c*.25} ${ex-sg*12} ${b.y} ${ex} ${b.y}`:`M${a.x+sg*R*.7} ${a.y+R*.7}C${tx} ${a.y+dy*.5} ${ex-sg*12} ${b.y} ${ex} ${b.y}`}
+  lines+=tlxStroke(l[2],d,1)}
+ s+=lines;
+ for(const p of Object.values(pos)){const li=p.li,ad=li.classList.contains('ad'),hit=li.classList.contains('hit'),op=li.classList.contains('open');
+  s+=`<circle cx="${p.x}" cy="${p.y}" r="${op?R+2:R}" fill="${hit||op?'#ffd23f':'#fff'}" stroke="#161616" stroke-width="2.2"${ad?' stroke-dasharray="2.6 2"':''}/>`}
+ svg.setAttribute('width',W.width);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W.width} ${H}`);svg.innerHTML=s}
+$('#tlsel').addEventListener('change',()=>{renderTL();requestAnimationFrame(()=>{if(tlView==='lane')tlxDraw();tlScrollHit()})});
 $('#tlx').addEventListener('click',closeTL);
 $('#tlm').addEventListener('click',e=>{if(e.target.id==='tlm')closeTL()});
 $('#btl').addEventListener('click',()=>{if(!$('#tlm').hidden){closeTL();return}const r=$('#run').textContent.match(/第(\d+)章/);openTL(r?CHL[+r[1]-1]:'')});
