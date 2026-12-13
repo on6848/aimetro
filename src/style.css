@@ -128,6 +128,7 @@ ol.bl>li::before{content:counter(o);position:absolute;left:0;top:.28em;width:1.2
 .pt2>ul>li::before,.adv>ul>li::before{content:"";position:absolute;left:.1em;top:.7em;top:calc(.5lh - 5px);width:7px;height:7px;background:var(--y);border:1.5px solid var(--ink);border-radius:2px}
 .pt2 li ul,.adv li ul{padding-left:.6em}
 .pt2 li li::before,.adv li li::before{content:"";position:absolute;left:0;top:.8em;width:5px;height:5px;border:1.3px solid var(--ink);border-radius:50%}
+li.lcn{padding-left:0!important}li.lcn::before{display:none!important}
 li.advl>.at,.at{display:inline-block;font:700 11px/1.5 var(--sans);background:var(--ink);color:#fff;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
 a.ref{font:600 .82em "Inter Tight",var(--sans);text-decoration:none;color:#3a3a3a;padding:0 1px;white-space:nowrap;cursor:pointer}
 a.ref:hover,a.ref:focus-visible{background:var(--y);outline:none}
