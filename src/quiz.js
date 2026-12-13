@@ -25,7 +25,10 @@ function pool(){const o=Q.opt;return Q.all.filter(q=>o.ch.has(chOf(q))&&(o.t==='
 function deck(){const o=Q.opt,st=stats();let p=pool();
 if(o.m==='wrong')p=p.filter(q=>st[q.id]&&st[q.id][2]===0);
 if(o.m==='smart'){p=shuffle(p).sort((a,b)=>score(st[a.id])-score(st[b.id]))}else shuffle(p);
-return o.n?p.slice(0,o.n):p}
+p=spread(p);return o.n?p.slice(0,o.n):p}
+/* 同じ用語（u）の問題を1回の出題に重ねない：各用語の1問目を優先度の順に並べ、2問目以降はその後ろに回す。
+   直前に同じ用語の問題を見ると、その記憶で正答率が上がり、成績が実力を表さなくなるため */
+function spread(p){const c=new Map(),R=[];for(const q of p){const k=q.u||q.id,i=c.get(k)||0;c.set(k,i+1);(R[i]||(R[i]=[])).push(q)}return R.flat()}
 /* 進み具合：問題ごとの最後の結果で 習得（正解）／要復習（不正解）／未回答 に分ける */
 function prog(qs,st){let ok=0,ng=0;for(const q of qs){const x=st[q.id];if(!x)continue;if(x[2]===1)ok++;else ng++}return{ok,ng,un:qs.length-ok-ng,n:qs.length}}
 const PS=[['ok','習得','最後に解いたとき正解'],['ng','要復習','最後に解いたとき不正解'],['un','未回答','まだ解いていない']];
@@ -46,7 +49,7 @@ $('#qpch').innerHTML=CH.map(L=>{const qs=Q.all.filter(q=>chOf(q)===L&&okTF(q)),p
 $('#qpnow').innerHTML=progBlock(pool(),st,o.ch.size===CH.length?'選んだ範囲（全章）':'選んだ範囲');
 for(const b of $$('#qpset [data-o]'))b.setAttribute('aria-pressed',String(String(o[b.dataset.o])===b.dataset.v));
 const d=deck(),w=pool().filter(q=>st[q.id]&&st[q.id][2]===0).length;
-$('#qpwrong').textContent=w?`（${w}問）`:'（なし）';
+$('#qpwrong').textContent=w?`（${w}）`:'';
 $('#qpstart').textContent=d.length?`始める（${d.length}問）`:'この条件の問題はない';$('#qpstart').disabled=!d.length}
 qp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.tab){history.replaceState(null,'',b.dataset.tab==='stats'?'#quiz-stats':'#quiz');keep(Q.run,true);Q.run=null;tab(b.dataset.tab);return}
@@ -78,11 +81,11 @@ $('#qpq').innerHTML=TL[q.t]?`<span class="qnt">${TL[q.t]}</span>${md(q.q)}`:r.g?
 $('#qpfb').innerHTML='';$('#qpnext').hidden=true;
 if(q.t==='mc'){r.ord=shuffle([0,1,2,3].slice(0,q.c.length));$('#qpa').innerHTML=`<ol class="qopts">${r.ord.map((k,j)=>`<li><button type="button" class="qopt" data-c="${k}"><span class="k">${'ABCD'[j]}</span><span>${md(q.c[k])}</span></button></li>`).join('')}</ol><button type="button" class="btn qdk" data-c="-1">わからない</button>`}
 else if(TL[q.t])askX(q,r);
-else if(r.g){$('#qpa').innerHTML=`<form id="qpform" class="qfill qnum"><input id="qpin" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="答え（数値）" placeholder="数値を入力">${r.g.u?`<span class="u">${esc(r.g.u)}</span>`:''}<button class="btn" type="submit">提出</button><button class="btn qdk" type="button" id="qpshow">わからない</button></form><p class="qnh" id="qpnh" aria-live="polite"></p>`;
+else if(r.g){$('#qpa').innerHTML=`<form id="qpform" class="qfill qnum"><input id="qpin" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" writingsuggestions="false" aria-label="答え（数値）" placeholder="数値を入力">${r.g.u?`<span class="u">${esc(r.g.u)}</span>`:''}<button class="btn" type="submit">提出</button><button class="btn qdk" type="button" id="qpshow">わからない</button></form><p class="qnh" id="qpnh" aria-live="polite"></p>`;
 $('#qpform').addEventListener('submit',e=>{e.preventDefault();if(r.done)return next();const x=numIn($('#qpin').value);if(x==null){$('#qpnh').textContent='数値で答える（例：0.25、−3、12）。';$('#qpin').focus();return}
  /* 示す正解（指定の桁に四捨五入した値）との差が最後の桁の1単位までなら正解とする（途中で丸めた答えを認めるため）。整数で答える問題は一致だけを正解とする */
  const g=r.g,tol=g.dp?10**-g.dp*(1+1e-9):1e-9;fillDone(Math.abs(x-Number(QGEN.fx(g.n,g.dp)))<=tol)});setTimeout(()=>$('#qpin').focus(),0)}
-else{$('#qpa').innerHTML=`<form id="qpform" class="qfill"><input id="qpin" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="答え" placeholder="答えを入力"><button class="btn" type="submit">提出</button><button class="btn qdk" type="button" id="qpshow">わからない</button></form>`;
+else{$('#qpa').innerHTML=`<form id="qpform" class="qfill"><input id="qpin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" writingsuggestions="false" aria-label="答え" placeholder="答えを入力"><button class="btn" type="submit">提出</button><button class="btn qdk" type="button" id="qpshow">わからない</button></form>`;
 $('#qpform').addEventListener('submit',e=>{e.preventDefault();if(r.done)return next();const v=nz($('#qpin').value);if(!v){$('#qpin').focus();return}fillDone(q.a.some(a=>nz(a)===v))});setTimeout(()=>$('#qpin').focus(),0)}
 math($('#qprun'))}
 function answer(k){const r=Q.run;if(!r||r.done)return;r.pick=k;const q=r.d[r.i];const ok=k===0;
@@ -95,7 +98,7 @@ const TL={multi:'複数選択',order:'並べ替え',match:'組み合わせ'},AB=
 function askX(q,r){let h='';
 if(q.t==='multi'){r.ord=shuffle(q.c.map((_,i)=>i));h=`<p class="qxh">当てはまるものを<b>すべて</b>選ぶ。</p><ol class="qopts qmul">${r.ord.map((k,j)=>`<li><button type="button" class="qopt" data-m="${k}" aria-pressed="false"><span class="k">${AB[j]}</span><span>${md(q.c[k])}</span></button></li>`).join('')}</ol>`}
 else if(q.t==='order'){const n=q.o.length;do r.cur=shuffle([...Array(n).keys()]);while(r.cur.every((k,i)=>k===i));h=`<p class="qxh">↑・↓のボタンで、正しい順に並べ替える。</p><ol class="qord" id="qpord"></ol>`}
-else{r.rt=shuffle(q.m.map((_,i)=>i));h=`<p class="qxh">左の各項目に当てはまるものを、右から1つずつ選ぶ。</p><table class="qmat"><tbody>${q.m.map((p,i)=>`<tr><th>${md(p[0])}</th><td><select data-i="${i}" aria-label="${esc(p[0])}に当てはまるもの"><option value="">選ぶ</option>${r.rt.map(k=>`<option value="${k}">${esc(q.m[k][1])}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`}
+else{r.rt=shuffle([...q.m.map((p,i)=>[String(i),p[1]]),...(q.x||[]).map((t,j)=>['x'+j,t])]);h=`<p class="qxh">左の各項目に当てはまるものを、右から1つずつ選ぶ。${q.x&&q.x.length?'右の選択肢には、どの項目にも当てはまらないものも含まれる。':''}</p><table class="qmat"><tbody>${q.m.map((p,i)=>`<tr><th>${md(p[0])}</th><td><select data-i="${i}" aria-label="${esc(p[0])}に当てはまるもの"><option value="">選ぶ</option>${r.rt.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`}
 $('#qpa').innerHTML=h+`<p class="qnh" id="qpnh" aria-live="polite"></p><div class="qxa"><button type="button" class="btn" id="qpsub">提出</button><button type="button" class="btn qdk" id="qpxdk">わからない</button></div>`;
 if(q.t==='order')ordDraw(q,r)}
 function ordDraw(q,r,focus){const n=r.cur.length;$('#qpord').innerHTML=r.cur.map((k,j)=>`<li><span class="n">${j+1}</span><span class="t">${md(q.o[k])}</span><button type="button" class="qmv" data-mv="-1" data-j="${j}" aria-label="「${esc(q.o[k])}」を上へ"${j?'':' disabled'}>↑</button><button type="button" class="qmv" data-mv="1" data-j="${j}" aria-label="「${esc(q.o[k])}」を下へ"${j<n-1?'':' disabled'}>↓</button></li>`).join('');math($('#qpord'));

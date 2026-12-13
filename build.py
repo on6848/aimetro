@@ -311,8 +311,22 @@ if _badg: print('quiz: unknown figure ids', len(_badg), _badg[:8])
 # 穴埋めの問題文に正解（表記ゆれを含む）が書かれていると、答えが分かってしまう
 _leak=[(q['id'],a) for q in _qz if q.get('t')=='fill' for a in q.get('a',[]) if len(a)>=2 and a.lower() in q['q'].replace('{}','').lower() and a!='ルネット']
 if _leak: print('quiz: fill answer appears in question', len(_leak), _leak[:8])
+# 組み合わせ問題は、どの項目にも当てはまらない選択肢（x）がないと、最後の1組が消去法で決まってしまう
+_nox=[q['id'] for q in _qz if q.get('t')=='match' and len(q.get('x') or [])<2]
+if _nox: print('quiz: match without 2+ decoys (x)', len(_nox), _nox[:8])
 _qorder = {sid:i for i,sid in enumerate(re.findall(r"\['([tl]\d+)','", R('src/data.js')))}
 _qz.sort(key=lambda q:_qorder.get(q['s'],999))
+# 用語キー（u）：1回の出題で同じ用語の問題が重なると、直前に見た問題の記憶で正答率が上がってしまう。
+# 出題側は u が同じ問題を1回の出題に入れない。k（用語）があればそれを、なければ穴埋めの正解か、問題文に含まれる最も長い既知の用語を使う
+import unicodedata as _ud
+_nzk=lambda t:re.sub(r'[\s・･\-‐－―「」『』“”"\'、。,.（）()]','',_ud.normalize('NFKC',str(t)).lower())
+_terms=sorted({_nzk(q['k']) for q in _qz if q.get('k')}|{_nzk(q['a'][0]) for q in _qz if q.get('t')=='fill' and q.get('a')},key=len,reverse=True)
+_terms=[t for t in _terms if len(t)>=2]
+for q in _qz:
+    if q.get('k'): q['u']=_nzk(q['k']); continue
+    if q.get('t')=='fill' and q.get('a'): q['u']=_nzk(q['a'][0]); continue
+    qq=_nzk(q.get('q',''))
+    q['u']=next((t for t in _terms if t in qq),q['id'])
 
 # ---- 用語集：本文の <b class="k">語</b>（読み）：定義。 から定義文を取り出す ----
 def _plain(h): return html.unescape(re.sub(r'<[^>]+>','',h)).strip()

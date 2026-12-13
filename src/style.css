@@ -1146,3 +1146,24 @@ svg.tbimg{height:auto}
 
 /* □の並列の項目が終わり、□なしの地の文に戻るときに少しだけ余白を空ける */
 ul.bl>li:not(.np)+li.np,ul.bl:has(>li:not(.np):last-child)+ul.bl>li.np:first-child{margin-top:8px}
+
+/* クイズの設定画面：等幅の格子に並べ、枠を細くして、選んだものだけを塗る */
+#qpset h2{font-size:13px;margin:18px 0 6px;color:var(--ink);gap:8px;flex-wrap:wrap}
+#qpset h2 small{font-weight:500;font-size:11.5px;color:var(--mute)}
+#qpset .seg{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px;max-width:560px}
+#qpset .seg button{min-height:40px;padding:4px 6px;border:1px solid #bdbdbd;border-radius:8px;font:600 13.5px/1.3 var(--sans);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qpset .seg button[aria-pressed=true]{border-color:var(--ink);background:var(--y);box-shadow:inset 0 0 0 .5px var(--ink)}
+#qpset .seg button:disabled{opacity:.4}
+#qpch{gap:6px}
+#qpset .chip.qch{border:1px solid #bdbdbd;padding:6px 8px 7px}
+#qpset .chip.qch[aria-pressed=true]{border-color:var(--ink)}
+#qpset .qstart{position:sticky;bottom:0;margin:12px 0 0;padding:12px 0 12px;background:linear-gradient(rgba(255,255,255,0),var(--bg) 35%)}
+#qpset .qstart .btn{width:100%;max-width:560px}
+/* クイズの見出し：ボタンを小さくし、狭い画面でも1行に収める */
+.qphd{gap:8px;flex-wrap:nowrap;padding:6px max(3vw,10px)}
+.qphd .btn{min-height:36px;padding:4px 12px;font-size:13px;border-width:1.5px;white-space:nowrap}
+.qphd h1{white-space:nowrap;min-width:0}
+@media(max-width:600px){.qphd h1{font-size:16px}.qphd h1 small{display:none}.qphd .qtabs{gap:4px}}
+/* 章のカード：選んだ章は白地に黒い枠、選んでいない章は薄く表示する */
+#qpset .chip.qch[aria-pressed=true]{background:var(--bg)}
+#qpset .chip.qch[aria-pressed=false]{opacity:.4}
