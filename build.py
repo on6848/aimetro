@@ -78,6 +78,8 @@ body = re.sub(r'<li>([^<>：。、\n]{1,14})：', r'<li><b class="lb">\1</b>：'
 body = body.replace('<aside class="pt2">', '<aside class="pt2"><p class="bh"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg>試験のポイント</p>')
 body = body.replace('<aside class="adv">', '<aside class="adv"><p class="bh"><svg class="ic" aria-hidden="true"><use href="#i-adv"/></svg>発展</p>')
 body = re.sub(r'<li class="advl">', '<li class="advl"><span class="at">発展</span>', body)
+# 丸数字（①など）で始まる項目は、行頭の記号（○・□）を付けず、丸数字を行頭の記号として扱う。
+body = re.sub(r'<li>(\s*[\u2460-\u2473])', r'<li class="lcn">\1', body)
 
 # 短い列見出し（6文字以下）は折り返さない（スマホで1文字ずつ縦に並ぶのを防ぐ）
 body = re.sub(r'<th>([^<]{1,5})</th>', r'<th class="nw">\1</th>', body)

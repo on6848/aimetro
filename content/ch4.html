@@ -212,7 +212,7 @@
   <h4><span class="on">4</span>CPU・GPU・TPUの特徴</h4>
   <h5 class="sub">ディープラーニングを支える計算機</h5>
   <ul class="bl">
-   <li>CPU・GPU・TPUは、<b>コアの数と得意な処理</b>が異なる演算装置である。CPUは少数の高性能なコアで複雑な処理を順に実行し、GPUは多数の単純なコアで同じ演算を並列に実行する。TPUは、Google社が開発した行列演算に特化した専用回路である。各装置の位置づけと用途を次の表に比べる。</li>
+   <li>CPU・GPU・TPUは、<b>コアの数と得意な処理</b>が異なる演算装置である。CPUは少数の高性能なコアで複雑な処理を順に実行し、GPUは多数の単純なコアで同じ演算を並列に実行する。TPUは、Google社が開発した行列演算に特化した専用回路である。各装置の位置づけと用途を次の表で比べる。</li>
   </ul>
   <figure class="tb" data-fid="fd11af6"><p class="cap top"><b></b>CPU・GPU・TPUの比較</p><div class="scroll"><table class="stack"><thead><tr><th>装置</th><th>位置づけ</th><th>構成と処理</th><th>主な用途</th></tr></thead><tbody>
   <tr><td data-l="装置"><b class="k">CPU</b></td><td data-l="位置づけ">Central Processing Unit（中央演算処理装置）の略。コンピュータ全体の処理を担う汎用の演算装置</td><td data-l="構成と処理">少数の高性能なコアをもち、条件分岐を含む複雑な処理を順番に高速に実行する。</td><td data-l="主な用途">OSの制御、データの前処理など、多様な処理に向く。</td></tr>
@@ -1007,7 +1007,7 @@
     <ul>
      <li>学習の初期はパラメータが大きく変化するため、最初から大きな学習率を使うと学習が不安定になることがある。ウォームアップはこの不安定さを抑える<cite data-ref="goyal2017accurate"></cite>。</li>
      <li>例：ゴヤルらは、学習率を5エポックかけて一定量ずつ上げる方法（gradual warmup）を用いた<cite data-ref="goyal2017accurate"></cite>。Transformerの原論文では、最初の4,000ステップで学習率を直線的に上げ、その後はステップ数の平方根に反比例して下げた<cite data-ref="vaswani2017attention"></cite>。</li>
-     <li>ウォームアップは、その後の減衰（ステップ減衰、コサイン減衰など）と組み合わせて使う。ステップ減衰・コサイン減衰・ウォームアップの学習率の変化を次の図に比べる。</li>
+     <li>ウォームアップは、その後の減衰（ステップ減衰、コサイン減衰など）と組み合わせて使う。ステップ減衰・コサイン減衰・ウォームアップの学習率の変化を次の図で比べる。</li>
     </ul>
    </li>
   </ul>
