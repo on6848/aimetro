@@ -53,7 +53,17 @@ const CSS=`.vz-s{display:flex;flex-direction:column;gap:6px;height:100%;box-sizi
 .vz-s .c-1.ex{fill:#fff3b0}.vz-s .c-5.ex{fill:#e3d9a0}
 .vz-s .c-1.fr,.vz-s .c-5.fr{stroke-dasharray:3 2}
 .vz-s .c-1.pa,.vz-s .c-5.pa{fill:#ffd23f;stroke-width:2.6}
-.vz-s .c-1.now,.vz-s .c-5.now{stroke-width:3}`;
+.vz-s .c-1.now,.vz-s .c-5.now{stroke-width:3}
+.vz-s .vz-pl{align-items:center;gap:6px;background:#f6f5f1;border-radius:9px;padding:4px 8px}
+.vz-s .vz-pl button{flex:none;width:32px;height:30px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:15px}
+.vz-s .vz-pl button.pp{width:42px;background:#161616;color:#fff;border-color:#161616}
+.vz-s .vz-pl button.pp[aria-pressed="true"]{background:#161616}
+.vz-s .vz-pl button:disabled{background:transparent}
+.tx figure.il .vz-s .vz-pl svg,.vz-s .vz-pl svg{width:14px;height:14px;max-width:none;margin:0;fill:currentColor}
+.vz-s .vz-pl svg[hidden]{display:none}
+.vz-s .vz-pg{flex:1 1 auto;height:6px;border-radius:3px;background:#dcdad4;position:relative;overflow:hidden;margin-left:4px}
+.vz-s .vz-pg i{position:absolute;left:0;top:0;bottom:0;width:0;background:#161616}
+.vz-s .vz-pn{flex:none;font-size:11px;color:#5d5d5d;min-width:4.5em;text-align:right}`;
 function el(n,a,p){const e=document.createElementNS('http://www.w3.org/2000/svg',n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
 function h(tag,cls,p,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.appendChild(document.createTextNode(txt));if(p)p.appendChild(e);return e}
 function init(root){if(root.dataset.vzOk)return;root.dataset.vzOk='1';
@@ -61,9 +71,12 @@ function init(root){if(root.dataset.vzOk)return;root.dataset.vzOk='1';
  const box=h('div','vz-s',null);
  const r1=h('div','vz-row',box),r2=h('div','vz-row',box);
  const ab=ALGS.map(([k,n])=>{const b=h('button',null,r1,n);b.type='button';b.dataset.a=k;b.setAttribute('aria-pressed','false');return b});
- const bStep=h('button',null,r2,'1手進む'),bPlay=h('button',null,r2,'自動再生'),bEnd=h('button',null,r2,'最後まで'),bReset=h('button',null,r2,'最初から');
- for(const b of [bStep,bPlay,bEnd,bReset])b.type='button';
- const playTx=bPlay.firstChild;
+ r2.classList.add('vz-pl');
+ const IC={reset:'M2 2h2.2v12H2zM15 2v12L5.5 8z',play:'M4 1.5l10.5 6.5L4 14.5z',pause:'M3 2h3.6v12H3zM9.4 2H13v12H9.4z',step:'M2 2l8.5 6L2 14zM11.6 2h2.4v12h-2.4z',end:'M1 2.5l6.2 5.5L1 13.5zM7.4 2.5l6.2 5.5-6.2 5.5zM13.8 2.5H16v11h-2.2z'};
+ function ib(lab,d,cls){const b=h('button',cls,r2);b.type='button';b.setAttribute('aria-label',lab);b.title=lab;for(const x of d){const v=el('svg',{viewBox:'0 0 16 16','aria-hidden':'true'},b);el('path',{d:IC[x]},v)}return b}
+ const bReset=ib('最初から',['reset']),bPlay=ib('自動再生',['play','pause'],'pp'),bStep=ib('1手進む',['step']),bEnd=ib('最後まで',['end']);
+ const [icPlay,icPause]=bPlay.querySelectorAll('svg');icPause.setAttribute('hidden','');
+ const pg=h('div','vz-pg',r2),pgi=h('i',null,pg);const pn=h('span','vz-pn',r2,'0 / 0');const pnTx=pn.firstChild;
  const cv=h('div','vz-cv',box);const CS=40,W=C*CS,HH=R*CS;
  const svg=el('svg',{viewBox:`-2 -2 ${W+4} ${HH+4}`,role:'img','aria-label':'10列6行の格子迷路。黒は壁、灰色はコスト5のマス、白はコスト1のマス。左の列の中央にスタートS、右の列の中央にゴールGがある。中央の行を直進すると灰色のマスを4つ通る'},cv);
  const cells=[],nums=[];
@@ -86,7 +99,9 @@ function init(root){if(root.dataset.vzOk)return;root.dataset.vzOk='1';
   sv[0].data=String(k);sv[1].data=done?String(R0.path.length-1):'–';sv[2].data=done?String(R0.cost):'–';sv[3].data=String(fr.size);
   const nm=ALGS.find(a=>a[0]===alg);ruleTx.data=nm[2]+(done?'　ゴールを取り出したので終了。':'　ゴールを取り出した時点で終了する。');
   const fo=document.activeElement;bStep.disabled=bEnd.disabled=done;if(done&&(fo===bStep||fo===bEnd))bReset.focus({preventScroll:true});for(const b of ab)b.setAttribute('aria-pressed',String(b.dataset.a===alg));
-  playTx.data=timer?'停止':'自動再生';bPlay.setAttribute('aria-pressed',String(!!timer))}
+  if(timer){icPlay.setAttribute('hidden','');icPause.removeAttribute('hidden')}else{icPause.setAttribute('hidden','');icPlay.removeAttribute('hidden')}
+  const lb=timer?'停止':'自動再生';bPlay.setAttribute('aria-label',lb);bPlay.title=lb;bPlay.setAttribute('aria-pressed',String(!!timer));
+  pgi.style.width=(100*Math.min(k,n)/n).toFixed(1)+'%';const pt=k+' / '+n;if(pnTx.data!==pt)pnTx.data=pt}
  function stop(){if(timer){clearInterval(timer);timer=null}}
  function step(){if(k<RES[alg].order.length)k++;if(k>=RES[alg].order.length)stop();draw()}
  r1.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;stop();alg=b.dataset.a;k=0;draw()});

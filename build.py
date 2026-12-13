@@ -46,7 +46,7 @@ def _one(body):
                 own=re.sub(r'<[^>]+>','',body[e:min(nxt)]).strip()
                 if not re.match(r'[^。：]{1,80}：',own) and body[a:e]=='<li>':
                     rep.append((a,e,'<li class="np">'))
-        elif len(lis)==1:
+        elif len(lis)==1 and not body[:m.start()].rstrip().endswith('<li class="np">'):
             c=' '.join(cls+['one'])
             rep.append((m.start(),m.end(),f'<ul class="{c}"'))
     for a,e,t in sorted(rep,reverse=True): body=body[:a]+t+body[e:]
