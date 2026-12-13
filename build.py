@@ -54,6 +54,13 @@ def _one(body):
     return body
 body = _one(body)
 
+# 動く図（SVG に SMIL のアニメーションを含む図）：キャプションの後に「動く図」の印を付け、静止画と見分けられるようにする
+def _animfig(m):
+    f=m.group(0)
+    if '<animate' not in f or 'class="anb"' in f: return f
+    return re.sub(r'(<p class="cap">.*?)(</p>\s*</figure>)$', r'\1<span class="anb"><svg class="ic" aria-hidden="true"><use href="#i-anim"/></svg>動く図</span>\2', f, flags=re.S)
+body = re.sub(r'<figure class="il"[^>]*>.*?</figure>', _animfig, body, flags=re.S)
+
 # 見出しのアイコン
 body = re.sub(r'<section class="ob" data-ic="([\w-]+)">(\s*)<h4><span class="on">(\d+)</span>',
               lambda m: f'<section class="ob">{m.group(2)}<h4><span class="on">{m.group(3)}</span><svg class="ic" aria-hidden="true"><use href="#i-{m.group(1)}"/></svg>', body)
