@@ -308,6 +308,9 @@ for q in _qz:
     if g: q['g'] = g
     else: q.pop('g', None)
 if _badg: print('quiz: unknown figure ids', len(_badg), _badg[:8])
+# 穴埋めの問題文に正解（表記ゆれを含む）が書かれていると、答えが分かってしまう
+_leak=[(q['id'],a) for q in _qz if q.get('t')=='fill' for a in q.get('a',[]) if len(a)>=2 and a.lower() in q['q'].replace('{}','').lower() and a!='ルネット']
+if _leak: print('quiz: fill answer appears in question', len(_leak), _leak[:8])
 _qorder = {sid:i for i,sid in enumerate(re.findall(r"\['([tl]\d+)','", R('src/data.js')))}
 _qz.sort(key=lambda q:_qorder.get(q['s'],999))
 
