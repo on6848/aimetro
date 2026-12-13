@@ -11,7 +11,7 @@
  "nair2010rectified": "V. Nair and G. E. Hinton, “Rectified linear units improve restricted Boltzmann machines,” in Proc. ICML, 2010, pp. 807–814.",
  "maas2013rectifier": "A. L. Maas, A. Y. Hannun, and A. Y. Ng, “Rectifier nonlinearities improve neural network acoustic models,” in Proc. ICML, 2013.",
  "glorot2010understanding": "X. Glorot and Y. Bengio, “Understanding the difficulty of training deep feedforward neural networks,” in Proc. AISTATS, JMLR W&CP vol. 9, 2010, pp. 249–256.",
- "he2015delving": "K. He, X. Zhang, S. Ren, and J. Sun, “Delving deep into rectifiers: Surpassing human-level performance on ImageNet classification,” in Proc. ICCV, 2015, pp. 1026–1034. [Online]. Available: https://arxiv.org/abs/1502.01852",
+ "he2015delving": "K. He, X. Zhang, S. Ren, and J. Sun, “Delving deep into rectifiers: Surpassing human-level performance on ImageNet classification,” in Proc. ICCV, 2015, pp. 1026–1034, doi: 10.1109/ICCV.2015.123. [Online]. Available: https://arxiv.org/abs/1502.01852",
  "hendrycks2016gaussian": "D. Hendrycks and K. Gimpel, “Gaussian error linear units (GELUs),” arXiv preprint, 2016. [Online]. Available: https://arxiv.org/abs/1606.08415",
  "rumelhart1986learning": "D. E. Rumelhart, G. E. Hinton, and R. J. Williams, “Learning representations by back-propagating errors,” Nature, vol. 323, pp. 533–536, 1986, doi: 10.1038/323533a0.",
  "goodfellow2016deep": "I. Goodfellow, Y. Bengio, and A. Courville, Deep Learning. Cambridge, MA, USA: MIT Press, 2016. [Online]. Available: https://www.deeplearningbook.org/",
@@ -22,7 +22,7 @@
  "lin2017focal": "T.-Y. Lin, P. Goyal, R. Girshick, K. He, and P. Dollár, “Focal loss for dense object detection,” in Proc. ICCV, 2017, pp. 2980–2988. [Online]. Available: https://arxiv.org/abs/1708.02002",
  "tibshirani1996regression": "R. Tibshirani, “Regression shrinkage and selection via the lasso,” Journal of the Royal Statistical Society: Series B, vol. 58, no. 1, pp. 267–288, 1996.",
  "hoerl1970ridge": "A. E. Hoerl and R. W. Kennard, “Ridge regression: Biased estimation for nonorthogonal problems,” Technometrics, vol. 12, no. 1, pp. 55–67, 1970.",
- "zou2005regularization": "H. Zou and T. Hastie, “Regularization and variable selection via the elastic net,” Journal of the Royal Statistical Society: Series B, vol. 67, no. 2, pp. 301–320, 2005.",
+ "zou2005regularization": "H. Zou and T. Hastie, “Regularization and variable selection via the elastic net,” Journal of the Royal Statistical Society: Series B, vol. 67, no. 2, pp. 301–320, 2005, doi: 10.1111/j.1467-9868.2005.00503.x.",
  "srivastava2014dropout": "N. Srivastava, G. Hinton, A. Krizhevsky, I. Sutskever, and R. Salakhutdinov, “Dropout: A simple way to prevent neural networks from overfitting,” Journal of Machine Learning Research, vol. 15, pp. 1929–1958, 2014.",
  "natarajan1995sparse": "B. K. Natarajan, “Sparse approximate solutions to linear systems,” SIAM Journal on Computing, vol. 24, no. 2, pp. 227–234, 1995, doi: 10.1137/S0097539792240406.",
  "louizos2018learning": "C. Louizos, M. Welling, and D. P. Kingma, “Learning sparse neural networks through L0 regularization,” in Proc. ICLR, 2018. [Online]. Available: https://arxiv.org/abs/1712.01312",
@@ -48,5 +48,10 @@
  "wolpert1997no": "D. H. Wolpert and W. G. Macready, “No free lunch theorems for optimization,” IEEE Transactions on Evolutionary Computation, vol. 1, no. 1, pp. 67–82, 1997, doi: 10.1109/4235.585893.",
  "belkin2019reconciling": "M. Belkin, D. Hsu, S. Ma, and S. Mandal, “Reconciling modern machine-learning practice and the classical bias–variance trade-off,” Proceedings of the National Academy of Sciences, vol. 116, no. 32, pp. 15849–15854, 2019, doi: 10.1073/pnas.1903070116.",
  "nakkiran2019deep": "P. Nakkiran, G. Kaplun, Y. Bansal, T. Yang, B. Barak, and I. Sutskever, “Deep double descent: Where bigger models and more data hurt,” arXiv preprint, 2019 (ICLR 2020). [Online]. Available: https://arxiv.org/abs/1912.02292",
- "schmidhuber2015deep": "J. Schmidhuber, “Deep learning in neural networks: An overview,” Neural Networks, vol. 61, pp. 85–117, 2015, doi: 10.1016/j.neunet.2014.09.003."
+ "schmidhuber2015deep": "J. Schmidhuber, “Deep learning in neural networks: An overview,” Neural Networks, vol. 61, pp. 85–117, 2015, doi: 10.1016/j.neunet.2014.09.003.",
+ "zeiler2014visualizing": "M. D. Zeiler and R. Fergus, “Visualizing and understanding convolutional networks,” in Computer Vision – ECCV 2014 (Lecture Notes in Computer Science), 2014, pp. 818–833, doi: 10.1007/978-3-319-10590-1_53.",
+ "sun2017revisiting": "C. Sun, A. Shrivastava, S. Singh, and A. Gupta, “Revisiting unreasonable effectiveness of data in deep learning era,” in Proc. IEEE International Conference on Computer Vision (ICCV), 2017, pp. 843–852, doi: 10.1109/ICCV.2017.97.",
+ "frenay2014classification": "B. Frénay and M. Verleysen, “Classification in the presence of label noise: A survey,” IEEE Transactions on Neural Networks and Learning Systems, vol. 25, no. 5, pp. 845–869, 2014, doi: 10.1109/TNNLS.2013.2292894.",
+ "grinsztajn2022why": "L. Grinsztajn, E. Oyallon, and G. Varoquaux, “Why do tree-based models still outperform deep learning on tabular data?,” 2022. [Online]. Available: https://arxiv.org/abs/2207.08815",
+ "loshchilov2019decoupled": "I. Loshchilov and F. Hutter, “Decoupled weight decay regularization,” in Proc. ICLR, 2019. [Online]. Available: https://arxiv.org/abs/1711.05101"
 }
