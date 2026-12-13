@@ -346,14 +346,14 @@
 <div class="qpw">
 <div id="qpplay">
 <div id="qpset">
-<p class="sub" id="qpmsg">G検定と同じ4択問題と、用語を書き込む記入問題がある。範囲と形式を選んで始める。</p>
+<p class="sub" id="qpmsg">範囲と形式を選んで始める。</p>
 <div id="qpnow"></div>
 <h2>範囲<button type="button" class="lnk" id="qpall">全章／第1章だけ</button></h2><div class="chips" id="qpch"></div>
-<h2>形式</h2><div class="seg"><button type="button" data-o="t" data-v="all">すべて</button><button type="button" data-o="t" data-v="mc">4択</button><button type="button" data-o="t" data-v="fill">記入</button><button type="button" data-o="t" data-v="num">計算</button><button type="button" data-o="t" data-v="multi">複数選択</button><button type="button" data-o="t" data-v="order">並べ替え</button><button type="button" data-o="t" data-v="match">組み合わせ</button></div>
-<h2>頻出度</h2><div class="seg"><button type="button" data-o="f" data-v="all">すべて</button><button type="button" data-o="f" data-v="AB">A・Bだけ</button><button type="button" data-o="f" data-v="A">Aだけ（ほぼ毎回出る）</button></div>
-<h2>出し方</h2><div class="seg"><button type="button" data-o="m" data-v="smart">まだ解いていない問題と苦手な問題から</button><button type="button" data-o="m" data-v="rand">ランダム</button><button type="button" data-o="m" data-v="wrong">前回間違えた問題だけ<span id="qpwrong"></span></button></div>
-<h2>問題数</h2><div class="seg"><button type="button" data-o="n" data-v="10">10問</button><button type="button" data-o="n" data-v="20">20問</button><button type="button" data-o="n" data-v="50">50問</button><button type="button" data-o="n" data-v="0">すべて</button></div>
-<p><button type="button" class="btn big" id="qpstart">始める</button></p>
+<h2>形式</h2><div class="seg" style="--n:4"><button type="button" data-o="t" data-v="all">すべて</button><button type="button" data-o="t" data-v="mc">4択</button><button type="button" data-o="t" data-v="fill">記入</button><button type="button" data-o="t" data-v="num">計算</button><button type="button" data-o="t" data-v="multi">複数選択</button><button type="button" data-o="t" data-v="order">並べ替え</button><button type="button" data-o="t" data-v="match">組み合わせ</button></div>
+<h2>頻出度<small>A：ほぼ毎回出る</small></h2><div class="seg" style="--n:3"><button type="button" data-o="f" data-v="all">すべて</button><button type="button" data-o="f" data-v="AB">A・B</button><button type="button" data-o="f" data-v="A">A</button></div>
+<h2>出し方<small>おすすめ：未回答と苦手な問題を先に出す</small></h2><div class="seg" style="--n:3"><button type="button" data-o="m" data-v="smart">おすすめ</button><button type="button" data-o="m" data-v="rand">ランダム</button><button type="button" data-o="m" data-v="wrong">間違えた問題<span id="qpwrong"></span></button></div>
+<h2>問題数</h2><div class="seg" style="--n:4"><button type="button" data-o="n" data-v="10">10問</button><button type="button" data-o="n" data-v="20">20問</button><button type="button" data-o="n" data-v="50">50問</button><button type="button" data-o="n" data-v="0">すべて</button></div>
+<p class="qstart"><button type="button" class="btn big" id="qpstart">始める</button></p>
 </div>
 <div id="qprun" hidden>
 <div class="qptop"><span class="num" id="qpprog"></span><span class="qpbar"><i id="qpbar"></i></span><button type="button" class="lnk" id="qpquit">中断</button></div>
