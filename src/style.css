@@ -1172,3 +1172,6 @@ ul.bl>li:not(.np)+li.np,ul.bl:has(>li:not(.np):last-child)+ul.bl>li.np:first-chi
 /* 表の列のまとまりを分ける縦線（class="vl" のセルの左）。縦に積んで表示する幅では引かない */
 @media(min-width:601px){.tx figure.tb :is(th,td).vl{border-left:1.5px solid var(--ink)}}
 html.paged .tx figure.tb :is(th,td).vl{border-left:1.5px solid var(--ink)}
+/* 節全体が発展の内容であるとき、見出しに「発展」の印を付け、項目ごとの印は付けない */
+h5.advh::before{content:"発展";display:inline-block;font:700 11px/1.5 var(--sans);background:var(--ink);color:#fff;border-radius:4px;padding:0 6px;margin-right:8px;vertical-align:2px}
+html.paged #chapters h5.advh::before{font-size:9.5px}

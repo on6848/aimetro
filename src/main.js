@@ -887,7 +887,7 @@ if($('#lines')){let h='',last='';for(const [L,def] of Object.entries(LINES)){if(
 $('#xfer tbody').innerHTML=SHARED.map(([n,e])=>`<tr><td><b>${esc(e.label)}</b></td><td><div class="chips">${e.secs.map(sChip).join('')}</div></td><td>${esc(NOTE[n]||'同じ用語が複数の節にある。節ごとの文脈で確かめる。')}</td></tr>`).join('');
 $('#concept tbody').innerHTML=CONCEPT.map(([t,ss,d])=>`<tr><td><b>${esc(t)}</b></td><td><div class="chips">${ss.map(sChip).join('')}</div></td><td>${esc(d)}</td></tr>`).join('')}
 buildBook();linkRefs();document.querySelectorAll('a.xs').forEach(a=>{const id=a.dataset.go;if(SECN[id]){a.textContent=SECN[id]+'節';a.title=SM[id].t}});drawMetro();
-$('#stat').innerHTML=`<b>10</b>章・<b>${S.length}</b>節・図<b>${$$('#chapters figure').length}</b>点・発展<b>${$$('#chapters .adv,#chapters .advl').length}</b>項・年表<b>${TLINE.length}</b>件`;
+$('#stat').innerHTML=`<b>10</b>章・<b>${S.length}</b>節・図<b>${$$('#chapters figure').length}</b>点・発展<b>${$$('#chapters .adv,#chapters .advl,#chapters h5.advh').length}</b>項・年表<b>${TLINE.length}</b>件`;
 calc();drawN();renderTerms();quiz();
 const vpref=store.get('view','');
 applyStudy();
