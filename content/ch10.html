@@ -272,7 +272,7 @@
 </svg><p class="cap"><b></b>カメラ画像利活用ガイドブックの7つの段階</p></figure>
   <ul class="bl">
    <li><b>特徴量データ</b>：画像から骨格、輪郭、目・鼻・口の位置関係などの特徴を抽出し、数値化したデータである。このうち、特定の個人を識別できる特徴量データは、個人識別符号にあたり、個人情報となる。<cite data-ref="gl-camera-v3"></cite></li>
-   <li>ガイドブックは、店舗での属性の推定、行動履歴の生成、リピート分析、屋外での人物形状の計測の4つの適用ケースを示す。なお、<b>特徴量データを長く保持</b>して来店履歴と結び付けるケースほど、配慮事項が多くなる。
+   <li>ガイドブックは、店舗での属性の推定、行動履歴の生成、リピート分析、屋外での人物形状の計測の4つの適用ケースを示す。<b>特徴量データを長く保持</b>して来店履歴と結び付けるケースほど、配慮事項が多くなる。
     <ul>
      <li>店舗での属性の推定では、推定に使った画像と特徴量データを速やかに破棄し、推定結果を統計として利用する。また、撮影中であることも店頭に掲示する。</li>
     </ul>
@@ -389,7 +389,7 @@
  <section class="ob" data-ic="target">
   <h4><span class="on">4</span>公平性に対処するための検討事項</h4>
   <ul class="bl">
-   <li><b class="k">センシティブ属性</b>：人種、性別、年齢、宗教、障害など、それを理由に差別してはならない属性である。保護属性とも呼ぶ。なお、どの属性をセンシティブ属性とするかは、用途、法令、社会の状況によって決める。</li>
+   <li><b class="k">センシティブ属性</b>：人種、性別、年齢、宗教、障害など、それを理由に差別してはならない属性である。保護属性とも呼ぶ。ただし、どの属性をセンシティブ属性とするかは、用途、法令、社会の状況によって決める。</li>
    <li><b class="k">代理変数</b>：センシティブ属性と強く相関し、その代わりの働きをする変数である。例えば、居住地域と人種の相関がある場合の郵便番号がこれに当たる。
     <ul>
      <li>センシティブ属性を入力から除いても、<b>代理変数</b>を通じて偏りが残る。このため、除外に加えて、結果を<b>グループ別に評価</b>する必要がある。</li>
@@ -520,7 +520,7 @@
   <h4><span class="on">2</span>セキュリティ上の攻撃</h4>
   <ul class="bl">
    <li>AIは従来のシステムへの攻撃に加えて、<b>学習データとモデル</b>を狙う特有の攻撃を受ける。</li>
-   <li><b class="k">Adversarial Attack（Adversarial Examples）</b>：入力に、人には知覚しにくい小さな摂動（ノイズ）を加えて、モデルに誤った判定をさせる攻撃である。なお、摂動を加えた入力をAdversarial Example（敵対的サンプル）と呼ぶ。
+   <li><b class="k">Adversarial Attack（Adversarial Examples）</b>：入力に、人には知覚しにくい小さな摂動（ノイズ）を加えて、モデルに誤った判定をさせる攻撃である。摂動を加えた入力をAdversarial Example（敵対的サンプル）と呼ぶ。
     <ul>
      <li>例：道路標識に<b>シール</b>を貼り、自動運転の標識認識を誤らせる。</li>
     </ul>
@@ -551,7 +551,7 @@
   </ul></aside>
   <aside class="adv"><ul>
    <li>Goodfellowらは、損失関数の入力に関する勾配の符号を使って摂動を作るFGSM（Fast Gradient Sign Method）を提案した。\( x' = x + \epsilon \, \mathrm{sign}(\nabla_x J(\theta, x, y)) \) と書く。例えば、GoogLeNetで57.7%の確信度でパンダと判定した画像に \( \epsilon = 0.007 \) の摂動を加えると、99.3%の確信度でテナガザルと判定した。<cite data-ref="goodfellow2015explaining"></cite></li>
-   <li>同論文は、「Adversarial Exampleが生じる主な原因は、高次元の入力に対するモデルの線形的な振る舞いにある」と論じた。なお、それ以前は、「非線形性の強さが原因である」と考えられていた。<cite data-ref="goodfellow2015explaining"></cite></li>
+   <li>同論文は、「Adversarial Exampleが生じる主な原因は、高次元の入力に対するモデルの線形的な振る舞いにある」と論じた。一方で、それ以前は、「非線形性の強さが原因である」と考えられていた。<cite data-ref="goodfellow2015explaining"></cite></li>
    <li>Tramèrらは2016年に、機械学習サービスの予測APIへの問い合わせから、モデルをほぼ同じ精度で複製できることを示した（モデル窃取）。<cite data-ref="tramer2016stealing"></cite></li>
    <li>Shokriらは2017年に、モデルの出力からある記録が学習データに含まれていたかを推定するメンバーシップ推論攻撃を示した。<cite data-ref="shokri2017membership"></cite></li>
    <li>Guらは2017年に、トリガーとなる小さな模様に反応するバックドアを埋め込んだモデル（BadNets）を示し、「外部から入手したモデルには危険がある」と指摘した。<cite data-ref="gu2017badnets"></cite></li>
@@ -695,7 +695,7 @@
    <li>対策は1つで完結しない。したがって、技術・制度・利用者のリテラシーを組み合わせる、という趣旨の選択肢が正答になりやすい。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>C2PA</b>（Coalition for Content Provenance and Authenticity）は、コンテンツの来歴を記録する技術標準を作る団体である。2021年2月にAdobe、Arm、BBC、Intel、Microsoft、Truepicが設立した。なお、その標準に基づく来歴情報はContent Credentialsと呼ばれる。<cite data-ref="c2pa2021founding"></cite></li>
+   <li><b>C2PA</b>（Coalition for Content Provenance and Authenticity）は、コンテンツの来歴を記録する技術標準を作る団体である。2021年2月にAdobe、Arm、BBC、Intel、Microsoft、Truepicが設立した。また、その標準に基づく来歴情報はContent Credentialsと呼ばれる。<cite data-ref="c2pa2021founding"></cite></li>
    <li>EU AI法は、生成AIの提供者に、出力がAIによる生成・改変であることを機械で読み取れる形で示す義務を課す。また、ディープフェイクを公開する利用者（導入者）には、AIによる生成・改変であることを開示する義務を課す（第50条）。<cite data-ref="law-euaiact"></cite></li>
   </ul></aside>
  </section>
@@ -1029,7 +1029,7 @@
    <li>FreyとOsborneは2013年に、米国の702の職業についてコンピュータ化される確率を推定し、「米国の雇用の約47%が高いリスクにある」とした。<cite data-ref="frey2013future"></cite></li>
    <li>Arntzらは2016年に、職業をタスク単位で分析し直し、「OECD加盟21か国で自動化される可能性の高い仕事は平均9%である」とした。つまり、職業単位の推計が影響を大きく見積もることを示した結果である。<cite data-ref="arntz2016risk"></cite></li>
    <li>Eloundouらは2023年3月の論文初版で、大規模言語モデルの影響を推計し、「米国の労働者の約80%はタスクの少なくとも10%が、約19%はタスクの少なくとも50%が影響を受けうる」とした。この推計での「影響を受ける」は、大規模言語モデルを使うとタスクの所要時間が少なくとも50%短くなることを指す。<cite data-ref="eloundou2023gpts"></cite></li>
-   <li>リクルートワークス研究所は2023年に、「日本の労働供給が2022年の約6,587万人から2040年に約5,767万人に減り、2040年に1,100万人を超える労働供給の不足が生じる」と推計した。なお、対策をとらない場合の試算である。<cite data-ref="recruitworks2023mirai"></cite></li>
+   <li>リクルートワークス研究所は2023年に、「日本の労働供給が2022年の約6,587万人から2040年に約5,767万人に減り、2040年に1,100万人を超える労働供給の不足が生じる」と推計した。ただし、対策をとらない場合の試算である。<cite data-ref="recruitworks2023mirai"></cite></li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="FreyとOsborne"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>カール・ベネディクト・フレイ（Carl Benedikt Frey）：スウェーデン出身の経済学者で、英国オックスフォード大学で技術と雇用の関係を研究している。2013年にオズボーンと論文「The Future of Employment」を発表した。</li>
@@ -1207,7 +1207,7 @@
     </ul>
    </li>
    <li><b class="k">ダイバーシティ</b>：性別、年齢、国籍、専門分野などが異なる人が組織に参加することである。AIの開発や審査の体制が多様であると、特定の集団への影響や偏りを見落としにくい。</li>
-   <li><b class="k">AIに対する監査</b>：AIの開発と運用が、方針・手続・法令に沿っているか、AIが意図どおりに動いているかを、開発部門から独立した立場で確認することである。なお、内部監査と、外部の第三者による監査がある。</li>
+   <li><b class="k">AIに対する監査</b>：AIの開発と運用が、方針・手続・法令に沿っているか、AIが意図どおりに動いているかを、開発部門から独立した立場で確認することである。内部監査と、外部の第三者による監査がある。</li>
   </ul>
   <figure class="il" data-fid="faef390"><svg viewBox="0 0 540 212" role="img" aria-label="経営層の下にAI倫理委員会を置き、社外有識者や多様な人材が参加し、開発・事業部門を審査し、AI監査が独立して確認する組織体制の図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
 <rect x="200" y="21" width="150" height="40" rx="8" fill="url(#dt)" stroke="none"/><rect x="195" y="16" width="150" height="40" rx="8" fill="#fff"/><text x="270" y="40.68" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">経営層</text><path d="M270 56 L270 80"/><path d="M265.1 73.0 L270 80 L274.9 73.0"/><rect x="175" y="89" width="200" height="44" rx="8" fill="url(#dt)" stroke="none"/><rect x="170" y="84" width="200" height="44" rx="8" fill="#ffd23f"/><text x="270" y="110.68" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">AI倫理委員会</text><rect x="25" y="89" width="120" height="44" rx="8" fill="url(#dt)" stroke="none"/><rect x="20" y="84" width="120" height="44" rx="8" fill="#fff"/><text x="80" y="102.52" text-anchor="middle" font-size="12" fill="#161616" stroke="none">社外有識者</text><text x="80" y="118.12" text-anchor="middle" font-size="12" fill="#161616" stroke="none">多様な人材</text><path d="M140 106 H170"/><path d="M270 128 L270 152"/><path d="M265.1 145.0 L270 152 L274.9 145.0"/><rect x="175" y="161" width="200" height="40" rx="8" fill="url(#dt)" stroke="none"/><rect x="170" y="156" width="200" height="40" rx="8" fill="#fff"/><text x="270" y="180.68" text-anchor="middle" font-size="13" fill="#161616" stroke="none">開発・事業部門</text><rect x="415" y="89" width="110" height="44" rx="8" fill="url(#dt)" stroke="none"/><rect x="410" y="84" width="110" height="44" rx="8" fill="#fff"/><text x="465" y="110.68" text-anchor="middle" font-size="13" fill="#161616" stroke="none">AI監査</text><path d="M410 106 L372 106" stroke-dasharray="6 5"/><path d="M379.0 101.1 L372 106 L379.0 110.9"/><path d="M465 128 L372 172" stroke-dasharray="6 5"/><path d="M376.2 164.6 L372 172 L380.4 173.4"/><text x="456" y="72" text-anchor="middle" font-size="11.5" fill="#5d5d5d" stroke="none">独立した確認</text>
