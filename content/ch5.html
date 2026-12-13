@@ -37,7 +37,7 @@
    <li>全結合層が複数ある場合は、層ごとに \( n \times m + m \) を計算して合計する。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>VGG16（Simonyan と Zisserman が2014年に発表した16層のCNN）では、最後の畳み込みブロックの出力 7×7×512＝25,088 次元を4,096ユニットの全結合層に入れる。このとき、この1層のパラメータ数は \( 25{,}088 \times 4{,}096 + 4{,}096 = 102{,}764{,}544 \) 個と計算できる。さらに、全結合層3つ（25,088→4,096→4,096→1,000）の合計は約1億2,364万個であり、論文に記載された全体のパラメータ数1億3,800万個（構成D）の約9割を全結合層が占める。<cite data-ref="simonyan2015very"></cite></li>
+   <li>VGG16（Simonyan と Zisserman が2014年に発表した16層のCNN）では、最後の畳み込みブロックの出力 7×7×512＝25,088 次元を4,096ユニットの全結合層に入れる。このとき、この1層のパラメータ数は \( 25{,}088 \times 4{,}096 + 4{,}096 = 102{,}764{,}544 \) 個と計算できる。さらに、全結合層3つ（25,088→4,096→4,096→1,000）の合計は約1億2,364万個であり、論文に記載された全体のパラメータ数1億3,800万個（構成D）の約9割を全結合層が占める<cite data-ref="simonyan2015very"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Simonyan と Zisserman"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>カレン・シモニャン（Karen Simonyan）：オックスフォード大学の研究グループ VGG（Visual Geometry Group）で画像認識を研究した研究者。のちに DeepMind に移った。2014年にジッサーマンとともに VGG16 などの深い CNN を発表した。</li>
@@ -63,7 +63,7 @@
    <li>全結合層は入力の位置関係を考慮しない。したがって、画像の局所的なパターンを捉える役割は畳み込み層にあると区別する。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>活性化関数のない全結合層を2つ重ねると、\( W_2(W_1\boldsymbol{x} + \boldsymbol{b}_1) + \boldsymbol{b}_2 = (W_2W_1)\boldsymbol{x} + (W_2\boldsymbol{b}_1 + \boldsymbol{b}_2) \) となり、1つの全結合層と同じ形になる。このように、線形関数の合成は線形関数であるため、多層化の効果を得るには非線形の活性化関数が必要である。<cite data-ref="goodfellow2016deep"></cite></li>
+   <li>活性化関数のない全結合層を2つ重ねると、\( W_2(W_1\boldsymbol{x} + \boldsymbol{b}_1) + \boldsymbol{b}_2 = (W_2W_1)\boldsymbol{x} + (W_2\boldsymbol{b}_1 + \boldsymbol{b}_2) \) となり、1つの全結合層と同じ形になる。このように、線形関数の合成は線形関数であるため、多層化の効果を得るには非線形の活性化関数が必要である<cite data-ref="goodfellow2016deep"></cite>。</li>
   </ul></aside>
  </section>
 </div>
@@ -90,9 +90,9 @@
    <li>フィルタ・カーネルは重み、特徴マップは出力である。この対応を取り違えないようにする。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>入力の幅を \( W \)、フィルタの幅を \( F \)、パディングを \( P \)、ストライドを \( S \) とすると、出力の幅は \( \left\lfloor (W + 2P - F)/S \right\rfloor + 1 \) である（\( \lfloor\cdot\rfloor \) は小数点以下の切り捨て）。<cite data-ref="dumoulin2016guide"></cite></li>
-   <li>計算例1：LeNet-5 では、32×32 の入力に 5×5 のフィルタをパディングなし・ストライド1で適用し、28×28 の特徴マップを得る（\( (32 + 0 - 5)/1 + 1 = 28 \)）。<cite data-ref="lecun1998gradient"></cite></li>
-   <li>計算例2：ResNet の最初の層は 224×224 の入力に 7×7 のフィルタをストライド2で適用し、112×112 を出力する。実際、パディングを3とすると \( \lfloor (224 + 6 - 7)/2 \rfloor + 1 = 112 \) となる。<cite data-ref="he2016deep"></cite></li>
+   <li>入力の幅を \( W \)、フィルタの幅を \( F \)、パディングを \( P \)、ストライドを \( S \) とすると、出力の幅は \( \left\lfloor (W + 2P - F)/S \right\rfloor + 1 \) である（\( \lfloor\cdot\rfloor \) は小数点以下の切り捨て）<cite data-ref="dumoulin2016guide"></cite>。</li>
+   <li>計算例1：LeNet-5 では、32×32 の入力に 5×5 のフィルタをパディングなし・ストライド1で適用し、28×28 の特徴マップを得る（\( (32 + 0 - 5)/1 + 1 = 28 \)）<cite data-ref="lecun1998gradient"></cite>。</li>
+   <li>計算例2：ResNet の最初の層は 224×224 の入力に 7×7 のフィルタをストライド2で適用し、112×112 を出力する。実際、パディングを3とすると \( \lfloor (224 + 6 - 7)/2 \rfloor + 1 = 112 \) となる<cite data-ref="he2016deep"></cite>。</li>
   </ul></aside>
  </section>
  <section class="ob" data-ic="link">
@@ -108,7 +108,7 @@
   </tbody></table></div></figure>
   <ul class="bl">
    <li>局所結合と重み共有により、畳み込み層のパラメータ数は全結合層より<b>大幅に少ない</b>。</li>
-   <li class="advl">畳み込み層は、多くの<b>重みを0に固定</b>し、残りの重みを位置どうしで共有した全結合層と見なせる。<cite data-ref="goodfellow2016deep"></cite></li>
+   <li class="advl">畳み込み層は、多くの<b>重みを0に固定</b>し、残りの重みを位置どうしで共有した全結合層と見なせる<cite data-ref="goodfellow2016deep"></cite>。</li>
   </ul>
 <figure class="il" data-fid="f5e897d"><svg viewBox="0 0 540 245" role="img" aria-label="全結合層では出力の各ユニットが5つの入力すべてと結ばれ、畳み込み層では近くの3つの入力に限って結ばれ重みを共有する図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M45.3 168.1 L79.7 91.9" stroke-width="1.8"/><path d="M85 167 L85 93" stroke-width="1.8"/><path d="M124.7 168.1 L90.3 91.9" stroke-width="1.8"/><path d="M166.3 170.3 L93.7 89.7" stroke-width="1.8"/><path d="M209.6 172.3 L95.4 87.7" stroke-width="1.8"/><path d="M48.7 170.3 L121.3 89.7" stroke-width="1.8"/><path d="M90.3 168.1 L124.7 91.9" stroke-width="1.8"/><path d="M130 167 L130 93" stroke-width="1.8"/><path d="M169.7 168.1 L135.3 91.9" stroke-width="1.8"/><path d="M211.3 170.3 L138.7 89.7" stroke-width="1.8"/><path d="M50.4 172.3 L164.6 87.7" stroke-width="1.8"/><path d="M93.7 170.3 L166.3 89.7" stroke-width="1.8"/><path d="M135.3 168.1 L169.7 91.9" stroke-width="1.8"/><path d="M175 167 L175 93" stroke-width="1.8"/><path d="M214.7 168.1 L180.3 91.9" stroke-width="1.8"/><circle cx="45" cy="185" r="13" fill="url(#dt)" stroke="none"/><circle cx="40" cy="180" r="13" fill="#fff"/><circle cx="90" cy="185" r="13" fill="url(#dt)" stroke="none"/><circle cx="85" cy="180" r="13" fill="#fff"/><circle cx="135" cy="185" r="13" fill="url(#dt)" stroke="none"/><circle cx="130" cy="180" r="13" fill="#fff"/><circle cx="180" cy="185" r="13" fill="url(#dt)" stroke="none"/><circle cx="175" cy="180" r="13" fill="#fff"/><circle cx="225" cy="185" r="13" fill="url(#dt)" stroke="none"/><circle cx="220" cy="180" r="13" fill="#fff"/><circle cx="90" cy="85" r="13" fill="url(#dt)" stroke="none"/><circle cx="85" cy="80" r="13" fill="#ffd23f"/><circle cx="135" cy="85" r="13" fill="url(#dt)" stroke="none"/><circle cx="130" cy="80" r="13" fill="#ffd23f"/><circle cx="180" cy="85" r="13" fill="url(#dt)" stroke="none"/><circle cx="175" cy="80" r="13" fill="#ffd23f"/><text x="130" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">全結合層</text><path d="M320.3 168.1 L354.7 91.9" stroke-width="1.8"/><path d="M360 167 L360 93" stroke-width="1.8"/><path d="M399.7 168.1 L365.3 91.9" stroke-width="1.8"/><path d="M365.3 168.1 L399.7 91.9" stroke-width="1.8"/><path d="M405 167 L405 93" stroke-width="1.8"/><path d="M444.7 168.1 L410.3 91.9" stroke-width="1.8"/><path d="M410.3 168.1 L444.7 91.9" stroke-width="1.8"/><path d="M450 167 L450 93" stroke-width="1.8"/><path d="M489.7 168.1 L455.3 91.9" stroke-width="1.8"/><circle cx="320" cy="185" r="13" fill="url(#dt)" stroke="none"/><circle cx="315" cy="180" r="13" fill="#fff"/><circle cx="365" cy="185" r="13" fill="url(#dt)" stroke="none"/><circle cx="360" cy="180" r="13" fill="#fff"/><circle cx="410" cy="185" r="13" fill="url(#dt)" stroke="none"/><circle cx="405" cy="180" r="13" fill="#fff"/><circle cx="455" cy="185" r="13" fill="url(#dt)" stroke="none"/><circle cx="450" cy="180" r="13" fill="#fff"/><circle cx="500" cy="185" r="13" fill="url(#dt)" stroke="none"/><circle cx="495" cy="180" r="13" fill="#fff"/><circle cx="365" cy="85" r="13" fill="url(#dt)" stroke="none"/><circle cx="360" cy="80" r="13" fill="#ffd23f"/><circle cx="410" cy="85" r="13" fill="url(#dt)" stroke="none"/><circle cx="405" cy="80" r="13" fill="#ffd23f"/><circle cx="455" cy="85" r="13" fill="url(#dt)" stroke="none"/><circle cx="450" cy="80" r="13" fill="#ffd23f"/><text x="405" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">畳み込み層</text><text x="130" y="228" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">重み 3×5＝15 個</text><text x="405" y="228" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">重み 3 個を全位置で共有</text><text x="20" y="84" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">出力</text><text x="20" y="212" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">入力</text></svg><p class="cap"><b></b>全結合層と畳み込み層の結合の比較</p></figure>
   <aside class="pt2"><ul>
@@ -136,9 +136,9 @@
    <li>畳み込み層が持つのは平行移動に対する「同変性」であり、小さな平行移動に対する「不変性」は主にプーリング層が与える、と整理する。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>VGG の論文は、「3×3 の畳み込み層を2層重ねると受容野が 5×5、3層重ねると 7×7 になる」と示した。このとき、チャネル数を C とすると、3×3 の3層のパラメータ数は \( 3(3^2C^2) = 27C^2 \)、7×7 の1層は \( 7^2C^2 = 49C^2 \) であり、小さいフィルタを重ねるほうがパラメータが少なく、非線形の活性化関数も多く挟める。<cite data-ref="simonyan2015very"></cite></li>
-   <li>Yu と Koltun（2016年）は、「拡張率を 1, 2, 4, … と指数的に大きくした Dilated Convolution を重ねると、解像度を落とさずに受容野が指数的に広がる」と示した。<cite data-ref="yu2016multi"></cite></li>
-   <li>DeepLab は、拡張率の異なる複数の Atrous Convolution を並列に適用する ASPP（Atrous Spatial Pyramid Pooling）を提案し、大きさの異なる物体のセグメンテーションに使った。<cite data-ref="chen2018deeplab"></cite></li>
+   <li>VGG の論文は、「3×3 の畳み込み層を2層重ねると受容野が 5×5、3層重ねると 7×7 になる」と示した。このとき、チャネル数を C とすると、3×3 の3層のパラメータ数は \( 3(3^2C^2) = 27C^2 \)、7×7 の1層は \( 7^2C^2 = 49C^2 \) であり、小さいフィルタを重ねるほうがパラメータが少なく、非線形の活性化関数も多く挟める<cite data-ref="simonyan2015very"></cite>。</li>
+   <li>Yu と Koltun（2016年）は、「拡張率を 1, 2, 4, … と指数的に大きくした Dilated Convolution を重ねると、解像度を落とさずに受容野が指数的に広がる」と示した<cite data-ref="yu2016multi"></cite>。</li>
+   <li>DeepLab は、拡張率の異なる複数の Atrous Convolution を並列に適用する ASPP（Atrous Spatial Pyramid Pooling）を提案し、大きさの異なる物体のセグメンテーションに使った<cite data-ref="chen2018deeplab"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Yu と Koltun"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>フィッシャー・ユー（Fisher Yu）：コンピュータビジョンの研究者。2016年にコルトゥンとともに論文「Multi-Scale Context Aggregation by Dilated Convolutions」を発表し、Dilated Convolution をセグメンテーションに用いた。</li>
@@ -184,9 +184,9 @@
    <li>Depthwise Separable Convolution の2段階の順序（Depthwise → Pointwise）と、それぞれが「空間方向」「チャネル方向」を担う対応が問われる。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>MobileNets の論文は、「Depthwise Separable Convolution の計算量は通常の畳み込みの \( 1/N + 1/D_K^2 \) 倍になる」と示した（\( N \) は出力チャネル数、\( D_K \) はフィルタの幅）。また、「3×3 のフィルタでは計算量が8〜9分の1になり、精度の低下はわずかである」と報告している。<cite data-ref="howard2017mobilenets"></cite></li>
-   <li>Xception（Chollet, 2017年）は、Inception モジュールを Depthwise Separable Convolution で置き換えたモデルである。<cite data-ref="chollet2017xception"></cite></li>
-   <li>1×1 畳み込みは、Network in Network（Lin ら, 2014年）が各位置に小さな多層パーセプトロンを適用する構造として導入した。<cite data-ref="lin2014network"></cite></li>
+   <li>MobileNets の論文は、「Depthwise Separable Convolution の計算量は通常の畳み込みの \( 1/N + 1/D_K^2 \) 倍になる」と示した（\( N \) は出力チャネル数、\( D_K \) はフィルタの幅）。また、「3×3 のフィルタでは計算量が8〜9分の1になり、精度の低下はわずかである」と報告している<cite data-ref="howard2017mobilenets"></cite>。</li>
+   <li>Xception（Chollet, 2017年）は、Inception モジュールを Depthwise Separable Convolution で置き換えたモデルである<cite data-ref="chollet2017xception"></cite>。</li>
+   <li>1×1 畳み込みは、Network in Network（Lin ら, 2014年）が各位置に小さな多層パーセプトロンを適用する構造として導入した<cite data-ref="lin2014network"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Xception（Chollet"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>フランソワ・ショレ（François Chollet）：フランス出身のソフトウェア技術者・研究者で、Google に勤めた。2015年に深層学習のライブラリ Keras を開発した。2017年に Xception を発表した。</li>
@@ -271,10 +271,10 @@
    <li>グループ正規化は、レイヤー正規化（グループ数1）とインスタンス正規化（グループ数＝チャネル数）の中間に位置づけられる。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>バッチ正規化の原論文は、推論時にミニバッチの統計量の代わりに母集団の統計量を使い、移動平均で学習中の統計量を追跡する方法を示した。その結果、推論時は平均と分散が固定されるため、正規化は単純な線形変換になる。<cite data-ref="ioffe2015batch"></cite></li>
-   <li>レイヤー正規化は、バッチ正規化がミニバッチの大きさに依存し RNN への適用が難しいという課題に対して、2016年に Ba、Kiros、Hinton が提案した。<cite data-ref="ba2016layer"></cite></li>
-   <li>インスタンス正規化は、2016年に Ulyanov らが高速なスタイル変換のために提案した。<cite data-ref="ulyanov2016instance"></cite></li>
-   <li>グループ正規化（Wu と He, 2018年）は、グループ数 \( G = 32 \) を既定値とする。実際、原論文では、「ImageNet で学習した ResNet-50 では、バッチサイズ2のときにバッチ正規化より誤り率が10.6ポイント低い」と報告されている。<cite data-ref="wu2018group"></cite></li>
+   <li>バッチ正規化の原論文は、推論時にミニバッチの統計量の代わりに母集団の統計量を使い、移動平均で学習中の統計量を追跡する方法を示した。その結果、推論時は平均と分散が固定されるため、正規化は単純な線形変換になる<cite data-ref="ioffe2015batch"></cite>。</li>
+   <li>レイヤー正規化は、バッチ正規化がミニバッチの大きさに依存し RNN への適用が難しいという課題に対して、2016年に Ba、Kiros、Hinton が提案した<cite data-ref="ba2016layer"></cite>。</li>
+   <li>インスタンス正規化は、2016年に Ulyanov らが高速なスタイル変換のために提案した<cite data-ref="ulyanov2016instance"></cite>。</li>
+   <li>グループ正規化（Wu と He, 2018年）は、グループ数 \( G = 32 \) を既定値とする。実際、原論文では、「ImageNet で学習した ResNet-50 では、バッチサイズ2のときにバッチ正規化より誤り率が10.6ポイント低い」と報告されている<cite data-ref="wu2018group"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Ba、Kiros、Hinton"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>ジミー・バ（Jimmy Lei Ba）：トロント大学でヒントンのもとで研究した研究者。2014年にキングマとともに最適化手法 Adam を発表した。2016年にレイヤー正規化を提案した。</li>
@@ -312,8 +312,8 @@
    <li>Transformer はレイヤー正規化を使う。したがって、「Transformer はバッチ正規化を使う」とする選択肢は誤りである。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>Santurkar ら（2018年）は、「バッチ正規化の効果は内部共変量シフトの低減とはほとんど関係がなく、損失関数の地形（optimization landscape）を滑らかにすることによる」と主張した。なお、原論文の説明は現在も議論が続いている。<cite data-ref="santurkar2018how"></cite></li>
-   <li>Transformer は、各サブレイヤーの出力を \( \mathrm{LayerNorm}(x + \mathrm{Sublayer}(x)) \) とし、スキップ結合とレイヤー正規化を組み合わせる。<cite data-ref="vaswani2017attention"></cite></li>
+   <li>Santurkar ら（2018年）は、「バッチ正規化の効果は内部共変量シフトの低減とはほとんど関係がなく、損失関数の地形（optimization landscape）を滑らかにすることによる」と主張した。なお、原論文の説明は現在も議論が続いている<cite data-ref="santurkar2018how"></cite>。</li>
+   <li>Transformer は、各サブレイヤーの出力を \( \mathrm{LayerNorm}(x + \mathrm{Sublayer}(x)) \) とし、スキップ結合とレイヤー正規化を組み合わせる<cite data-ref="vaswani2017attention"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Santurkar ら"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>シバニ・サントゥルカル（Shibani Santurkar）：マサチューセッツ工科大学（MIT）で研究した機械学習の研究者。2018年の論文「How Does Batch Normalization Help Optimization?」で、バッチ正規化の効果の通説に疑問を示した。</li>
@@ -354,8 +354,8 @@
    <li>GAP は「チャネルごとに特徴マップ全体を平均する」。つまり、「すべてのチャネルをまとめて1つの値にする」ものではない。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>GAP は Network in Network（Lin ら, 2014年）が提案した。具体的には、最後の層でクラス数と同じ数の特徴マップを作り、各マップの平均をソフトマックスに入れる。さらに、論文は、GAP について「全結合層に比べて解釈しやすく、パラメータがないため過学習しにくい」と述べている。<cite data-ref="lin2014network"></cite></li>
-   <li>ResNet は、最後の畳み込み層の後に GAP を置き、その後に1,000クラスの全結合層とソフトマックスを置く。<cite data-ref="he2016deep"></cite></li>
+   <li>GAP は Network in Network（Lin ら, 2014年）が提案した。具体的には、最後の層でクラス数と同じ数の特徴マップを作り、各マップの平均をソフトマックスに入れる。さらに、論文は、GAP について「全結合層に比べて解釈しやすく、パラメータがないため過学習しにくい」と述べている<cite data-ref="lin2014network"></cite>。</li>
+   <li>ResNet は、最後の畳み込み層の後に GAP を置き、その後に1,000クラスの全結合層とソフトマックスを置く<cite data-ref="he2016deep"></cite>。</li>
   </ul></aside>
  </section>
  <section class="ob" data-ic="shield">
@@ -376,7 +376,7 @@
    <li>不変性が得られるのは、プーリングの領域より小さな位置ずれに対してである。そのため、大きな平行移動や回転に対する不変性は、データ拡張などで補う。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>Goodfellow らの教科書は、プーリングが入力の小さな平行移動に対して表現をほぼ不変にすること、また別々に学習したフィルタの出力をまとめてプーリングすると回転などの変換に対する不変性も学習できることを説明している。<cite data-ref="goodfellow2016deep"></cite></li>
+   <li>Goodfellow らの教科書は、プーリングが入力の小さな平行移動に対して表現をほぼ不変にすること、また別々に学習したフィルタの出力をまとめてプーリングすると回転などの変換に対する不変性も学習できることを説明している<cite data-ref="goodfellow2016deep"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Goodfellow らの教科書"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>イアン・グッドフェロー（Ian Goodfellow）：米国の機械学習の研究者。2014年に敵対的生成ネットワーク（GAN：Generative Adversarial Network）を提案した。2016年にベンジオらと教科書『Deep Learning』を著した。</li>
@@ -400,8 +400,8 @@
    <li>ResNet のスキップ結合は「加算」である。これに対して、U-Net のスキップ結合はエンコーダの特徴マップをデコーダの特徴マップに「連結（concatenation）」する。結合の仕方の違いが問われる。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>U-Net（Ronneberger ら, 2015年）は、エンコーダ側の特徴マップを切り出してデコーダ側の特徴マップと連結し、位置の細かい情報をセグメンテーションの出力に伝える。<cite data-ref="ronneberger2015u"></cite></li>
-   <li>Highway Network（Srivastava ら, 2015年）は、ResNet より前に、入力をそのまま運ぶ経路の割合を学習するゲート（transform gate と carry gate）を使って深いネットワークを学習した。<cite data-ref="srivastava2015highway"></cite></li>
+   <li>U-Net（Ronneberger ら, 2015年）は、エンコーダ側の特徴マップを切り出してデコーダ側の特徴マップと連結し、位置の細かい情報をセグメンテーションの出力に伝える<cite data-ref="ronneberger2015u"></cite>。</li>
+   <li>Highway Network（Srivastava ら, 2015年）は、ResNet より前に、入力をそのまま運ぶ経路の割合を学習するゲート（transform gate と carry gate）を使って深いネットワークを学習した<cite data-ref="srivastava2015highway"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Ronneberger ら"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>オラフ・ロンネベルガー（Olaf Ronneberger）：ドイツのフライブルク大学で研究したコンピュータビジョンの研究者。2015年に、医用画像のセグメンテーションのために U-Net を発表した。</li>
@@ -418,7 +418,7 @@
      <li><b class="k">原因</b>：
     <ul>
      <li>多数の非線形な層で恒等写像（入力をそのまま出力する関数）を近似することが難しい。このため、層を追加すると、浅いネットワークと<b>同じ性能すら保てなくなる</b>。</li>
-     <li class="advl">原論文は、バッチ正規化を入れたネットワークでは順方向の信号も逆方向の勾配も消失しないことを確かめた。そのうえで、劣化問題の主な原因は<b>勾配消失ではなく</b>、深いネットワークの最適化そのものの難しさであると考察した。<cite data-ref="ioffe2015batch"></cite></li>
+     <li class="advl">原論文は、バッチ正規化を入れたネットワークでは順方向の信号も逆方向の勾配も消失しないことを確かめた。そのうえで、劣化問題の主な原因は<b>勾配消失ではなく</b>、深いネットワークの最適化そのものの難しさであると考察した<cite data-ref="ioffe2015batch"></cite>。</li>
     </ul>
      </li>
     </ul>
@@ -445,7 +445,7 @@
    <li>ResNet は、画像認識のコンテスト ILSVRC 2015 の画像分類部門で1位になった。また、最も深いモデルは<b>152層</b>である。</li>
    <li class="advl">ResNet は、層数の違う複数のモデル（ResNet-18、34、50、101、152 など）を持つ。
     <ul>
-     <li><b class="k">基本ブロック</b>：3×3 の畳み込み層を2つ重ねた残差ブロックである。ResNet-18 と ResNet-34 が使う。<cite data-ref="he2016deep"></cite></li>
+     <li><b class="k">基本ブロック</b>：3×3 の畳み込み層を2つ重ねた残差ブロックである。ResNet-18 と ResNet-34 が使う<cite data-ref="he2016deep"></cite>。</li>
      <li><b class="k">ボトルネックブロック</b>：1×1 畳み込みでチャネル数を減らし、3×3 畳み込みを行い、1×1 畳み込みでチャネル数を戻す3層の残差ブロックである。ResNet-50 以上が使い、計算量を抑えながら層を深くできる。</li>
     </ul>
    </li></ul>
@@ -458,9 +458,9 @@
    <li>「ResNet ＝ スキップ結合（残差学習）」「ILSVRC 2015 の優勝」「152層」の組み合わせが問われる。その際、2014年の優勝モデル GoogLeNet（Inception モジュール）や準優勝の VGG と取り違えないようにする。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>ResNet の原論文によると、152層までの残差ネットワークのアンサンブルは ImageNet のテストセットで top-5 誤り率 3.57% を達成した。また、152層の ResNet は VGG の8倍の深さであるが、計算量は VGG より小さい。<cite data-ref="he2016deep"></cite></li>
-   <li>同じ論文は CIFAR-10 で1,202層のネットワークも学習した。その結果、訓練誤差は0.1%未満になったが、テスト誤差は110層のネットワークより悪く、著者らは過学習が原因と考察している。<cite data-ref="he2016deep"></cite></li>
-   <li>He らは続く論文で、スキップ結合を純粋な恒等写像にし、バッチ正規化と ReLU を重み層の前に置く構成（pre-activation）を提案し、1,001層の ResNet を学習した。<cite data-ref="he2016identity"></cite></li>
+   <li>ResNet の原論文によると、152層までの残差ネットワークのアンサンブルは ImageNet のテストセットで top-5 誤り率 3.57% を達成した。また、152層の ResNet は VGG の8倍の深さであるが、計算量は VGG より小さい<cite data-ref="he2016deep"></cite>。</li>
+   <li>同じ論文は CIFAR-10 で1,202層のネットワークも学習した。その結果、訓練誤差は0.1%未満になったが、テスト誤差は110層のネットワークより悪く、著者らは過学習が原因と考察している<cite data-ref="he2016deep"></cite>。</li>
+   <li>He らは続く論文で、スキップ結合を純粋な恒等写像にし、バッチ正規化と ReLU を重み層の前に置く構成（pre-activation）を提案し、1,001層の ResNet を学習した<cite data-ref="he2016identity"></cite>。</li>
   </ul></aside>
  </section>
 </div>
@@ -516,8 +516,8 @@
    <li>双方向RNN は「未来の情報も使う」ため、系列全体が手元にあることが前提である。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>エルマンネットワークは、Elman が1990年の論文で、隠れ層の値を文脈ユニット（context units）に写して次の時刻に入力する構成として示した。<cite data-ref="elman1990finding"></cite></li>
-   <li>双方向RNN は、1997年に Schuster と Paliwal が提案した。<cite data-ref="schuster1997bidirectional"></cite></li>
+   <li>エルマンネットワークは、Elman が1990年の論文で、隠れ層の値を文脈ユニット（context units）に写して次の時刻に入力する構成として示した<cite data-ref="elman1990finding"></cite>。</li>
+   <li>双方向RNN は、1997年に Schuster と Paliwal が提案した<cite data-ref="schuster1997bidirectional"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Elman が1990年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>ジェフリー・エルマン（Jeffrey Elman, 1948–2018年）：米国の認知科学者・言語学者で、カリフォルニア大学サンディエゴ校の教授を務めた。1990年の論文「Finding Structure in Time」で、エルマンネットワークを示した。</li>
@@ -577,9 +577,9 @@
    <li>BPTT は、展開したネットワークに通常の誤差逆伝播法を適用したものである。したがって、RNN 専用の新しい最適化手法とする選択肢は誤りである。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>BPTT は、Werbos が1990年の論文で体系的に説明した。<cite data-ref="werbos1990backpropagation"></cite></li>
-   <li>教師強制は、Williams と Zipser（1989年）の RNN の学習アルゴリズムの論文で使われた手法として知られる。<cite data-ref="williams1989learning"></cite></li>
-   <li>Bengio ら（2015年）は、学習の進行に合わせて、次の入力を正解からモデルの予測へ確率的に切り替えていく scheduled sampling を提案し、学習時と推論時の不一致を減らした。<cite data-ref="bengio2015scheduled"></cite></li>
+   <li>BPTT は、Werbos が1990年の論文で体系的に説明した<cite data-ref="werbos1990backpropagation"></cite>。</li>
+   <li>教師強制は、Williams と Zipser（1989年）の RNN の学習アルゴリズムの論文で使われた手法として知られる<cite data-ref="williams1989learning"></cite>。</li>
+   <li>Bengio ら（2015年）は、学習の進行に合わせて、次の入力を正解からモデルの予測へ確率的に切り替えていく scheduled sampling を提案し、学習時と推論時の不一致を減らした<cite data-ref="bengio2015scheduled"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Werbos が1990年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>ポール・ワーボス（Paul Werbos, 1947年–）：米国の研究者。1974年のハーバード大学の博士論文で、誤差逆伝播法に当たる方法を示した。1990年の論文で BPTT（Backpropagation Through Time、通時的誤差逆伝播法）を体系的に説明した。</li>
@@ -637,11 +637,11 @@
    <li>勾配クリッピングは勾配爆発問題の対策であり、勾配消失問題は解決しない。これに対して、勾配消失問題の対策は LSTM や GRU などのゲート機構である。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>Bengio ら（1994年）は、勾配降下法で RNN に長期依存性を学習させることが難しいことを理論と実験で示した。<cite data-ref="bengio1994learning"></cite></li>
-   <li>LSTM は1997年に Hochreiter と Schmidhuber が提案した。ただし、最初の LSTM は入力ゲートと出力ゲートを持ち、忘却ゲートを持たなかった。<cite data-ref="hochreiter1997long"></cite></li>
-   <li>忘却ゲートは、2000年に Gers、Schmidhuber、Cummins が追加した。これにより、区切りのない連続した入力でセルの値が増え続ける弱点に対し、セルを適切な時点でリセットできるようにした。<cite data-ref="gers2000learning"></cite></li>
-   <li>GRU は、2014年に Cho らが RNN Encoder–Decoder の論文で提案した。<cite data-ref="cho2014learning"></cite> Chung ら（2014年）の比較実験では、GRU は LSTM と同程度の性能を示した。<cite data-ref="chung2014empirical"></cite></li>
-   <li>Pascanu ら（2013年）は、勾配 \( g \) のノルムがしきい値 \( \theta \) を超えたら \( g \leftarrow \theta\, g / \lVert g \rVert \) と縮める勾配クリッピングを示した。つまり、勾配の向きは保ったまま、大きさを制限する。<cite data-ref="pascanu2013difficulty"></cite></li>
+   <li>Bengio ら（1994年）は、勾配降下法で RNN に長期依存性を学習させることが難しいことを理論と実験で示した<cite data-ref="bengio1994learning"></cite>。</li>
+   <li>LSTM は1997年に Hochreiter と Schmidhuber が提案した。ただし、最初の LSTM は入力ゲートと出力ゲートを持ち、忘却ゲートを持たなかった<cite data-ref="hochreiter1997long"></cite>。</li>
+   <li>忘却ゲートは、2000年に Gers、Schmidhuber、Cummins が追加した。これにより、区切りのない連続した入力でセルの値が増え続ける弱点に対し、セルを適切な時点でリセットできるようにした<cite data-ref="gers2000learning"></cite>。</li>
+   <li>GRU は、2014年に Cho らが RNN Encoder–Decoder の論文で提案した<cite data-ref="cho2014learning"></cite>。 Chung ら（2014年）の比較実験では、GRU は LSTM と同程度の性能を示した<cite data-ref="chung2014empirical"></cite>。</li>
+   <li>Pascanu ら（2013年）は、勾配 \( g \) のノルムがしきい値 \( \theta \) を超えたら \( g \leftarrow \theta\, g / \lVert g \rVert \) と縮める勾配クリッピングを示した。つまり、勾配の向きは保ったまま、大きさを制限する<cite data-ref="pascanu2013difficulty"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Hochreiter と"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>ゼップ・ホッホライター（Sepp Hochreiter, 1967年–）：ドイツの計算機科学者で、オーストリアのヨハネス・ケプラー大学リンツの教授。1991年の学位論文（Diplomarbeit）で勾配消失問題を分析した。1997年にシュミットフーバーとともに LSTM を提案した。</li>
@@ -689,8 +689,8 @@
    <li>重みを決めるのは「クエリとキー」、重み付き和をとるのは「バリュー」である。3つの役割の入れ替えが問われる。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>Transformer は、クエリの行列 \( Q \)、キーの行列 \( K \)、バリューの行列 \( V \) から、\( \mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left( QK^\top / \sqrt{d_k} \right) V \) を計算する（Scaled Dot-Product Attention）。\( d_k \) はキーの次元数である。<cite data-ref="vaswani2017attention"></cite></li>
-   <li>\( \sqrt{d_k} \) で割る理由について、原論文は「\( d_k \) が大きいと内積の値が大きくなり、ソフトマックス関数の勾配が非常に小さい領域に入るため」と説明している。<cite data-ref="vaswani2017attention"></cite></li>
+   <li>Transformer は、クエリの行列 \( Q \)、キーの行列 \( K \)、バリューの行列 \( V \) から、\( \mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left( QK^\top / \sqrt{d_k} \right) V \) を計算する（Scaled Dot-Product Attention）。\( d_k \) はキーの次元数である<cite data-ref="vaswani2017attention"></cite>。</li>
+   <li>\( \sqrt{d_k} \) で割る理由について、原論文は「\( d_k \) が大きいと内積の値が大きくなり、ソフトマックス関数の勾配が非常に小さい領域に入るため」と説明している<cite data-ref="vaswani2017attention"></cite>。</li>
   </ul></aside>
  </section>
  <section class="ob" data-ic="target">
@@ -738,8 +738,8 @@
    <li>Transformer の利点として「並列計算ができる」「長距離の依存関係を捉えやすい」が問われる。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>Bahdanau、Cho、Bengio（2015年）は、固定長ベクトルが基本的なエンコーダ・デコーダの性能向上のボトルネックであると推測し、デコーダが入力文の関連部分を自動で探す Attention を提案した。<cite data-ref="bahdanau2015neural"></cite></li>
-   <li>Seq2Seq を提案した Sutskever ら（2014年）は、LSTM を使い、「入力文の単語の順序を逆にして入力すると性能が大きく向上する」と報告した。<cite data-ref="sutskever2014sequence"></cite></li>
+   <li>Bahdanau、Cho、Bengio（2015年）は、固定長ベクトルが基本的なエンコーダ・デコーダの性能向上のボトルネックであると推測し、デコーダが入力文の関連部分を自動で探す Attention を提案した<cite data-ref="bahdanau2015neural"></cite>。</li>
+   <li>Seq2Seq を提案した Sutskever ら（2014年）は、LSTM を使い、「入力文の単語の順序を逆にして入力すると性能が大きく向上する」と報告した<cite data-ref="sutskever2014sequence"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Bahdanau、Cho、Bengio"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>ドミトリー・バーダナウ（Dzmitry Bahdanau）：ベラルーシ出身の機械学習の研究者。モントリオール大学のベンジオの研究室で、2015年にチョ、ベンジオとともに機械翻訳の Attention を提案した。</li>
@@ -784,9 +784,9 @@
    <li>Multi-Head Attention の目的は「異なる観点の関係を同時に捉えること」である。計算量を減らすことが目的ではない。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>原論文の基本モデルは、エンコーダとデコーダをそれぞれ \( N = 6 \) 層、モデルの次元 \( d_{\text{model}} = 512 \)、ヘッド数 \( h = 8 \)、各ヘッドの次元 \( d_k = d_v = d_{\text{model}}/h = 64 \) とする。このとき、各ヘッドの次元を小さくするため、全体の計算量は1つのヘッドで全次元を使う場合と同程度である。<cite data-ref="vaswani2017attention"></cite></li>
-   <li>位置エンコーディングは、位置 \( pos \) と次元の番号 \( i \) から \( PE_{(pos,2i)} = \sin\!\left(pos/10000^{2i/d_{\text{model}}}\right) \)、\( PE_{(pos,2i+1)} = \cos\!\left(pos/10000^{2i/d_{\text{model}}}\right) \) で計算する。<cite data-ref="vaswani2017attention"></cite></li>
-   <li>系列の長さを \( n \)、表現の次元を \( d \) とすると、Self-Attention 層の1層あたりの計算量は \( O(n^2 \cdot d) \)、RNN 層は \( O(n \cdot d^2) \) である。一方で、逐次に行う計算の数は Self-Attention が \( O(1) \)、RNN が \( O(n) \) である。ただし、系列が長いと \( n^2 \) の項が大きくなる点が Transformer の課題である。<cite data-ref="vaswani2017attention"></cite></li>
+   <li>原論文の基本モデルは、エンコーダとデコーダをそれぞれ \( N = 6 \) 層、モデルの次元 \( d_{\text{model}} = 512 \)、ヘッド数 \( h = 8 \)、各ヘッドの次元 \( d_k = d_v = d_{\text{model}}/h = 64 \) とする。このとき、各ヘッドの次元を小さくするため、全体の計算量は1つのヘッドで全次元を使う場合と同程度である<cite data-ref="vaswani2017attention"></cite>。</li>
+   <li>位置エンコーディングは、位置 \( pos \) と次元の番号 \( i \) から \( PE_{(pos,2i)} = \sin\!\left(pos/10000^{2i/d_{\text{model}}}\right) \)、\( PE_{(pos,2i+1)} = \cos\!\left(pos/10000^{2i/d_{\text{model}}}\right) \) で計算する<cite data-ref="vaswani2017attention"></cite>。</li>
+   <li>系列の長さを \( n \)、表現の次元を \( d \) とすると、Self-Attention 層の1層あたりの計算量は \( O(n^2 \cdot d) \)、RNN 層は \( O(n \cdot d^2) \) である。一方で、逐次に行う計算の数は Self-Attention が \( O(1) \)、RNN が \( O(n) \) である。ただし、系列が長いと \( n^2 \) の項が大きくなる点が Transformer の課題である<cite data-ref="vaswani2017attention"></cite>。</li>
   </ul></aside>
  </section>
  <section class="ob" data-ic="link">
@@ -859,8 +859,8 @@
    <li>積層オートエンコーダは、制限付きボルツマンマシン（RBM）を積み重ねる深層信念ネットワーク（DBN）と並ぶ、初期の事前学習の手法である。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>Hinton と Salakhutdinov（2006年、Science 誌）は、「事前学習で初期化した深いオートエンコーダは、主成分分析より低い再構成誤差で次元削減できる」と示した。<cite data-ref="hinton2006reducing"></cite></li>
-   <li>Bengio ら（2006年の NIPS で発表）は、オートエンコーダを使った層ごとの貪欲な（greedy layer-wise）教師なし事前学習を調べ、「この事前学習は深いネットワークの学習に有効である」と示した。<cite data-ref="bengio2007greedy"></cite></li>
+   <li>Hinton と Salakhutdinov（2006年、Science 誌）は、「事前学習で初期化した深いオートエンコーダは、主成分分析より低い再構成誤差で次元削減できる」と示した<cite data-ref="hinton2006reducing"></cite>。</li>
+   <li>Bengio ら（2006年の NIPS で発表）は、オートエンコーダを使った層ごとの貪欲な（greedy layer-wise）教師なし事前学習を調べ、「この事前学習は深いネットワークの学習に有効である」と示した<cite data-ref="bengio2007greedy"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Salakhutdinov（2006年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>ルスラン・サラフトディノフ（Ruslan Salakhutdinov）：トロント大学でヒントンのもとで学んだ機械学習の研究者で、カーネギーメロン大学の教授。2006年にヒントンとともに、深いオートエンコーダによる次元削減を Science 誌に発表した。</li>
@@ -900,12 +900,12 @@
    <li>VQ-VAE の特徴は「離散的な潜在表現（コードブック）」である。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>VAE の損失は、再構成誤差と、エンコーダが出力する分布 \( q(z \mid x) \) と事前分布 \( p(z) \) の KL ダイバージェンスの和である。なお、この損失は対数尤度の下界（変分下界、ELBO）の符号を反転したものに当たる。また、原論文は再パラメータ化により変分下界の微分可能な推定量を導いた。<cite data-ref="kingma2014auto"></cite>
+   <li>VAE の損失は、再構成誤差と、エンコーダが出力する分布 \( q(z \mid x) \) と事前分布 \( p(z) \) の KL ダイバージェンスの和である。なお、この損失は対数尤度の下界（変分下界、ELBO）の符号を反転したものに当たる。また、原論文は再パラメータ化により変分下界の微分可能な推定量を導いた<cite data-ref="kingma2014auto"></cite>。
     <ul><li>\[ \mathcal{L} = -\mathbb{E}_{q(z \mid x)}\!\left[\log p(x \mid z)\right] + D_{\mathrm{KL}}\!\left(q(z \mid x)\,\|\,p(z)\right) \]</li></ul>
    </li>
-   <li>β-VAE（Higgins ら, ICLR 2017）は、「KL の項に \( \beta \) を掛け、\( \beta &gt; 1 \) に調整すると、潜在変数の各次元がデータの独立な要因を表す disentangled な表現を学習できる」と示した。<cite data-ref="higgins2017beta"></cite></li>
-   <li>VQ-VAE（van den Oord ら, 2017年）は、「離散的な潜在表現を使うことで、強力なデコーダと組み合わせたときに潜在変数が無視される posterior collapse を避けられる」と報告した。<cite data-ref="oord2017neural"></cite></li>
-   <li>InfoVAE（Zhao ら）は、入力と潜在変数の相互情報量を最大化する項を VAE の目的関数に加えた。<cite data-ref="zhao2019infovae"></cite></li>
+   <li>β-VAE（Higgins ら, ICLR 2017）は、「KL の項に \( \beta \) を掛け、\( \beta &gt; 1 \) に調整すると、潜在変数の各次元がデータの独立な要因を表す disentangled な表現を学習できる」と示した<cite data-ref="higgins2017beta"></cite>。</li>
+   <li>VQ-VAE（van den Oord ら, 2017年）は、「離散的な潜在表現を使うことで、強力なデコーダと組み合わせたときに潜在変数が無視される posterior collapse を避けられる」と報告した<cite data-ref="oord2017neural"></cite>。</li>
+   <li>InfoVAE（Zhao ら）は、入力と潜在変数の相互情報量を最大化する項を VAE の目的関数に加えた<cite data-ref="zhao2019infovae"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Higgins ら, ICLR 2017"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>イリーナ・ヒギンズ（Irina Higgins）：DeepMind の研究者。2017年の国際会議 ICLR で β-VAE を発表し、データの独立な要因を分けて表す表現（disentangled な表現）の学習を示した。</li>
@@ -1001,12 +1001,12 @@
    <li>RandAugment のパラメータは「変換の数 N」と「変換の強さ M」の2つである。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>Mixup（Zhang ら, ICLR 2018）は、2つの訓練データ \( (x_i, y_i) \)、\( (x_j, y_j) \) から \( \tilde{x} = \lambda x_i + (1-\lambda) x_j \)、\( \tilde{y} = \lambda y_i + (1-\lambda) y_j \) を作る。\( \lambda \) はベータ分布 \( \mathrm{Beta}(\alpha, \alpha) \) から取り出す。また、論文は、「ImageNet では \( \alpha \in [0.1, 0.4] \) で性能が向上した」と報告している。<cite data-ref="zhang2018mixup"></cite></li>
-   <li>CutMix（Yun ら, ICCV 2019）は、\( \lambda \) を \( \mathrm{Beta}(\alpha, \alpha) \) から取り出し、切り取る長方形の面積の比率を \( 1-\lambda \) とする。このとき、ラベルの比率は、貼り付けた領域の実際の面積の比に合わせる。<cite data-ref="yun2019cutmix"></cite></li>
-   <li>Cutout（DeVries と Taylor, 2017年）は、入力の正方形の領域をランダムに隠す手法として提案された。<cite data-ref="devries2017improved"></cite> Random Erasing（Zhong ら）は、長方形の領域をランダムな値で消し、さまざまな程度の遮蔽（オクルージョン）を含むデータを作る。<cite data-ref="zhong2020random"></cite></li>
-   <li>RandAugment（Cubuk ら, 2019年）は、恒等変換・回転・せん断・平行移動・明るさ・コントラストなど14種類（K=14）の変換を候補とし、変換の数 N と、0〜10の整数で表す共通の強さ M の2つで方針を決める。また、N と M を大きくするほど正則化が強くなる。<cite data-ref="cubuk2020randaugment"></cite></li>
-   <li>EDA（Wei と Zou, 2019年）は、テキスト分類のデータ拡張として、同義語への置き換え、ランダムな挿入、ランダムな入れ替え、ランダムな削除の4つの操作を提案した。<cite data-ref="wei2019eda"></cite></li>
-   <li>逆翻訳（back-translation）は、Sennrich ら（2016年）が、単言語のデータを機械翻訳の学習に使うために、目的言語の文を逆方向に自動翻訳して対訳データを作る方法として示した。<cite data-ref="sennrich2016improving"></cite></li>
+   <li>Mixup（Zhang ら, ICLR 2018）は、2つの訓練データ \( (x_i, y_i) \)、\( (x_j, y_j) \) から \( \tilde{x} = \lambda x_i + (1-\lambda) x_j \)、\( \tilde{y} = \lambda y_i + (1-\lambda) y_j \) を作る。\( \lambda \) はベータ分布 \( \mathrm{Beta}(\alpha, \alpha) \) から取り出す。また、論文は、「ImageNet では \( \alpha \in [0.1, 0.4] \) で性能が向上した」と報告している<cite data-ref="zhang2018mixup"></cite>。</li>
+   <li>CutMix（Yun ら, ICCV 2019）は、\( \lambda \) を \( \mathrm{Beta}(\alpha, \alpha) \) から取り出し、切り取る長方形の面積の比率を \( 1-\lambda \) とする。このとき、ラベルの比率は、貼り付けた領域の実際の面積の比に合わせる<cite data-ref="yun2019cutmix"></cite>。</li>
+   <li>Cutout（DeVries と Taylor, 2017年）は、入力の正方形の領域をランダムに隠す手法として提案された<cite data-ref="devries2017improved"></cite>。 Random Erasing（Zhong ら）は、長方形の領域をランダムな値で消し、さまざまな程度の遮蔽（オクルージョン）を含むデータを作る<cite data-ref="zhong2020random"></cite>。</li>
+   <li>RandAugment（Cubuk ら, 2019年）は、恒等変換・回転・せん断・平行移動・明るさ・コントラストなど14種類（K=14）の変換を候補とし、変換の数 N と、0〜10の整数で表す共通の強さ M の2つで方針を決める。また、N と M を大きくするほど正則化が強くなる<cite data-ref="cubuk2020randaugment"></cite>。</li>
+   <li>EDA（Wei と Zou, 2019年）は、テキスト分類のデータ拡張として、同義語への置き換え、ランダムな挿入、ランダムな入れ替え、ランダムな削除の4つの操作を提案した<cite data-ref="wei2019eda"></cite>。</li>
+   <li>逆翻訳（back-translation）は、Sennrich ら（2016年）が、単言語のデータを機械翻訳の学習に使うために、目的言語の文を逆方向に自動翻訳して対訳データを作る方法として示した<cite data-ref="sennrich2016improving"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Mixup（Zhang ら"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>ホンイ・ジャン（Hongyi Zhang）：マサチューセッツ工科大学（MIT）で研究した機械学習の研究者。2018年の国際会議 ICLR で Mixup を発表した論文の筆頭著者。</li>
@@ -1059,7 +1059,7 @@
    <li>データ拡張で増えるのは訓練データの多様性であり、元のデータにない情報（新しい種類の物体など）は増えない。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>AlexNet（Krizhevsky ら, 2012年）は、256×256 の画像から 224×224 の領域をランダムに切り出し、左右反転を加えることで、訓練データを2,048倍に増やした。なお、著者らは、「この拡張がなければ大きな過学習が起きた」と述べている。<cite data-ref="krizhevsky2012imagenet"></cite></li>
+   <li>AlexNet（Krizhevsky ら, 2012年）は、256×256 の画像から 224×224 の領域をランダムに切り出し、左右反転を加えることで、訓練データを2,048倍に増やした。なお、著者らは、「この拡張がなければ大きな過学習が起きた」と述べている<cite data-ref="krizhevsky2012imagenet"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Krizhevsky ら, 2012年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>アレックス・クリジェフスキー（Alex Krizhevsky）：トロント大学でヒントンのもとで研究した研究者。2012年に、サツケバー、ヒントンとともに AlexNet で ILSVRC に優勝した。AlexNet の名前は彼の名に由来する。画像のデータセット CIFAR-10 の作成にも携わった。</li>
@@ -1099,7 +1099,7 @@
    <li>物体検出でデータ拡張を使うときは、画像と一緒に正解の座標も変換する必要がある。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li>Shorten と Khoshgoftaar の画像のデータ拡張のサーベイ（2019年）は、「左右反転は CIFAR-10 や ImageNet で有効であるが、MNIST や SVHN のような文字の認識ではラベルを保たない変換である」と述べている。同様に、回転についても、「1〜20度程度の小さな回転は MNIST で有用になりうるが、角度が大きくなるとラベルが保たれなくなる」と述べている。<cite data-ref="shorten2019survey"></cite></li>
+   <li>Shorten と Khoshgoftaar の画像のデータ拡張のサーベイ（2019年）は、「左右反転は CIFAR-10 や ImageNet で有効であるが、MNIST や SVHN のような文字の認識ではラベルを保たない変換である」と述べている。同様に、回転についても、「1〜20度程度の小さな回転は MNIST で有用になりうるが、角度が大きくなるとラベルが保たれなくなる」と述べている<cite data-ref="shorten2019survey"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Shorten と"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>コナー・ショーテン（Connor Shorten）：米国のフロリダアトランティック大学で研究した研究者。2019年にコシュゴフタールとともに、画像のデータ拡張のサーベイ論文を Journal of Big Data 誌に発表した。</li>
