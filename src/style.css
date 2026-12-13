@@ -811,7 +811,8 @@ html.paged .tx figure.tb{break-inside:avoid}
 #qp .why li.pk>span:last-child{background:linear-gradient(transparent 62%,#ffe680 62%)}
 /* 節の中の小見出し */
 .tx h5.sub{font:700 14.5px/1.45 var(--sans);margin:1.3em 0 .55em;padding:0 0 3px;border-bottom:1.5px solid var(--ink);display:flex;align-items:center;gap:.45em}
-.tx h5.sub::before{content:"";flex:none;width:.62em;height:.62em;background:var(--y);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* 印は箇条書きの□と同じ作り（border）にする。inset の box-shadow は、縮小表示で左の辺が欠けることがある */
+.tx h5.sub::before{content:"";flex:none;margin-left:.1em;width:7px;height:7px;background:var(--y);border:1.5px solid var(--ink);border-radius:2px}
 /* 表1.2：図の下の名称 */
 .lvt td.lvc .lvn{display:block;margin-top:3px;font:12.5px/1.4 var(--sans)}
 .lvt td.lvc .lvn b.k{font-weight:700}
