@@ -37,7 +37,7 @@ const score=x=>!x?0:x[2]===0?1:2+x[0]/(x[0]+x[1]);
 /* 画面 */
 function tab(t){for(const b of $$('#qp .qtabs button'))b.setAttribute('aria-pressed',String(b.dataset.tab===t));$('#qpplay').hidden=t!=='play';$('#qpstats').hidden=t!=='stats';if(t==='stats')renderStats();else renderSetup()}
 function show(t){qp.hidden=false;H.classList.add('qpon');$('#bquiz').setAttribute('aria-pressed','true');tab(t);load.then(()=>t==='stats'?renderStats():renderSetup());$('#qph').focus()}
-function hide(){if(qp.hidden)return;qp.hidden=true;H.classList.remove('qpon');$('#bquiz').setAttribute('aria-pressed','false');keep(Q.run,true);Q.run=null}
+function hide(){if(qp.hidden)return;qp.hidden=true;H.classList.remove('qpon');$('#bquiz').setAttribute('aria-pressed','false');keep(Q.run,true);if(Q.run&&Q.run.fin)Q.run=null}
 window.qpHide=hide;
 function route(){const h=location.hash.slice(1);if(h==='quiz')show('play');else if(h==='quiz-stats')show('stats');else hide()}
 addEventListener('hashchange',route);
@@ -49,7 +49,7 @@ const d=deck(),w=pool().filter(q=>st[q.id]&&st[q.id][2]===0).length;
 $('#qpwrong').textContent=w?`（${w}問）`:'（なし）';
 $('#qpstart').textContent=d.length?`始める（${d.length}問）`:'この条件の問題はない';$('#qpstart').disabled=!d.length}
 qp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.tab){history.replaceState(null,'',b.dataset.tab==='stats'?'#quiz-stats':'#quiz');Q.run=null;tab(b.dataset.tab);return}
+if(b.dataset.tab){history.replaceState(null,'',b.dataset.tab==='stats'?'#quiz-stats':'#quiz');keep(Q.run,true);Q.run=null;tab(b.dataset.tab);return}
 if(b.dataset.ch){const o=Q.opt.ch;if(o.has(b.dataset.ch)&&o.size>1)o.delete(b.dataset.ch);else o.add(b.dataset.ch);renderSetup();return}
 if(b.id==='qpall'){Q.opt.ch=new Set(Q.opt.ch.size===CH.length?['A']:CH);renderSetup();return}
 if(b.dataset.o){const k=b.dataset.o;Q.opt[k]=k==='n'?+b.dataset.v:b.dataset.v;renderSetup();return}
@@ -69,7 +69,7 @@ if(b.id==='qpreset'){$('#qpconf').hidden=false;return}
 if(b.id==='qpno'){$('#qpconf').hidden=true;return}
 if(b.id==='qpyes'){Q.st.ses=[];saveLocal();push();$('#qpconf').hidden=true;renderStats();return}
 });
-function start(d){if(!d.length)return;Q.run={d,i:0,res:[],t0:Date.now(),lbl:label(),sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};$('#qpset').hidden=true;$('#qpend').hidden=true;$('#qprun').hidden=false;ask()}
+function start(d){if(!d.length)return;keep(Q.run,true);Q.run={d,i:0,res:[],t0:Date.now(),lbl:label(),sid:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};$('#qpset').hidden=true;$('#qpend').hidden=true;$('#qprun').hidden=false;ask()}
 function label(){const o=Q.opt;const c=o.ch.size===CH.length?'全章':[...o.ch].map(L=>CN[L]).join('・');return c+(o.t==='mc'?'・4択':o.t==='num'?'・計算':TL[o.t]?'・'+TL[o.t]:o.t==='fill'?'・記入':'')+(o.f==='A'?'・頻出度A':o.f==='AB'?'・頻出度A/B':'')+(o.m==='wrong'?'・間違えた問題':'')}
 function ask(){const r=Q.run,q=r.d[r.i],s=SM[q.s];r.done=false;r.g=q.t==='num'&&typeof QGEN!=='undefined'?QGEN.make(q.gen):null;
 $('#qpbar').style.width=(r.i/r.d.length*100)+'%';$('#qpprog').textContent=`${r.i+1} / ${r.d.length}`;
@@ -128,7 +128,7 @@ function done(ok,head,dk){const r=Q.run,q=r.d[r.i];r.done=true;r.res.push([q.id,
 $('#qpfb').innerHTML=`<div class="vd ${ok?'ok':dk?'dk':'ng'}" role="status"><span class="mk" aria-hidden="true">${ok?'○':dk?'？':'×'}</span><b>${ok?'正解':dk?'わからない':'不正解'}</b></div><p>${head}</p><p class="ex">${r.g?md(r.g.e).replace(/\n/g,'<br>'):md(q.e)}</p>${why(q,r)}${q.p?`<p class="aim"><b>出題のねらい</b>${md(q.p)}</p>`:''}${fig(q)}<a class="chip s" style="--c:${LINES[SM[q.s].l].c}" href="#s-${q.s}">${SECN[q.s]} ${esc(SM[q.s].t)} を読む</a>`;
 $('#qpnext').hidden=false;$('#qpnext').textContent=r.i+1<r.d.length?'次の問題':'結果を見る';math($('#qpfb'));$('#qpnext').focus({preventScroll:true});const V=$('#qpfb .vd'),R=V.getBoundingClientRect();if(R.top<0||R.bottom>innerHeight)V.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function next(){const r=Q.run;if(!r)return;if(r.i+1<r.d.length){r.i++;ask()}else finish()}
-/* 解答の保存：1回の出題を1件の記録とし、同じ id で上書きする。途中で本文へ移ったときもそこまでの解答を残す */
+/* 解答の保存：1回の出題を1件の記録とし、同じ id で上書きする。途中で本文へ移ったときもそこまでの解答を残し、クイズに戻ると同じ出題の続きから解ける */
 function keep(r,part){if(!r||r.fin&&part||!r.res.length)return;Q.st.ses=merge(Q.st.ses,[{id:r.sid,ts:Date.now(),l:r.lbl+(part&&r.res.length<r.d.length?'（途中まで）':''),r:r.res.map(x=>x.join(':')).join(';')}]);saveLocal();push()}
 addEventListener('pagehide',()=>keep(Q.run,true));
 function finish(){const r=Q.run;if(!r||r.fin)return;r.fin=true;keep(r)
