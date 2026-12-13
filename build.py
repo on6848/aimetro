@@ -46,7 +46,8 @@ def _one(body):
                 own=re.sub(r'<[^>]+>','',body[e:min(nxt)]).strip()
                 if not re.match(r'[^。：]{1,80}：',own) and body[a:e]=='<li>':
                     rep.append((a,e,'<li class="np">'))
-        elif len(lis)==1 and not body[:m.start()].rstrip().endswith('<li class="np">'):
+        # 重要語（b.k）で始まる項目は独立した用語の説明なので、1つだけでも印を残す
+        elif len(lis)==1 and not body[:m.start()].rstrip().endswith('<li class="np">') and not body.startswith('<li><b class="k">',lis[0]):
             c=' '.join(cls+['one'])
             rep.append((m.start(),m.end(),f'<ul class="{c}"'))
     for a,e,t in sorted(rep,reverse=True): body=body[:a]+t+body[e:]
@@ -289,6 +290,7 @@ for f in sorted(_g.glob(os.path.join(ROOT,'content/quiz/*.json'))):
         else: QUIZ += d
     except Exception as ex: print('quiz parse error', f, ex)
 _QGEN=set(re.findall(r'^(\w+)\(R\)\{', open(os.path.join(ROOT,'src/qgen.js'),encoding='utf8').read(), re.M))  # 計算問題の生成器の名前
+import unicodedata as _ud0
 _seen=set(); _qz=[]; _bad=[]
 for q in QUIZ:
     if q.get('t')=='mc' and (not isinstance(q.get('c'),list) or len(q['c'])!=4 or len(set(q['c']))!=4): _bad.append(q.get('q','')[:30]); continue
@@ -311,6 +313,25 @@ if _badg: print('quiz: unknown figure ids', len(_badg), _badg[:8])
 # 穴埋めの問題文に正解（表記ゆれを含む）が書かれていると、答えが分かってしまう
 _leak=[(q['id'],a) for q in _qz if q.get('t')=='fill' for a in q.get('a',[]) if len(a)>=2 and a.lower() in q['q'].replace('{}','').lower() and a!='ルネット']
 if _leak: print('quiz: fill answer appears in question', len(_leak), _leak[:8])
+# 正解の大部分（人名・修飾語・略語の展開など）が問題文に書かれている穴埋めも、答えが分かってしまう。
+# 正解と問題文に共通する3文字以上の部分が正解の半分以上なら警告する。確かめて問題ないとしたものは content/quiz/leak-ok.txt に id を書く
+def _lcs(a,b):
+    best=''
+    for i in range(len(a)):
+        for j in range(i+len(best)+1,len(a)+1):
+            if a[i:j] in b: best=a[i:j]
+            else: break
+    return best
+_okp=os.path.join(os.path.dirname(os.path.abspath(__file__)),'content','quiz','leak-ok.txt')
+_ok=set(open(_okp).read().split()) if os.path.exists(_okp) else set()
+_part=[]
+for q in _qz:
+    if q.get('t')!='fill' or q['id'] in _ok: continue
+    stem=_ud0.normalize('NFKC',re.sub(r'\*\*','',q['q']).replace('{}','')).lower()
+    for a in q.get('a',[]):
+        A=_ud0.normalize('NFKC',a).lower();c=_lcs(A,stem).strip(' ・-（）()')
+        if len(c)>=3 and len(c)>=0.5*len(A): _part.append((q['id'],a,c));break
+if _part: print('quiz: fill answer partly appears in question', len(_part), _part[:8])
 # 組み合わせ問題は、どの項目にも当てはまらない選択肢（x）がないと、最後の1組が消去法で決まってしまう
 _nox=[q['id'] for q in _qz if q.get('t')=='match' and len(q.get('x') or [])<2]
 if _nox: print('quiz: match without 2+ decoys (x)', len(_nox), _nox[:8])

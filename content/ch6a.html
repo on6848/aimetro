@@ -38,16 +38,16 @@
    <li>「2段階型＝R-CNN系」「1段階型＝YOLO・SSD」の組み合わせが問われやすい。</li>
   </ul></aside>
    <ul class="bl">
-   <li class="advl"><b>IoU（Intersection over Union）</b>：予測の矩形と正解の矩形の重なりの面積を、両者の和集合の面積で割った値である。したがって、IoUは0から1の値をとる。例えば、PASCAL VOCの評価では、IoUが0.5を超える予測を正しい検出とみなす。<cite data-ref="everingham2010pascal"></cite></li>
+   <li class="advl"><b>IoU（Intersection over Union）</b>：予測の矩形と正解の矩形の重なりの面積を、両者の和集合の面積で割った値である。したがって、IoUは0から1の値をとる。例えば、PASCAL VOCの評価では、IoUが0.5を超える予測を正しい検出とみなす<cite data-ref="everingham2010pascal"></cite>。</li>
    </ul>
 <figure class="il" data-fid="f063c28"><svg viewBox="0 0 540 195" role="img" aria-label="正解の矩形と予測の矩形の重なりの面積を和集合の面積で割るIoUの図" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
 <rect x="45" y="40" width="140" height="100" rx="4" fill="url(#dt)" stroke="none"/><rect x="40" y="35" width="140" height="100" rx="4" fill="#fff"/><rect x="105" y="70" width="140" height="100" rx="4" fill="url(#dt)" stroke="none"/><rect x="100" y="65" width="140" height="100" rx="4" fill="#fff"/><rect x="100" y="65" width="80" height="70" fill="#ffd23f"/><rect x="40" y="35" width="140" height="100" rx="4" fill="none"/><rect x="100" y="65" width="140" height="100" rx="4" fill="none" stroke-dasharray="6 5"/><text x="46" y="26" font-size="12" fill="#161616" stroke="none">正解の矩形</text><text x="240" y="182" text-anchor="end" font-size="12" fill="#161616" stroke="none">予測の矩形</text><text x="140" y="105" text-anchor="middle" font-size="12" fill="#161616" stroke="none" font-weight="700">重なり</text><text x="345" y="108" text-anchor="middle" font-size="15" fill="#161616" stroke="none" font-weight="700">IoU ＝</text><rect x="405" y="52" width="90" height="34" rx="4" fill="#ffd23f"/><text x="450" y="73.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">重なり</text><path d="M395 100 L505 100"/><rect x="405" y="114" width="90" height="34" rx="4" fill="#fff"/><text x="450" y="135.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">和集合</text>
 </svg><p class="cap"><b></b>IoUの計算</p></figure>
   <aside class="adv"><ul>
-   <li><b>mAP（mean Average Precision）</b>：クラスごとに適合率–再現率曲線から平均適合率（AP）を求め、全クラスで平均した値である。物体検出の代表的な評価指標である。<cite data-ref="everingham2010pascal"></cite></li>
-   <li><b>NMS（非最大値抑制）</b>：同じ物体に重なって出た複数の矩形のうち、スコアが最大のものを残し、それとのIoUが閾値を超える矩形を削除する後処理である。なお、R-CNNでも用いられた。<cite data-ref="girshick2014rich"></cite></li>
-   <li><b>アンカーボックス</b>：特徴マップの各位置に、あらかじめ大きさと縦横比の異なる基準の矩形を置き、そこからのずれを予測する方式である。例えば、Faster R-CNNは3種類の大きさ×3種類の縦横比で、1位置あたり9個のアンカーを用いた。<cite data-ref="ren2015faster"></cite></li>
-   <li><b>パノプティック品質（PQ）</b>：パノプティックセグメンテーションを1つの指標で評価するために、提案論文で定義された指標である。<cite data-ref="kirillov2019panoptic"></cite></li>
+   <li><b>mAP（mean Average Precision）</b>：クラスごとに適合率–再現率曲線から平均適合率（AP）を求め、全クラスで平均した値である。物体検出の代表的な評価指標である<cite data-ref="everingham2010pascal"></cite>。</li>
+   <li><b>NMS（非最大値抑制）</b>：同じ物体に重なって出た複数の矩形のうち、スコアが最大のものを残し、それとのIoUが閾値を超える矩形を削除する後処理である。なお、R-CNNでも用いられた<cite data-ref="girshick2014rich"></cite>。</li>
+   <li><b>アンカーボックス</b>：特徴マップの各位置に、あらかじめ大きさと縦横比の異なる基準の矩形を置き、そこからのずれを予測する方式である。例えば、Faster R-CNNは3種類の大きさ×3種類の縦横比で、1位置あたり9個のアンカーを用いた<cite data-ref="ren2015faster"></cite>。</li>
+   <li><b>パノプティック品質（PQ）</b>：パノプティックセグメンテーションを1つの指標で評価するために、提案論文で定義された指標である<cite data-ref="kirillov2019panoptic"></cite>。</li>
   </ul></aside>
  </section>
  <section class="ob" data-ic="layers">
@@ -164,14 +164,14 @@
    <li>MobileNetは「深さ方向分離可能畳み込み」、EfficientNetは「複合スケーリング」、MnasNetは「NAS＋推論時間」が対になる。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>ViTのパッチ数</b>：224×224画素の画像を16×16画素のパッチに分けると、\( (224/16)^2 = 14^2 = 196 \) 個のパッチになる。なお、論文の題名「An image is worth 16x16 words」はこのパッチの大きさに由来する。<cite data-ref="dosovitskiy2021image"></cite></li>
-   <li><b>ViTの事前学習</b>：ImageNet程度の中規模のデータでは同程度の大きさのResNetより精度が低く、JFT-300Mなどの大規模なデータで事前学習すると上回る。論文は、「原因は、CNNが持つ局所性などの帰納バイアスをViTが持たないことにある」と述べている。<cite data-ref="dosovitskiy2021image"></cite></li>
-   <li><b>複合スケーリングの式</b>：係数 \( \phi \) を用いて、深さ \( d=\alpha^{\phi} \)、幅 \( w=\beta^{\phi} \)、解像度 \( r=\gamma^{\phi} \) とし、\( \alpha \cdot \beta^2 \cdot \gamma^2 \approx 2 \) の制約を置く。例えば、B0では \( \alpha=1.2,\ \beta=1.1,\ \gamma=1.15 \) である。また、上の制約により、計算量は \( \phi \) が1増えるごとに約2倍になる。<cite data-ref="tan2019efficientnet"></cite></li>
-   <li><b>EfficientNet-B7の性能</b>：ImageNetのtop-1正解率84.3%を、当時の最良のCNNより8.4倍小さく、推論が6.1倍速いモデルで達成した。<cite data-ref="tan2019efficientnet"></cite></li>
-   <li><b>深さ方向分離可能畳み込みの計算量</b>：通常の畳み込みに対する計算量の比は \( \frac{1}{N} + \frac{1}{D_K^2} \) である（\( N \)：出力チャネル数、\( D_K \)：フィルタの一辺）。例えば、3×3のフィルタでは計算量が8〜9分の1になる。<cite data-ref="howard2017mobilenets"></cite></li>
-   <li><b>DenseNetの結合数</b>：\( L \) 層のブロックでは、層どうしの直接の結合が \( L(L+1)/2 \) 本になる。<cite data-ref="huang2017densely"></cite></li>
-   <li><b>SENetの成績</b>：ILSVRC 2017の分類部門でtop-5誤り率2.251%を達成し、前年の優勝モデルから相対で約25%改善した。<cite data-ref="hu2018squeeze"></cite></li>
-   <li><b>Wide ResNetの主張</b>：「16層の幅の広いResNetが、1000層を超える細いResNetを含む従来のResNetより、精度と効率の両方で上回った」と報告されている。<cite data-ref="zagoruyko2016wide"></cite></li>
+   <li><b>ViTのパッチ数</b>：224×224画素の画像を16×16画素のパッチに分けると、\( (224/16)^2 = 14^2 = 196 \) 個のパッチになる。なお、論文の題名「An image is worth 16x16 words」はこのパッチの大きさに由来する<cite data-ref="dosovitskiy2021image"></cite>。</li>
+   <li><b>ViTの事前学習</b>：ImageNet程度の中規模のデータでは同程度の大きさのResNetより精度が低く、JFT-300Mなどの大規模なデータで事前学習すると上回る。論文は、「原因は、CNNが持つ局所性などの帰納バイアスをViTが持たないことにある」と述べている<cite data-ref="dosovitskiy2021image"></cite>。</li>
+   <li><b>複合スケーリングの式</b>：係数 \( \phi \) を用いて、深さ \( d=\alpha^{\phi} \)、幅 \( w=\beta^{\phi} \)、解像度 \( r=\gamma^{\phi} \) とし、\( \alpha \cdot \beta^2 \cdot \gamma^2 \approx 2 \) の制約を置く。例えば、B0では \( \alpha=1.2,\ \beta=1.1,\ \gamma=1.15 \) である。また、上の制約により、計算量は \( \phi \) が1増えるごとに約2倍になる<cite data-ref="tan2019efficientnet"></cite>。</li>
+   <li><b>EfficientNet-B7の性能</b>：ImageNetのtop-1正解率84.3%を、当時の最良のCNNより8.4倍小さく、推論が6.1倍速いモデルで達成した<cite data-ref="tan2019efficientnet"></cite>。</li>
+   <li><b>深さ方向分離可能畳み込みの計算量</b>：通常の畳み込みに対する計算量の比は \( \frac{1}{N} + \frac{1}{D_K^2} \) である（\( N \)：出力チャネル数、\( D_K \)：フィルタの一辺）。例えば、3×3のフィルタでは計算量が8〜9分の1になる<cite data-ref="howard2017mobilenets"></cite>。</li>
+   <li><b>DenseNetの結合数</b>：\( L \) 層のブロックでは、層どうしの直接の結合が \( L(L+1)/2 \) 本になる<cite data-ref="huang2017densely"></cite>。</li>
+   <li><b>SENetの成績</b>：ILSVRC 2017の分類部門でtop-5誤り率2.251%を達成し、前年の優勝モデルから相対で約25%改善した<cite data-ref="hu2018squeeze"></cite>。</li>
+   <li><b>Wide ResNetの主張</b>：「16層の幅の広いResNetが、1000層を超える細いResNetを含む従来のResNetより、精度と効率の両方で上回った」と報告されている<cite data-ref="zagoruyko2016wide"></cite>。</li>
   </ul></aside>
  </section>
  <section class="ob" data-ic="camera">
@@ -201,8 +201,8 @@
    <li>用途から必要なタスクを選ぶ問題が出る。例えば、「位置まで必要」なら物体検出、「形や面積まで必要」ならセグメンテーション、「動作を知りたい」なら姿勢推定である。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>ImageNetの規模</b>：ILSVRCの分類タスクは1000クラスで、学習画像は約120万枚である。このデータで事前学習したモデルが、転移学習の出発点として広く使われる。<cite data-ref="russakovsky2015imagenet"></cite></li>
-   <li><b>AlexNetの成績</b>：ILSVRC 2012でtop-5誤り率15.3%を達成し、2位の26.2%を大きく下回った。<cite data-ref="krizhevsky2012imagenet"></cite></li>
+   <li><b>ImageNetの規模</b>：ILSVRCの分類タスクは1000クラスで、学習画像は約120万枚である。このデータで事前学習したモデルが、転移学習の出発点として広く使われる<cite data-ref="russakovsky2015imagenet"></cite>。</li>
+   <li><b>AlexNetの成績</b>：ILSVRC 2012でtop-5誤り率15.3%を達成し、2位の26.2%を大きく下回った<cite data-ref="krizhevsky2012imagenet"></cite>。</li>
   </ul></aside>
  </section>
 </div>
@@ -226,7 +226,7 @@
    <li>主なタスクは、入力と出力の組み合わせで区別できる。
     <ul>
      <li><b class="k">機械翻訳</b>：ある言語の文を別の言語の文に変換する。
-       <ul><li><b class="k">統計的機械翻訳</b>：対訳の文の組（対訳コーパス）から単語や句の対応の確率を学習し、確率が最も高い訳文を選ぶ方式である。その後、2010年代半ばに、ニューラルネットワークで翻訳するニューラル機械翻訳に置き換わった。<cite data-ref="wu2016google"></cite></li></ul>
+       <ul><li><b class="k">統計的機械翻訳</b>：対訳の文の組（対訳コーパス）から単語や句の対応の確率を学習し、確率が最も高い訳文を選ぶ方式である。その後、2010年代半ばに、ニューラルネットワークで翻訳するニューラル機械翻訳に置き換わった<cite data-ref="wu2016google"></cite>。</li></ul>
       </li>
      <li><b class="k">文書要約</b>：長い文書から要点をまとめた短い文章を作る。大きく分けると、元の文を抜き出す抽出型と、新しい文を作る生成型がある。</li>
      <li><b class="k">質問応答</b>：質問文に対して、与えられた文書や学習した知識から答えを出力する。</li>
@@ -243,8 +243,8 @@
    <li>感情分析は音声処理の節のキーワードでもある。具体的には、テキストでは文から、音声では声の高さや強さなどから感情を推定する。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>統計的機械翻訳の定式化</b>：外国語の文 \( f \) に対し、\( \hat{e} = \arg\max_e P(e)\,P(f \mid e) \) となる訳文 \( e \) を選ぶ。ここで、\( P(e) \) は言語モデル、\( P(f \mid e) \) は翻訳モデルであり、IBMモデルとして定式化された。<cite data-ref="brown1993mathematics"></cite></li>
-   <li><b>ニューラル機械翻訳への移行</b>：Googleのニューラル機械翻訳（GNMT）は、「人手の評価で、それまでのフレーズベースの統計的機械翻訳に比べて翻訳の誤りを平均約60%減らした」と報告された。<cite data-ref="wu2016google"></cite></li>
+   <li><b>統計的機械翻訳の定式化</b>：外国語の文 \( f \) に対し、\( \hat{e} = \arg\max_e P(e)\,P(f \mid e) \) となる訳文 \( e \) を選ぶ。ここで、\( P(e) \) は言語モデル、\( P(f \mid e) \) は翻訳モデルであり、IBMモデルとして定式化された<cite data-ref="brown1993mathematics"></cite>。</li>
+   <li><b>ニューラル機械翻訳への移行</b>：Googleのニューラル機械翻訳（GNMT）は、「人手の評価で、それまでのフレーズベースの統計的機械翻訳に比べて翻訳の誤りを平均約60%減らした」と報告された<cite data-ref="wu2016google"></cite>。</li>
   </ul></aside>
  </section>
  <section class="ob" data-ic="data">
@@ -304,12 +304,12 @@
    <li>BoWとTF-IDFは語順を扱わない。これに対して、語順を一部扱えるのはn-gramである。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>TF-IDFの式</b>：文書 \( d \) の単語 \( t \) について、\( \mathrm{tfidf}(t,d) = \mathrm{tf}(t,d) \times \log \frac{N}{\mathrm{df}(t)} \) と計算する（\( N \)：文書数、\( \mathrm{df}(t) \)：単語 \( t \) を含む文書数）。なお、TF-IDFの計算例の図は、tfを「出現回数÷文書の単語数」、対数を自然対数として計算した。<cite data-ref="salton1988term"></cite></li>
-   <li><b>IDFの起源</b>：多くの文書に出る単語ほど検索での重要度が低いという考え方は、Spärck Jonesが1972年に示した。<cite data-ref="sparckjones1972statistical"></cite></li>
-   <li><b>分布仮説</b>：同じ文脈に現れる単語は似た意味を持つという考え方は、Harrisの1954年の論文にさかのぼる。<cite data-ref="harris1954distributional"></cite></li>
-   <li><b>word2vecの例</b>：原論文は「King」−「Man」＋「Woman」に最も近いベクトルが「Queen」になる例を示した。<cite data-ref="mikolov2013efficient"></cite></li>
-   <li><b>fastTextの部分文字列</b>：単語の前後に境界記号を付け、3〜6文字のn-gramのベクトルの和で単語を表す。<cite data-ref="bojanowski2017enriching"></cite></li>
-   <li><b>ELMoの名前</b>：Embeddings from Language Modelsの略で、双方向の言語モデルの内部状態を組み合わせて単語の表現を作る。<cite data-ref="peters2018deep"></cite></li>
+   <li><b>TF-IDFの式</b>：文書 \( d \) の単語 \( t \) について、\( \mathrm{tfidf}(t,d) = \mathrm{tf}(t,d) \times \log \frac{N}{\mathrm{df}(t)} \) と計算する（\( N \)：文書数、\( \mathrm{df}(t) \)：単語 \( t \) を含む文書数）。なお、TF-IDFの計算例の図は、tfを「出現回数÷文書の単語数」、対数を自然対数として計算した<cite data-ref="salton1988term"></cite>。</li>
+   <li><b>IDFの起源</b>：多くの文書に出る単語ほど検索での重要度が低いという考え方は、Spärck Jonesが1972年に示した<cite data-ref="sparckjones1972statistical"></cite>。</li>
+   <li><b>分布仮説</b>：同じ文脈に現れる単語は似た意味を持つという考え方は、Harrisの1954年の論文にさかのぼる<cite data-ref="harris1954distributional"></cite>。</li>
+   <li><b>word2vecの例</b>：原論文は「King」−「Man」＋「Woman」に最も近いベクトルが「Queen」になる例を示した<cite data-ref="mikolov2013efficient"></cite>。</li>
+   <li><b>fastTextの部分文字列</b>：単語の前後に境界記号を付け、3〜6文字のn-gramのベクトルの和で単語を表す<cite data-ref="bojanowski2017enriching"></cite>。</li>
+   <li><b>ELMoの名前</b>：Embeddings from Language Modelsの略で、双方向の言語モデルの内部状態を組み合わせて単語の表現を作る<cite data-ref="peters2018deep"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Spärck Jonesが1972年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>カレン・スパーク・ジョーンズ（Karen Spärck Jones, 1935–2007）：英国の計算機科学者で、ケンブリッジ大学で情報検索と自然言語処理を研究した。1972年にIDF（逆文書頻度）の考え方を示した。</li>
@@ -357,7 +357,7 @@
   <ul class="bl">
    <li><b class="k">GLUE</b>（General Language Understanding Evaluation）：文の分類、文の類似度、含意関係の判定など、複数の言語理解タスクをまとめたベンチマーク（評価用のデータセットの集まり）である。モデルの汎用的な言語理解の能力を1つのスコアで比べるために使う。</li>
    <li><b class="k">大規模言語モデル (LLM)</b>：大量の文章で学習した、パラメータ数の非常に多い言語モデルである。例えば、表のGPTシリーズやPaLMが該当する。さらに、規模を大きくすると、学習していないタスクを指示や例示を与えることで解けるようになる。
-    <ul><li class="advl">パラメータ数は、BERT-LARGEの約3.4億からPaLMの5400億まで、約4年で1000倍以上になった。<cite data-ref="devlin2019bert"></cite><cite data-ref="chowdhery2023palm"></cite></li></ul>
+    <ul><li class="advl">パラメータ数は、BERT-LARGEの約3.4億からPaLMの5400億まで、約4年で1000倍以上になった<cite data-ref="devlin2019bert"></cite><cite data-ref="chowdhery2023palm"></cite>。</li></ul>
    </li>
   </ul>
 <figure class="il" data-fid="f8fd157"><svg viewBox="0 0 540 218" role="img" aria-label="言語モデルのパラメータ数が2018年から2022年にかけて増えたことを対数目盛で示した棒グラフ" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
@@ -369,13 +369,13 @@
    <li>CECはLSTMの構成要素であり、勾配消失への対策として問われる。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>BERTの規模</b>：BERT-BASEは12層・隠れ層768次元・12ヘッドで約1.1億パラメータ、BERT-LARGEは24層・1024次元・16ヘッドで約3.4億パラメータである。<cite data-ref="devlin2019bert"></cite></li>
-   <li><b>MLMの隠し方</b>：入力の単語の15%を予測の対象に選び、そのうち80%を[MASK]、10%をランダムな単語に置き換え、10%はそのまま残す。これは、ファインチューニング時に[MASK]が現れないことによる差を小さくするためである。<cite data-ref="devlin2019bert"></cite></li>
-   <li><b>GLUEのタスク</b>：CoLA、SST-2、MRPC、STS-B、QQP、MNLI、QNLI、RTE、WNLIの9タスクからなる。なお、BERT-LARGEはGLUEのスコアを80.5に上げた。<cite data-ref="wang2018glue"></cite> <cite data-ref="devlin2019bert"></cite></li>
-   <li><b>Seq2Seqの工夫</b>：原論文は、「入力文の単語の順序を逆にして入力すると翻訳の性能が上がる」と報告した。その理由は、「入力の文頭と出力の文頭の距離が短くなるため」と説明されている。<cite data-ref="sutskever2014sequence"></cite></li>
-   <li><b>スケーリング則</b>：言語モデルの損失は、パラメータ数・データ量・計算量のそれぞれについてべき乗則に従って減少し、この傾向は7桁以上の範囲で成り立つ。一方で、層の幅や深さなどの形の影響は、広い範囲で小さい。<cite data-ref="kaplan2020scaling"></cite></li>
-   <li><b>In-context learning</b>：1750億パラメータのGPT-3は、重みを更新せず、プロンプトに数個の例（few-shot）を書くことで多くのタスクを解いた。<cite data-ref="brown2020language"></cite></li>
-   <li><b>LLMの規模の数値</b>：GPT-2の最大のモデルは15億パラメータ、PaLMは5400億パラメータである。<cite data-ref="radford2019language"></cite> <cite data-ref="chowdhery2023palm"></cite></li>
+   <li><b>BERTの規模</b>：BERT-BASEは12層・隠れ層768次元・12ヘッドで約1.1億パラメータ、BERT-LARGEは24層・1024次元・16ヘッドで約3.4億パラメータである<cite data-ref="devlin2019bert"></cite>。</li>
+   <li><b>MLMの隠し方</b>：入力の単語の15%を予測の対象に選び、そのうち80%を[MASK]、10%をランダムな単語に置き換え、10%はそのまま残す。これは、ファインチューニング時に[MASK]が現れないことによる差を小さくするためである<cite data-ref="devlin2019bert"></cite>。</li>
+   <li><b>GLUEのタスク</b>：CoLA、SST-2、MRPC、STS-B、QQP、MNLI、QNLI、RTE、WNLIの9タスクからなる。なお、BERT-LARGEはGLUEのスコアを80.5に上げた<cite data-ref="wang2018glue"></cite> <cite data-ref="devlin2019bert"></cite>。</li>
+   <li><b>Seq2Seqの工夫</b>：原論文は、「入力文の単語の順序を逆にして入力すると翻訳の性能が上がる」と報告した。その理由は、「入力の文頭と出力の文頭の距離が短くなるため」と説明されている<cite data-ref="sutskever2014sequence"></cite>。</li>
+   <li><b>スケーリング則</b>：言語モデルの損失は、パラメータ数・データ量・計算量のそれぞれについてべき乗則に従って減少し、この傾向は7桁以上の範囲で成り立つ。一方で、層の幅や深さなどの形の影響は、広い範囲で小さい<cite data-ref="kaplan2020scaling"></cite>。</li>
+   <li><b>In-context learning</b>：1750億パラメータのGPT-3は、重みを更新せず、プロンプトに数個の例（few-shot）を書くことで多くのタスクを解いた<cite data-ref="brown2020language"></cite>。</li>
+   <li><b>LLMの規模の数値</b>：GPT-2の最大のモデルは15億パラメータ、PaLMは5400億パラメータである<cite data-ref="radford2019language"></cite> <cite data-ref="chowdhery2023palm"></cite>。</li>
   </ul></aside>
  </section>
  <section class="ob" data-ic="globe">
@@ -403,7 +403,7 @@
    <li>ハルシネーションの対策としてRAGが問われる。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>RAG（Retrieval-Augmented Generation）</b>：生成モデルに、文書の検索器で取り出した文書を入力として与える方式で、2020年にLewisらが提案した。実際に、「知識を必要とする質問応答で、検索を使わないモデルより正確な回答を生成した」と報告されている。<cite data-ref="lewis2020retrieval"></cite></li>
+   <li><b>RAG（Retrieval-Augmented Generation）</b>：生成モデルに、文書の検索器で取り出した文書を入力として与える方式で、2020年にLewisらが提案した。実際に、「知識を必要とする質問応答で、検索を使わないモデルより正確な回答を生成した」と報告されている<cite data-ref="lewis2020retrieval"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="2020年にLewisら"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>パトリック・ルイス（Patrick Lewis）：自然言語処理の研究者。Facebook AI Research（現Meta）とユニバーシティ・カレッジ・ロンドン（UCL）に所属していた2020年に、RAGの論文を筆頭著者として発表した。</li>
@@ -429,7 +429,7 @@
    <li>「誰が話したか」は話者識別であり、「何を話したか」を求める音声認識と区別する。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>音声認識へのディープラーニングの導入</b>：HMMの出力確率の計算に深層ニューラルネットワーク（DNN）を用いるDNN-HMMが、従来のGMM-HMM（混合ガウス分布を用いる方式）を複数の音声認識の課題で上回ったことが、2012年に複数の研究機関の共同で報告された。<cite data-ref="hinton2012deep"></cite></li>
+   <li><b>音声認識へのディープラーニングの導入</b>：HMMの出力確率の計算に深層ニューラルネットワーク（DNN）を用いるDNN-HMMが、従来のGMM-HMM（混合ガウス分布を用いる方式）を複数の音声認識の課題で上回ったことが、2012年に複数の研究機関の共同で報告された<cite data-ref="hinton2012deep"></cite>。</li>
   </ul></aside>
  </section>
  <section class="ob" data-ic="chart">
@@ -501,13 +501,13 @@
    <li>音素は「意味を区別する最小の音の単位」である。これに対して、音韻は言語ごとの音の体系を指す。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>標本化定理</b>：信号に含まれる最高の周波数を \( f_{\max} \) とすると、標本化周波数 \( f_s \) を \( 2f_{\max} \) より大きくすれば元の信号を復元できる。ここで、\( f_s/2 \) をナイキスト周波数と呼び、これを超える成分は折り返し雑音（エイリアシング）になる。<cite data-ref="shannon1949communication"></cite></li>
-   <li><b>音楽CDの形式</b>：音楽CDは標本化周波数44.1 kHz、量子化16ビット、2チャネルのPCMである。したがって、この場合のナイキスト周波数は22.05 kHzであり、人間の可聴域の上限とされる約20 kHzを上回る。<cite data-ref="iec60908"></cite></li>
-   <li><b>FFTの計算量</b>：データ数 \( N \) の離散フーリエ変換をそのまま計算すると \( O(N^2) \) の計算量がかかる。これに対して、FFTは \( O(N \log N) \) で計算する。なお、CooleyとTukeyが1965年に発表した。<cite data-ref="cooley1965algorithm"></cite></li>
-   <li><b>メル尺度の式</b>：周波数 \( f \)［Hz］からメル値 \( m \) への変換には \( m = 2595 \log_{10}\left(1 + \frac{f}{700}\right) \) が広く使われる。この式では、1000 Hzが約1000 melになる。<cite data-ref="oshaughnessy1987speech"></cite></li>
-   <li><b>メル尺度の起源</b>：音の高さの感じ方を心理実験で測った尺度として、1937年にStevensらが提案した。<cite data-ref="stevens1937scale"></cite></li>
-   <li><b>MFCCの評価</b>：DavisとMermelsteinは1980年に、「単語音声の認識でMFCCは他の特徴量より高い認識率を示す」と報告した。<cite data-ref="davis1980comparison"></cite></li>
-   <li><b>フォルマントと母音</b>：英語の母音について、話者ごとのF1とF2を測定し、F1–F2の平面で母音がおおむね分かれることを示した研究が知られている。<cite data-ref="peterson1952control"></cite></li>
+   <li><b>標本化定理</b>：信号に含まれる最高の周波数を \( f_{\max} \) とすると、標本化周波数 \( f_s \) を \( 2f_{\max} \) より大きくすれば元の信号を復元できる。ここで、\( f_s/2 \) をナイキスト周波数と呼び、これを超える成分は折り返し雑音（エイリアシング）になる<cite data-ref="shannon1949communication"></cite>。</li>
+   <li><b>音楽CDの形式</b>：音楽CDは標本化周波数44.1 kHz、量子化16ビット、2チャネルのPCMである。したがって、この場合のナイキスト周波数は22.05 kHzであり、人間の可聴域の上限とされる約20 kHzを上回る<cite data-ref="iec60908"></cite>。</li>
+   <li><b>FFTの計算量</b>：データ数 \( N \) の離散フーリエ変換をそのまま計算すると \( O(N^2) \) の計算量がかかる。これに対して、FFTは \( O(N \log N) \) で計算する。なお、CooleyとTukeyが1965年に発表した<cite data-ref="cooley1965algorithm"></cite>。</li>
+   <li><b>メル尺度の式</b>：周波数 \( f \)［Hz］からメル値 \( m \) への変換には \( m = 2595 \log_{10}\left(1 + \frac{f}{700}\right) \) が広く使われる。この式では、1000 Hzが約1000 melになる<cite data-ref="oshaughnessy1987speech"></cite>。</li>
+   <li><b>メル尺度の起源</b>：音の高さの感じ方を心理実験で測った尺度として、1937年にStevensらが提案した<cite data-ref="stevens1937scale"></cite>。</li>
+   <li><b>MFCCの評価</b>：DavisとMermelsteinは1980年に、「単語音声の認識でMFCCは他の特徴量より高い認識率を示す」と報告した<cite data-ref="davis1980comparison"></cite>。</li>
+   <li><b>フォルマントと母音</b>：英語の母音について、話者ごとのF1とF2を測定し、F1–F2の平面で母音がおおむね分かれることを示した研究が知られている<cite data-ref="peterson1952control"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="CooleyとTukey"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>ジェームズ・クーリー（James Cooley, 1926–2016）：米国の数学者で、IBMの研究所に勤めた。1965年にテューキーとともにFFT（高速フーリエ変換）のアルゴリズムを発表した。</li>
@@ -577,9 +577,9 @@
    <li>HMMは従来の音声認識の音響モデルとして問われる。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>HMMの3つの基本問題</b>：観測系列の確率の計算（前向きアルゴリズム）、最も確からしい状態系列の推定（ビタビアルゴリズム）、パラメータの学習（バウム・ウェルチアルゴリズム）の3つである。<cite data-ref="rabiner1989tutorial"></cite></li>
-   <li><b>CTCの提案</b>：Gravesらが2006年に提案し、「事前に区切られていない系列データに、RNNで直接ラベルを付けられる」と示した。<cite data-ref="graves2006connectionist"></cite></li>
-   <li><b>WaveNetの出力</b>：16ビットの音声の値をμ-law変換で256段階に量子化し、各時刻の値をソフトマックスで256クラスの分類として予測する。さらに、話者のIDを条件として与えると、1つのモデルで複数の話者の声を生成できる。<cite data-ref="vandenoord2016wavenet"></cite></li>
+   <li><b>HMMの3つの基本問題</b>：観測系列の確率の計算（前向きアルゴリズム）、最も確からしい状態系列の推定（ビタビアルゴリズム）、パラメータの学習（バウム・ウェルチアルゴリズム）の3つである<cite data-ref="rabiner1989tutorial"></cite>。</li>
+   <li><b>CTCの提案</b>：Gravesらが2006年に提案し、「事前に区切られていない系列データに、RNNで直接ラベルを付けられる」と示した<cite data-ref="graves2006connectionist"></cite>。</li>
+   <li><b>WaveNetの出力</b>：16ビットの音声の値をμ-law変換で256段階に量子化し、各時刻の値をソフトマックスで256クラスの分類として予測する。さらに、話者のIDを条件として与えると、1つのモデルで複数の話者の声を生成できる<cite data-ref="vandenoord2016wavenet"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Gravesらが2006年"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>アレックス・グレイヴス（Alex Graves）：RNNを研究する計算機科学者で、スイスの研究所IDSIAで研究し、のちにDeepMindに所属した。2006年にCTC（Connectionist Temporal Classification）を提案した。</li>
@@ -607,7 +607,7 @@
    <li>サービスと技術の対応が問われる。例えば、音声アシスタントは音声認識と音声合成の組み合わせ、議事録は音声認識、電話の本人確認は話者照合である。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>WaveNetの評価</b>：英語と中国語の音声合成で、従来のパラメトリック方式と波形接続方式のいずれよりも、聞き手による自然さの評価が高かった。<cite data-ref="vandenoord2016wavenet"></cite></li>
+   <li><b>WaveNetの評価</b>：英語と中国語の音声合成で、従来のパラメトリック方式と波形接続方式のいずれよりも、聞き手による自然さの評価が高かった<cite data-ref="vandenoord2016wavenet"></cite>。</li>
   </ul></aside>
  </section>
 </div>
@@ -681,17 +681,17 @@
    <li>PPOは「クリップ」で方策の大きな変化を抑える。また、連続値制御にも使える。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>DQNの成果</b>：2015年のNature誌の論文で、「同じ構造とハイパーパラメータのDQNが、49種類のAtari 2600のゲームでプロのゲームテスターに匹敵する水準に達した」と報告された。なお、入力は画面の画素と得点である。<cite data-ref="mnih2015human"></cite></li>
-   <li><b>ダブルDQNの目標値</b>：\( y = r + \gamma\, Q_{\text{target}}\bigl(s', \arg\max_{a} Q(s', a)\bigr) \) と計算する。つまり、行動の選択（\( \arg\max \)）とその評価に別のネットワークを使う。<cite data-ref="vanhasselt2016deep"></cite></li>
-   <li><b>デュエリングの合成</b>：\( Q(s,a) = V(s) + A(s,a) - \frac{1}{|\mathcal{A}|}\sum_{a'} A(s,a') \) と合成する。ここで、アドバンテージの平均を引くのは、VとAの分け方を一意に決めるためである。<cite data-ref="wang2016dueling"></cite></li>
-   <li><b>ノイジーネットワーク</b>：重みを平均と標準偏差のパラメータで表し、標準偏差も勾配法で学習する。<cite data-ref="fortunato2018noisy"></cite></li>
-   <li><b>Rainbowの構成</b>：6つの拡張の組み合わせが、Atari 2600の57種類のゲームでデータ効率と最終的な性能の両方で当時の最高水準を示した。<cite data-ref="hessel2018rainbow"></cite> 優先度付き経験再生は2016年にSchaulらが提案した。<cite data-ref="schaul2016prioritized"></cite></li>
-   <li><b>PPOのクリップ</b>：確率比を \( r_t(\theta) = \pi_\theta(a_t|s_t)/\pi_{\theta_{\text{old}}}(a_t|s_t) \)、アドバンテージを \( \hat{A}_t \) として、\( L^{\text{CLIP}} = \hat{\mathbb{E}}_t\bigl[\min\bigl(r_t \hat{A}_t,\ \mathrm{clip}(r_t, 1-\varepsilon, 1+\varepsilon)\hat{A}_t\bigr)\bigr] \) を最大化する。なお、論文の7つの連続値制御の課題での比較では、\( \varepsilon = 0.2 \) が0.1と0.3より高い平均スコアを示した。<cite data-ref="schulman2017proximal"></cite></li>
-   <li><b>A3Cの特徴</b>：「GPUの代わりに1台のマルチコアCPUで学習し、当時の最高水準の手法の半分の学習時間で、Atariのゲームでの性能を上回った」と報告された。<cite data-ref="mnih2016asynchronous"></cite></li>
-   <li><b>APE-Xの構成</b>：経験の生成（Actor）と学習（Learner）を分離し、Actorが経験とともに初期の優先度を計算してバッファに送る。<cite data-ref="horgan2018distributed"></cite></li>
-   <li><b>Agent57の主張</b>：論文は、Agent57について「Atariの57種類のゲームのすべてで人間の標準的な基準を上回った、最初の深層強化学習のエージェントである」と述べている。<cite data-ref="badia2020agent57"></cite></li>
-   <li><b>連続値制御のDDPG</b>：DQNの考え方（経験再生、ターゲットネットワーク）をActor-Critic型に取り入れ、連続値の行動を扱えるようにした手法である。<cite data-ref="lillicrap2016continuous"></cite></li>
-   <li><b>状態表現学習の整理</b>：制御のための状態表現学習の手法を、自己符号化器による再構成、順モデル・逆モデルの学習などに分類して整理した論文がある。<cite data-ref="lesort2018state"></cite></li>
+   <li><b>DQNの成果</b>：2015年のNature誌の論文で、「同じ構造とハイパーパラメータのDQNが、49種類のAtari 2600のゲームでプロのゲームテスターに匹敵する水準に達した」と報告された。なお、入力は画面の画素と得点である<cite data-ref="mnih2015human"></cite>。</li>
+   <li><b>ダブルDQNの目標値</b>：\( y = r + \gamma\, Q_{\text{target}}\bigl(s', \arg\max_{a} Q(s', a)\bigr) \) と計算する。つまり、行動の選択（\( \arg\max \)）とその評価に別のネットワークを使う<cite data-ref="vanhasselt2016deep"></cite>。</li>
+   <li><b>デュエリングの合成</b>：\( Q(s,a) = V(s) + A(s,a) - \frac{1}{|\mathcal{A}|}\sum_{a'} A(s,a') \) と合成する。ここで、アドバンテージの平均を引くのは、VとAの分け方を一意に決めるためである<cite data-ref="wang2016dueling"></cite>。</li>
+   <li><b>ノイジーネットワーク</b>：重みを平均と標準偏差のパラメータで表し、標準偏差も勾配法で学習する<cite data-ref="fortunato2018noisy"></cite>。</li>
+   <li><b>Rainbowの構成</b>：6つの拡張の組み合わせが、Atari 2600の57種類のゲームでデータ効率と最終的な性能の両方で当時の最高水準を示した<cite data-ref="hessel2018rainbow"></cite>。 優先度付き経験再生は2016年にSchaulらが提案した<cite data-ref="schaul2016prioritized"></cite>。</li>
+   <li><b>PPOのクリップ</b>：確率比を \( r_t(\theta) = \pi_\theta(a_t|s_t)/\pi_{\theta_{\text{old}}}(a_t|s_t) \)、アドバンテージを \( \hat{A}_t \) として、\( L^{\text{CLIP}} = \hat{\mathbb{E}}_t\bigl[\min\bigl(r_t \hat{A}_t,\ \mathrm{clip}(r_t, 1-\varepsilon, 1+\varepsilon)\hat{A}_t\bigr)\bigr] \) を最大化する。なお、論文の7つの連続値制御の課題での比較では、\( \varepsilon = 0.2 \) が0.1と0.3より高い平均スコアを示した<cite data-ref="schulman2017proximal"></cite>。</li>
+   <li><b>A3Cの特徴</b>：「GPUの代わりに1台のマルチコアCPUで学習し、当時の最高水準の手法の半分の学習時間で、Atariのゲームでの性能を上回った」と報告された<cite data-ref="mnih2016asynchronous"></cite>。</li>
+   <li><b>APE-Xの構成</b>：経験の生成（Actor）と学習（Learner）を分離し、Actorが経験とともに初期の優先度を計算してバッファに送る<cite data-ref="horgan2018distributed"></cite>。</li>
+   <li><b>Agent57の主張</b>：論文は、Agent57について「Atariの57種類のゲームのすべてで人間の標準的な基準を上回った、最初の深層強化学習のエージェントである」と述べている<cite data-ref="badia2020agent57"></cite>。</li>
+   <li><b>連続値制御のDDPG</b>：DQNの考え方（経験再生、ターゲットネットワーク）をActor-Critic型に取り入れ、連続値の行動を扱えるようにした手法である<cite data-ref="lillicrap2016continuous"></cite>。</li>
+   <li><b>状態表現学習の整理</b>：制御のための状態表現学習の手法を、自己符号化器による再構成、順モデル・逆モデルの学習などに分類して整理した論文がある<cite data-ref="lesort2018state"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="2016年にSchaulら"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>トム・シャウル（Tom Schaul）：DeepMindに所属する強化学習の研究者。2016年に、学習に役立つ経験ほど優先して再生する優先度付き経験再生を提案した。この手法はRainbowの構成要素の1つ。</li>
@@ -754,14 +754,14 @@
    <li>RLHFの3段階の順序と、強化学習の段階でPPOを使うことが問われる。</li>
   </ul></aside>
   <aside class="adv"><ul>
-   <li><b>AlphaStarの成績</b>：StarCraft IIの3種族すべてでグランドマスターの水準に達し、公式にランク付けされた人間のプレイヤーの99.8%を上回った（2019年、Nature誌）。<cite data-ref="vinyals2019grandmaster"></cite></li>
-   <li><b>OpenAI Fiveの成績</b>：Dota 2の世界王者のチーム「OG」に勝利し、eスポーツで世界王者を破った最初のAIシステムとなった。なお、学習には10か月にわたる分散学習の仕組みを用いた。<cite data-ref="berner2019dota"></cite></li>
-   <li><b>ドメインランダマイゼーションの成果</b>：Tobinらは、「実画像を一切使わず、ランダムな質感のシミュレーション画像のみで学習した物体の位置の検出器が、実世界で約1.5 cmの精度を示した」と報告した。<cite data-ref="tobin2017domain"></cite></li>
-   <li><b>残差強化学習の提案</b>：Johanninkらは、従来のフィードバック制御で解きやすい部分を制御器に任せ、残りを強化学習で学習する方法を、実機のブロックの組み立て作業で示した。<cite data-ref="johannink2019residual"></cite></li>
-   <li><b>ポテンシャルに基づく報酬成形</b>：状態の関数 \( \Phi \) を用いて補助の報酬を \( F(s, s') = \gamma \Phi(s') - \Phi(s) \) の形にすると、最適な方策が変わらないことが証明されている。<cite data-ref="ng1999policy"></cite></li>
-   <li><b>オフライン強化学習の分布シフト</b>：学習した方策がデータを集めた方策と異なる行動を選ぶと、その行動の価値の推定に誤差が生じ、誤差が学習で増幅される。これがオフライン強化学習の中心的な課題であると整理されている。<cite data-ref="levine2020offline"></cite></li>
-   <li><b>RLHFの起源</b>：Christianoらは2017年に、「人間が2つの行動の軌跡を比べた選好から報酬を学習し、ロボットの制御やAtariのゲームを学習できる」と示した。<cite data-ref="christiano2017deep"></cite></li>
-   <li><b>InstructGPT</b>：RLHFで調整した13億パラメータのInstructGPTの出力は、100倍以上のパラメータを持つ1750億パラメータのGPT-3の出力より、人間の評価者に好まれた。<cite data-ref="ouyang2022training"></cite></li>
+   <li><b>AlphaStarの成績</b>：StarCraft IIの3種族すべてでグランドマスターの水準に達し、公式にランク付けされた人間のプレイヤーの99.8%を上回った（2019年、Nature誌）<cite data-ref="vinyals2019grandmaster"></cite>。</li>
+   <li><b>OpenAI Fiveの成績</b>：Dota 2の世界王者のチーム「OG」に勝利し、eスポーツで世界王者を破った最初のAIシステムとなった。なお、学習には10か月にわたる分散学習の仕組みを用いた<cite data-ref="berner2019dota"></cite>。</li>
+   <li><b>ドメインランダマイゼーションの成果</b>：Tobinらは、「実画像を一切使わず、ランダムな質感のシミュレーション画像のみで学習した物体の位置の検出器が、実世界で約1.5 cmの精度を示した」と報告した<cite data-ref="tobin2017domain"></cite>。</li>
+   <li><b>残差強化学習の提案</b>：Johanninkらは、従来のフィードバック制御で解きやすい部分を制御器に任せ、残りを強化学習で学習する方法を、実機のブロックの組み立て作業で示した<cite data-ref="johannink2019residual"></cite>。</li>
+   <li><b>ポテンシャルに基づく報酬成形</b>：状態の関数 \( \Phi \) を用いて補助の報酬を \( F(s, s') = \gamma \Phi(s') - \Phi(s) \) の形にすると、最適な方策が変わらないことが証明されている<cite data-ref="ng1999policy"></cite>。</li>
+   <li><b>オフライン強化学習の分布シフト</b>：学習した方策がデータを集めた方策と異なる行動を選ぶと、その行動の価値の推定に誤差が生じ、誤差が学習で増幅される。これがオフライン強化学習の中心的な課題であると整理されている<cite data-ref="levine2020offline"></cite>。</li>
+   <li><b>RLHFの起源</b>：Christianoらは2017年に、「人間が2つの行動の軌跡を比べた選好から報酬を学習し、ロボットの制御やAtariのゲームを学習できる」と示した<cite data-ref="christiano2017deep"></cite>。</li>
+   <li><b>InstructGPT</b>：RLHFで調整した13億パラメータのInstructGPTの出力は、100倍以上のパラメータを持つ1750億パラメータのGPT-3の出力より、人間の評価者に好まれた<cite data-ref="ouyang2022training"></cite>。</li>
   </ul></aside>
   <aside class="pt2" data-k="memo" data-at="Tobinらは"><div class="bh"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>メモ</div><ul>
    <li>ジョシュ・トビン（Josh Tobin）：ロボット学習の研究者で、OpenAIとカリフォルニア大学バークレー校で研究した。2017年に、「ドメインランダマイゼーションでシミュレーションのみから実世界の物体検出器を学習できる」と示した。</li>

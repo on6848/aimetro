@@ -1167,3 +1167,8 @@ ul.bl>li:not(.np)+li.np,ul.bl:has(>li:not(.np):last-child)+ul.bl>li.np:first-chi
 /* 章のカード：選んだ章は白地に黒い枠、選んでいない章は薄く表示する */
 #qpset .chip.qch[aria-pressed=true]{background:var(--bg)}
 #qpset .chip.qch[aria-pressed=false]{opacity:.4}
+/* 発展の枠の下の余白：ページ表示では下の余白を行の高さ（20px）の整数倍に切り捨てるため、14px だと 0 になり、次の文が影に接していた。1行分を確保する */
+.adv{margin-bottom:22px}
+/* 表の列のまとまりを分ける縦線（class="vl" のセルの左）。縦に積んで表示する幅では引かない */
+@media(min-width:601px){.tx figure.tb :is(th,td).vl{border-left:1.5px solid var(--ink)}}
+html.paged .tx figure.tb :is(th,td).vl{border-left:1.5px solid var(--ink)}
