@@ -44,7 +44,7 @@
 <rect x="45" y="40" width="140" height="100" rx="4" fill="url(#dt)" stroke="none"/><rect x="40" y="35" width="140" height="100" rx="4" fill="#fff"/><rect x="105" y="70" width="140" height="100" rx="4" fill="url(#dt)" stroke="none"/><rect x="100" y="65" width="140" height="100" rx="4" fill="#fff"/><rect x="100" y="65" width="80" height="70" fill="#ffd23f"/><rect x="40" y="35" width="140" height="100" rx="4" fill="none"/><rect x="100" y="65" width="140" height="100" rx="4" fill="none" stroke-dasharray="6 5"/><text x="46" y="26" font-size="12" fill="#161616" stroke="none">正解の矩形</text><text x="240" y="182" text-anchor="end" font-size="12" fill="#161616" stroke="none">予測の矩形</text><text x="140" y="105" text-anchor="middle" font-size="12" fill="#161616" stroke="none" font-weight="700">重なり</text><text x="345" y="108" text-anchor="middle" font-size="15" fill="#161616" stroke="none" font-weight="700">IoU ＝</text><rect x="405" y="52" width="90" height="34" rx="4" fill="#ffd23f"/><text x="450" y="73.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">重なり</text><path d="M395 100 L505 100"/><rect x="405" y="114" width="90" height="34" rx="4" fill="#fff"/><text x="450" y="135.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">和集合</text>
 </svg><p class="cap"><b></b>IoUの計算</p></figure>
   <aside class="adv"><ul>
-   <li><b>mAP（mean Average Precision）</b>：クラスごとに適合率–再現率曲線から平均適合率（AP）を求め、全クラスで平均した値である。なお、物体検出の代表的な評価指標である。<cite data-ref="everingham2010pascal"></cite></li>
+   <li><b>mAP（mean Average Precision）</b>：クラスごとに適合率–再現率曲線から平均適合率（AP）を求め、全クラスで平均した値である。物体検出の代表的な評価指標である。<cite data-ref="everingham2010pascal"></cite></li>
    <li><b>NMS（非最大値抑制）</b>：同じ物体に重なって出た複数の矩形のうち、スコアが最大のものを残し、それとのIoUが閾値を超える矩形を削除する後処理である。なお、R-CNNでも用いられた。<cite data-ref="girshick2014rich"></cite></li>
    <li><b>アンカーボックス</b>：特徴マップの各位置に、あらかじめ大きさと縦横比の異なる基準の矩形を置き、そこからのずれを予測する方式である。例えば、Faster R-CNNは3種類の大きさ×3種類の縦横比で、1位置あたり9個のアンカーを用いた。<cite data-ref="ren2015faster"></cite></li>
    <li><b>パノプティック品質（PQ）</b>：パノプティックセグメンテーションを1つの指標で評価するために、提案論文で定義された指標である。<cite data-ref="kirillov2019panoptic"></cite></li>
@@ -76,7 +76,7 @@
 <rect x="205" y="20" width="140" height="36" rx="8" fill="url(#dt)" stroke="none"/><rect x="200" y="15" width="140" height="36" rx="8" fill="#fff"/><text x="270" y="37.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">前の層</text><path d="M270 51 L270 70 L75 70 L75 90"/><path d="M71.5 83.9 L75 90 L78.5 83.9"/><rect x="25" y="97" width="110" height="48" rx="8" fill="url(#dt)" stroke="none"/><rect x="20" y="92" width="110" height="48" rx="8" fill="#fff"/><text x="75" y="120.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">1×1畳み込み</text><path d="M75 140 L75 160 L270 160 L270 178"/><path d="M266.5 171.9 L270 178 L273.5 171.9"/><path d="M270 51 L270 70 L205 70 L205 90"/><path d="M201.5 83.9 L205 90 L208.5 83.9"/><rect x="155" y="97" width="110" height="48" rx="8" fill="url(#dt)" stroke="none"/><rect x="150" y="92" width="110" height="48" rx="8" fill="#fff"/><text x="205" y="120.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">1×1→3×3</text><path d="M205 140 L205 160 L270 160 L270 178"/><path d="M266.5 171.9 L270 178 L273.5 171.9"/><path d="M270 51 L270 70 L335 70 L335 90"/><path d="M331.5 83.9 L335 90 L338.5 83.9"/><rect x="285" y="97" width="110" height="48" rx="8" fill="url(#dt)" stroke="none"/><rect x="280" y="92" width="110" height="48" rx="8" fill="#fff"/><text x="335" y="120.5" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">1×1→5×5</text><path d="M335 140 L335 160 L270 160 L270 178"/><path d="M266.5 171.9 L270 178 L273.5 171.9"/><path d="M270 51 L270 70 L465 70 L465 90"/><path d="M461.5 83.9 L465 90 L468.5 83.9"/><rect x="415" y="97" width="110" height="48" rx="8" fill="url(#dt)" stroke="none"/><rect x="410" y="92" width="110" height="48" rx="8" fill="#fff"/><text x="465" y="112.4" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">プーリング</text><text x="465" y="128.6" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none">→1×1</text><path d="M465 140 L465 160 L270 160 L270 178"/><path d="M266.5 171.9 L270 178 L273.5 171.9"/><rect x="165" y="185" width="220" height="36" rx="8" fill="url(#dt)" stroke="none"/><rect x="160" y="180" width="220" height="36" rx="8" fill="#ffd23f"/><text x="270" y="202.7" text-anchor="middle" font-size="13" fill="#161616" stroke="none">チャネル方向に連結</text>
 </svg><p class="cap"><b></b>Inceptionモジュールの構造</p></figure>
   <ul class="bl">
-   <li><b class="k">ResNet</b>：層の入力を出力に足すスキップ結合（残差結合）を持つCNNである。なお、2015年のILSVRCで、最大152層のモデルを用いて優勝した。
+   <li><b class="k">ResNet</b>：層の入力を出力に足すスキップ結合（残差結合）を持つCNNである。2015年のILSVRCで、最大152層のモデルを用いて優勝した。
     <ul><li>層を深くすると、訓練データに対する誤差まで大きくなる問題（<b>劣化問題</b>）があった。原論文は、この問題を過学習ではなく最適化の難しさによるものとした。そこで、スキップ結合は、層が恒等写像からの差分（残差）を学習すればよい形にして最適化を容易にし、勾配を前の層へ伝える経路にもなる。これにより、100層を超えるネットワークの学習が可能になった。</li>
      <li><b class="k">Wide ResNet</b>：ResNetの層を浅くし、代わりに各層のチャネル数（幅）を広げたモデルである。その結果、少ない層数で同等以上の精度を得られ、並列計算の効率も高い。
        <ul><li>各層のチャネル数を、元のResNetの \( k \) 倍（\( k \)：幅の倍率）に広げる。</li></ul></li></ul>
@@ -165,7 +165,7 @@
   </ul></aside>
   <aside class="adv"><ul>
    <li><b>ViTのパッチ数</b>：224×224画素の画像を16×16画素のパッチに分けると、\( (224/16)^2 = 14^2 = 196 \) 個のパッチになる。なお、論文の題名「An image is worth 16x16 words」はこのパッチの大きさに由来する。<cite data-ref="dosovitskiy2021image"></cite></li>
-   <li><b>ViTの事前学習</b>：ImageNet程度の中規模のデータでは同程度の大きさのResNetより精度が低く、JFT-300Mなどの大規模なデータで事前学習すると上回る。なお、論文は、「原因は、CNNが持つ局所性などの帰納バイアスをViTが持たないことにある」と述べている。<cite data-ref="dosovitskiy2021image"></cite></li>
+   <li><b>ViTの事前学習</b>：ImageNet程度の中規模のデータでは同程度の大きさのResNetより精度が低く、JFT-300Mなどの大規模なデータで事前学習すると上回る。論文は、「原因は、CNNが持つ局所性などの帰納バイアスをViTが持たないことにある」と述べている。<cite data-ref="dosovitskiy2021image"></cite></li>
    <li><b>複合スケーリングの式</b>：係数 \( \phi \) を用いて、深さ \( d=\alpha^{\phi} \)、幅 \( w=\beta^{\phi} \)、解像度 \( r=\gamma^{\phi} \) とし、\( \alpha \cdot \beta^2 \cdot \gamma^2 \approx 2 \) の制約を置く。例えば、B0では \( \alpha=1.2,\ \beta=1.1,\ \gamma=1.15 \) である。また、上の制約により、計算量は \( \phi \) が1増えるごとに約2倍になる。<cite data-ref="tan2019efficientnet"></cite></li>
    <li><b>EfficientNet-B7の性能</b>：ImageNetのtop-1正解率84.3%を、当時の最良のCNNより8.4倍小さく、推論が6.1倍速いモデルで達成した。<cite data-ref="tan2019efficientnet"></cite></li>
    <li><b>深さ方向分離可能畳み込みの計算量</b>：通常の畳み込みに対する計算量の比は \( \frac{1}{N} + \frac{1}{D_K^2} \) である（\( N \)：出力チャネル数、\( D_K \)：フィルタの一辺）。例えば、3×3のフィルタでは計算量が8〜9分の1になる。<cite data-ref="howard2017mobilenets"></cite></li>
@@ -179,7 +179,7 @@
   <ul class="bl">
    <li><b>製造業の外観検査</b>：製品画像から傷や汚れなどの不良を識別・検出する。これにより、目視検査の負担と、検査員による判定のばらつきを減らす。</li>
    <li><b>自動運転・運転支援</b>：物体検出で歩行者や車両を見つけ、セマンティックセグメンテーションで車線や走行可能な領域を求める。実時間処理が必要なため、1段階型の検出器や軽量なモデルが使われる。</li>
-   <li><b>医用画像の診断支援</b>：CTやMRIの画像から臓器や病変の領域をセグメンテーションする。なお、U-Netは医用画像のために提案されたモデルである。</li>
+   <li><b>医用画像の診断支援</b>：CTやMRIの画像から臓器や病変の領域をセグメンテーションする。U-Netは医用画像のために提案されたモデルである。</li>
    <li><b>動作の分析</b>：姿勢推定が、スポーツのフォームの分析、介護施設での転倒の検知、工場での作業動作の分析に使われる。</li>
    <li><b>顔認証・小売</b>：入退室の認証や、店舗での商品の認識に使われる。ただし、特定の個人を識別できる顔画像は個人情報に当たるため、利用目的の通知・公表などの法的な対応が必要になる。</li>
    <li class="np">1つの用途は、複数のタスクを組み合わせて実現することが多い。例えば、自動運転・運転支援では、物体検出とセマンティックセグメンテーションを組み合わせる。</li>
@@ -489,7 +489,7 @@
      <li>FFTでパワースペクトルを求める。</li>
      <li>メル尺度で等間隔に並べた三角形のフィルタ（<b>メルフィルタバンク</b>）を掛け、帯域ごとの強さを求める。</li>
      <li>対数をとる。</li>
-     <li>離散コサイン変換（DCT）を行い、<b>低次の係数</b>をMFCCとする。なお、低次の係数はスペクトル包絡のなだらかな形を表す。</li>
+     <li>離散コサイン変換（DCT）を行い、<b>低次の係数</b>をMFCCとする。ここで、低次の係数はスペクトル包絡のなだらかな形を表す。</li>
     </ol>
    </li>
   </ul>
@@ -683,7 +683,7 @@
   <aside class="adv"><ul>
    <li><b>DQNの成果</b>：2015年のNature誌の論文で、「同じ構造とハイパーパラメータのDQNが、49種類のAtari 2600のゲームでプロのゲームテスターに匹敵する水準に達した」と報告された。なお、入力は画面の画素と得点である。<cite data-ref="mnih2015human"></cite></li>
    <li><b>ダブルDQNの目標値</b>：\( y = r + \gamma\, Q_{\text{target}}\bigl(s', \arg\max_{a} Q(s', a)\bigr) \) と計算する。つまり、行動の選択（\( \arg\max \)）とその評価に別のネットワークを使う。<cite data-ref="vanhasselt2016deep"></cite></li>
-   <li><b>デュエリングの合成</b>：\( Q(s,a) = V(s) + A(s,a) - \frac{1}{|\mathcal{A}|}\sum_{a'} A(s,a') \) と合成する。なお、アドバンテージの平均を引くのは、VとAの分け方を一意に決めるためである。<cite data-ref="wang2016dueling"></cite></li>
+   <li><b>デュエリングの合成</b>：\( Q(s,a) = V(s) + A(s,a) - \frac{1}{|\mathcal{A}|}\sum_{a'} A(s,a') \) と合成する。ここで、アドバンテージの平均を引くのは、VとAの分け方を一意に決めるためである。<cite data-ref="wang2016dueling"></cite></li>
    <li><b>ノイジーネットワーク</b>：重みを平均と標準偏差のパラメータで表し、標準偏差も勾配法で学習する。<cite data-ref="fortunato2018noisy"></cite></li>
    <li><b>Rainbowの構成</b>：6つの拡張の組み合わせが、Atari 2600の57種類のゲームでデータ効率と最終的な性能の両方で当時の最高水準を示した。<cite data-ref="hessel2018rainbow"></cite> 優先度付き経験再生は2016年にSchaulらが提案した。<cite data-ref="schaul2016prioritized"></cite></li>
    <li><b>PPOのクリップ</b>：確率比を \( r_t(\theta) = \pi_\theta(a_t|s_t)/\pi_{\theta_{\text{old}}}(a_t|s_t) \)、アドバンテージを \( \hat{A}_t \) として、\( L^{\text{CLIP}} = \hat{\mathbb{E}}_t\bigl[\min\bigl(r_t \hat{A}_t,\ \mathrm{clip}(r_t, 1-\varepsilon, 1+\varepsilon)\hat{A}_t\bigr)\bigr] \) を最大化する。なお、論文の7つの連続値制御の課題での比較では、\( \varepsilon = 0.2 \) が0.1と0.3より高い平均スコアを示した。<cite data-ref="schulman2017proximal"></cite></li>
