@@ -1182,3 +1182,5 @@ html.paged #chapters h5.advh::before{font-size:9.5px}
 html.paged #chapters .cap .anb{font-size:9.5px}
 /* メモの中の小図 */
 aside svg.mf{display:block;width:100%;max-width:240px;height:auto;margin:6px 0 2px}
+/* 試験のポイントの枠の下の余白：発展の枠と同じ理由で、1行分（20px）が残るように 22px にする */
+.pt2:not([data-k]){margin-bottom:22px}

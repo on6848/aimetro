@@ -90,7 +90,7 @@ const TL=[...TERM.values()].sort((a,b)=>a.label.localeCompare(b.label,'ja'));
 function renderTerms(){const q=$('#q').value.trim().toLowerCase();const hit=TL.filter(e=>!q||e.label.toLowerCase().includes(q));
 $('#qn').textContent=q?`「${$('#q').value.trim()}」を含む用語は${hit.length}語`:`全${TL.length}語`;
 /* ページ表示では .tlc を3段組にし、各段をページの上から下まで埋めてから次の段へ進める（索引を3ページに収める） */
-$('#tl').innerHTML=hit.length?`<div class="tlc">${hit.map(e=>`<div><b>${esc(e.label)}</b>${e.secs.map(sChip).join('')}</div>`).join('')}</div>`:'<p>該当する用語はない。言い換えて探すとよい。</p>'}
+$('#tl').innerHTML=hit.length?`<div class="tlc">${hit.map(e=>`<div><b>${esc(e.label)}</b>${e.secs.map(sChip).join('')}</div>`).join('')}</div>`:'<p>該当する用語はありません。言い換えて探してください。</p>'}
 $('#q').addEventListener('input',renderTerms);
 const QP=TL.filter(e=>e.secs.length===1&&e.label.length>1);
 let score=[0,0];
@@ -102,7 +102,7 @@ $('#kwq').addEventListener('click',e=>{const b=e.target.closest('.opt');const bo
 if(e.target.closest('#qnext')){quiz();return}
 if(!b||box.dataset.done)return;box.dataset.done='1';const ans=box.dataset.ans,ok=b.dataset.a===ans;score[1]++;if(ok)score[0]++;
 for(const o of $$('.opt',box)){if(o.dataset.a===ans)o.classList.add('r');else if(o===b)o.classList.add('w')}
-$('#qr').innerHTML=`${ok?'正解である。':'不正解である。正解は '+esc(SECN[ans]+' '+SM[ans].t)+'。'} <button class="btn" id="qnext" style="margin-left:8px">次の問題</button>`;
+$('#qr').innerHTML=`${ok?'正解です。':'不正解です。正解は '+esc(SECN[ans]+' '+SM[ans].t)+' です。'} <button class="btn" id="qnext" style="margin-left:8px">次の問題</button>`;
 $('.pl .num',box).textContent=`${score[0]} / ${score[1]}`});
 
 /* ---------- 書籍の組み立て ---------- */
@@ -250,7 +250,7 @@ $('#tll').innerHTML=h;linkRefs()}
 /* 研究分野別：行は出来事（時代順）、列は分野。線は描画後に行の位置を測って SVG で引く */
 function renderTLX(ids){const LI=Object.fromEntries(TLANES.map((l,i)=>[l[0],i]));
  const ev=TLINE.filter(e=>TLX[e[1]]);
- let h=`<div class="tlx-key"><p class="tlx-kh">分野（列）</p><ul class="tlx-kl">${TLANES.map(l=>`<li><b>${esc(l[2])}</b>${esc(l[1])}</li>`).join('')}</ul><p class="tlx-kh">つながり（線）</p><ul class="tlx-kt">${Object.entries(TLTYPE).map(([k,t])=>`<li><svg viewBox="0 0 44 12" aria-hidden="true">${tlxStroke(k,'M2 6H40')}</svg><span><b>${t[0]}</b>${esc(t[1])}</span></li>`).join('')}</ul><p class="tlx-kn">線は、出典で確かめられたつながりに限って描く。出典のないつながりは描かない。列の線は分野の研究が続いていることを示し、ブームが終わっても途切れない。行を押すと、課題・新規性・影響と出典を表示する。</p></div>`;
+ let h=`<div class="tlx-key"><p class="tlx-kh">分野（列）</p><ul class="tlx-kl">${TLANES.map(l=>`<li><b>${esc(l[2])}</b>${esc(l[1])}</li>`).join('')}</ul><p class="tlx-kh">つながり（線）</p><ul class="tlx-kt">${Object.entries(TLTYPE).map(([k,t])=>`<li><svg viewBox="0 0 44 12" aria-hidden="true">${tlxStroke(k,'M2 6H40')}</svg><span><b>${t[0]}</b>${esc(t[1])}</span></li>`).join('')}</ul><p class="tlx-kn">線は、出典で確かめられたつながりに限って描く。出典のないつながりは描かない。列の線は分野の研究が続いていることを示し、ブームが終わっても途切れない。行を押すと、課題・新規性・影響と出典を表示します。</p></div>`;
  h+=`<div class="tlx-wrap"><div class="tlx-hd" aria-hidden="true"><span class="tlx-y"></span><span class="tlx-g">${TLANES.map(l=>`<b title="${esc(l[1])}">${esc(l[2])}</b>`).join('')}</span><span></span></div><svg class="tlx-svg" aria-hidden="true"></svg><ol class="tlx-ol">`;
  let era=-1;
  ev.forEach((e,k)=>{const x=TLX[e[1]];const ei=ERAS.findIndex(r=>e[0]>=r[0]&&e[0]<r[1]);
@@ -310,10 +310,10 @@ for(const g of $$('#metro .ms')){g.classList.toggle('lock',isLocked(g.dataset.go
 for(const t of $$('#toclist .tsec'))t.classList.toggle('lock',isLocked(t.dataset.go));
 const cur=ORDER[readN];
 if(study&&cur){const a=$('#s-'+cur);const left=ORDER.length-readN-1;const d=document.createElement('div');d.className='donebar';
- d.innerHTML=`この節を読み終えたら押す。${left?`次の節（${SECN[ORDER[readN+1]]} ${esc(SM[ORDER[readN+1]].t)}）が開く。`:'これで全55節を読み終える。'}<br><button class="btn" data-done="${cur}">読んだ。次へ進む</button><small>段階表示：${readN}／${ORDER.length}節を読了</small>`;a.append(d)}
+ d.innerHTML=`この節を読み終えたら押してください。${left?`次の節（${SECN[ORDER[readN+1]]} ${esc(SM[ORDER[readN+1]].t)}）が開きます。`:'これで全55節を読み終えます。'}<br><button class="btn" data-done="${cur}">読んだ。次へ進む</button><small>段階表示：${readN}／${ORDER.length}節を読了</small>`;a.append(d)}
 relayout();
 }
-function markRead(id){if(ORDER[readN]!==id)return;readN=Math.min(ORDER.length,readN+1);store.set('read',readN);applyStudy();const nx=ORDER[readN];if(nx)requestAnimationFrame(()=>reveal($('#s-'+nx)));else toast('全55節を読み終えた。段階表示を切ると、すべての節を通して読める。')}
+function markRead(id){if(ORDER[readN]!==id)return;readN=Math.min(ORDER.length,readN+1);store.set('read',readN);applyStudy();const nx=ORDER[readN];if(nx)requestAnimationFrame(()=>reveal($('#s-'+nx)));else toast('全55節を読み終えました。段階表示を切ると、すべての節を通して読めます。')}
 let tt=0;function toast(m){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.append(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
 
 /* ---------- 見開き表示 ---------- */
@@ -790,7 +790,7 @@ let lzT=0;function lzNext(){if(lzT||!LZ.size)return;lzT=1;const ric=window.reque
 function lzAll(){if(!LZ.size)return;const a=lastKeep||savedA||anchorEl(),R=new Set(LZ);/* 付録Aの系譜図は、ほかの章を表示する前に描く（全章を表示した後に描くと、本全体のレイアウトを待つため遅い） */for(const g of R)if(g.querySelector('#lfig')){g.classList.remove('lz');drawLin()}for(const g of R)g.classList.remove('lz');LZ.clear();if(flowMO)flowMO.takeRecords();measure(R);
  const s=a?spreadOf(a):-1;K=Math.max(0,Math.min(NS-1,s>=0?s:K));book.scrollLeft=K*STEP;upd();lzFin()}
 function reveal(el,focus){if(!el)return;
-if(study&&(el.classList&&el.classList.contains('locked')||el.closest&&el.closest('.locked'))){const cur=$('#s-'+ORDER[readN]);toast(`段階表示のため、まだ開いていない。先に ${SECN[ORDER[readN]]} ${SM[ORDER[readN]].t} を読み終えると、順に開く。`);el=cur;if(!el)return}
+if(study&&(el.classList&&el.classList.contains('locked')||el.closest&&el.closest('.locked'))){const cur=$('#s-'+ORDER[readN]);toast(`段階表示のため、まだ開いていません。先に ${SECN[ORDER[readN]]} ${SM[ORDER[readN]].t} を読み終えると、順に開きます。`);el=cur;if(!el)return}
 if(paged){lzEnsure(el);measure();const sp=spreadOf(el);if(sp>=0){go(sp);lastKeep=el}}else el.scrollIntoView({block:'start',behavior:'smooth'});
 if(focus!==false&&el.focus)el.focus({preventScroll:true});
 }
@@ -818,7 +818,7 @@ if(!paged||e.altKey||e.ctrlKey||e.metaKey)return;
 if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(K+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(K-1)}else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(NS-1)}});
 $('#prev').addEventListener('click',()=>go(K-1));$('#next').addEventListener('click',()=>go(K+1));$('#fnext').addEventListener('click',e=>go(+e.currentTarget.dataset.to));
 $('#bview').addEventListener('click',()=>setPaged(!paged));
-$('#bstudy').addEventListener('click',()=>{study=!study;store.set('study',study?'1':'0');applyStudy();toast(study?`段階表示にした。節を読み終えて「読んだ」を押すと、次の節が開く（${readN}／${ORDER.length}節を読了）。`:'すべての節を表示した。');if(study)requestAnimationFrame(()=>reveal($('#s-'+(ORDER[readN]||ORDER[ORDER.length-1]))))});
+$('#bstudy').addEventListener('click',()=>{study=!study;store.set('study',study?'1':'0');applyStudy();toast(study?`段階表示にしました。節を読み終えて「読んだ」を押すと、次の節が開きます（${readN}／${ORDER.length}節を読了）。`:'すべての節を表示しました。');if(study)requestAnimationFrame(()=>reveal($('#s-'+(ORDER[readN]||ORDER[ORDER.length-1]))))});
 
 /* ---------- 系譜図の囲み（見開きでは反対側のページに重ねる） ---------- */
 const HOME={};
@@ -846,7 +846,7 @@ const GL=new Map(Object.entries(GLOSS).map(([k,v])=>[norm(k),{label:k,d:v[0],s:v
 function showTerm(label,from){const n=norm(label);const g=GL.get(n),t=TERM.get(n);const pop=$('#refpop');
 const secs=[...new Set([...(g?[g.s]:[]),...(t?t.secs:[])])].filter(id=>SM[id]);
 const note=NOTE[label]||NOTE[t&&t.label];
-pop.innerHTML=`<div class="rph"><p class="tt">${esc(g?g.label:t?t.label:label)}</p><button class="x" type="button" aria-label="閉じる" title="閉じる">✕</button></div><div class="rpb">${g?`<p>${esc(g.d)}</p>`:'<p class="sub">この語の説明は本文の節を参照する。</p>'}${g&&g.it?`<dl class="gi">${g.it.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}${(()=>{const ph=PHOTOS[g?g.label:label];return ph?`<div class="gph">${ph.map(p=>`<figure><img src="${p.f}" alt="${esc(p.c)}"><figcaption>${esc(p.c)}<small>${p.cr}</small></figcaption></figure>`).join('')}</div>`:''})()}${note?`<p class="nt">${esc(note)}</p>`:''}<div class="chips">${secs.slice(0,4).map(id=>`<button class="chip s" style="--c:${LINES[SM[id].l].c}" data-go="${id}">${SECN[id]} ${esc(SM[id].t)}</button>`).join('')}</div></div>`;
+pop.innerHTML=`<div class="rph"><p class="tt">${esc(g?g.label:t?t.label:label)}</p><button class="x" type="button" aria-label="閉じる" title="閉じる">✕</button></div><div class="rpb">${g?`<p>${esc(g.d)}</p>`:'<p class="sub">この語の説明は、本文の節を参照してください。</p>'}${g&&g.it?`<dl class="gi">${g.it.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`:''}${(()=>{const ph=PHOTOS[g?g.label:label];return ph?`<div class="gph">${ph.map(p=>`<figure><img src="${p.f}" alt="${esc(p.c)}"><figcaption>${esc(p.c)}<small>${p.cr}</small></figcaption></figure>`).join('')}</div>`:''})()}${note?`<p class="nt">${esc(note)}</p>`:''}<div class="chips">${secs.slice(0,4).map(id=>`<button class="chip s" style="--c:${LINES[SM[id].l].c}" data-go="${id}">${SECN[id]} ${esc(SM[id].t)}</button>`).join('')}</div></div>`;
 pop.hidden=false;pop.classList.add('term');if(window.renderMathInElement)try{renderMathInElement(pop,{delimiters:[{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}
 
 
@@ -884,7 +884,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='quiz'|
 /* ---------- はじめに ---------- */
 /* 検証用：旧版の序章（--josho のときだけ要素がある） */
 if($('#lines')){let h='',last='';for(const [L,def] of Object.entries(LINES)){if(def.f!==last){h+=`<div class="field">${esc(def.f)}分野</div>`;last=def.f}const st=S.filter(s=>s.l===L);h+=`<div class="line" style="--c:${def.c}"><div class="lh"><span class="lb">${L}</span><b>${esc(def.n)}</b><small>${st.length}駅</small></div><div class="track">`+st.map(s=>`<button class="st" data-s="${s.id}"><span class="code">${code(s)}</span><span class="nm">${esc(s.t)}</span>${XOF[s.id]?`<span class="tx">乗換${XOF[s.id].length}</span>`:''}</button>`).join('')+`</div></div>`}$('#lines').innerHTML=h;
-$('#xfer tbody').innerHTML=SHARED.map(([n,e])=>`<tr><td><b>${esc(e.label)}</b></td><td><div class="chips">${e.secs.map(sChip).join('')}</div></td><td>${esc(NOTE[n]||'同じ用語が複数の節にある。節ごとの文脈で確かめる。')}</td></tr>`).join('');
+$('#xfer tbody').innerHTML=SHARED.map(([n,e])=>`<tr><td><b>${esc(e.label)}</b></td><td><div class="chips">${e.secs.map(sChip).join('')}</div></td><td>${esc(NOTE[n]||'同じ用語が複数の節にあります。節ごとの文脈で確かめてください。')}</td></tr>`).join('');
 $('#concept tbody').innerHTML=CONCEPT.map(([t,ss,d])=>`<tr><td><b>${esc(t)}</b></td><td><div class="chips">${ss.map(sChip).join('')}</div></td><td>${esc(d)}</td></tr>`).join('')}
 buildBook();linkRefs();document.querySelectorAll('a.xs').forEach(a=>{const id=a.dataset.go;if(SECN[id]){a.textContent=SECN[id]+'節';a.title=SM[id].t}});drawMetro();
 $('#stat').innerHTML=`<b>10</b>章・<b>${S.length}</b>節・図<b>${$$('#chapters figure').length}</b>点・発展<b>${$$('#chapters .adv,#chapters .advl,#chapters h5.advh').length}</b>項・年表<b>${TLINE.length}</b>件`;

@@ -13,9 +13,12 @@ const push=()=>{if(!Q.db||!Q.synced)return;Q.wq=Q.wq.then(()=>Q.db.set({v:1,ses:
 (async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),u=await claude.use('user');if(!db||!u)return;const id=await u.id();if(!id)return;
 Q.db=db.collection('data/users/'+id).doc('quiz');const snap=await Promise.race([Q.db.get(),new Promise((_,r)=>setTimeout(()=>r(0),10000))]);
 if(snap.metadata&&snap.metadata.fromCache)return;if(snap.exists){const d=snap.data();Q.st.ses=merge(Q.st.ses,d.ses||[]);saveLocal()}
-Q.synced=true;push();$('#qpsync').textContent='成績はアカウントに保存され、ほかの端末でも見られる。';if(!qp.hidden)render()}catch(e){}})();
+Q.synced=true;push();$('#qpsync').textContent='成績はアカウントに保存され、ほかの端末でも見られます。';if(!qp.hidden)render()}catch(e){}})();
 /* 問題の読み込み */
-const load=fetch('quiz.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{Q.all=a;for(const q of a)Q.by[q.id]=q;$('#qpn').textContent=a.length}).catch(()=>{$('#qpmsg').textContent='問題ファイルを読み込めなかった。ページを開き直すとよい。'});
+// 問題ファイルの取得。通信の途切れや、公開の直後に古い（空の）ファイルがキャッシュに残る場合に備え、キャッシュを使わずに2回まで取り直す
+const getQ=n=>fetch('quiz.json',n?{cache:'reload'}:{}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{if(!Array.isArray(a)||!a.length)throw 0;return a});
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const load=getQ(0).catch(()=>wait(800).then(()=>getQ(1))).catch(()=>wait(2500).then(()=>getQ(1))).then(a=>{Q.all=a;for(const q of a)Q.by[q.id]=q;$('#qpn').textContent=a.length}).catch(()=>{$('#qpmsg').textContent='問題ファイルを読み込めませんでした。ページを再読込してください。'});
 /* 成績の集計：問題ごとの [正解数, 不正解数, 最後の結果] */
 function stats(){const m={};for(const s of Q.st.ses)for(const p of (s.r||'').split(';')){if(!p)continue;const [id,v]=p.split(':');const x=m[id]||(m[id]=[0,0,0]);if(v==='1')x[0]++;else x[1]++;x[2]=+v}return m}
 const chOf=q=>SM[q.s]?SM[q.s].l:'A';
@@ -82,7 +85,7 @@ $('#qpfb').innerHTML='';$('#qpnext').hidden=true;
 if(q.t==='mc'){r.ord=shuffle([0,1,2,3].slice(0,q.c.length));$('#qpa').innerHTML=`<ol class="qopts">${r.ord.map((k,j)=>`<li><button type="button" class="qopt" data-c="${k}"><span class="k">${'ABCD'[j]}</span><span>${md(q.c[k])}</span></button></li>`).join('')}</ol><button type="button" class="btn qdk" data-c="-1">わからない</button>`}
 else if(TL[q.t])askX(q,r);
 else if(r.g){$('#qpa').innerHTML=`<form id="qpform" class="qfill qnum"><input id="qpin" type="text" inputmode="decimal" autocomplete="off" autocorrect="off" spellcheck="false" writingsuggestions="false" aria-label="答え（数値）" placeholder="数値を入力">${r.g.u?`<span class="u">${esc(r.g.u)}</span>`:''}<button class="btn" type="submit">提出</button><button class="btn qdk" type="button" id="qpshow">わからない</button></form><p class="qnh" id="qpnh" aria-live="polite"></p>`;
-$('#qpform').addEventListener('submit',e=>{e.preventDefault();if(r.done)return next();const x=numIn($('#qpin').value);if(x==null){$('#qpnh').textContent='数値で答える（例：0.25、−3、12）。';$('#qpin').focus();return}
+$('#qpform').addEventListener('submit',e=>{e.preventDefault();if(r.done)return next();const x=numIn($('#qpin').value);if(x==null){$('#qpnh').textContent='数値で答えてください（例：0.25、−3、12）。';$('#qpin').focus();return}
  /* 示す正解（指定の桁に四捨五入した値）との差が最後の桁の1単位までなら正解とする（途中で丸めた答えを認めるため）。整数で答える問題は一致だけを正解とする */
  const g=r.g,tol=g.dp?10**-g.dp*(1+1e-9):1e-9;fillDone(Math.abs(x-Number(QGEN.fx(g.n,g.dp)))<=tol)});setTimeout(()=>$('#qpin').focus(),0)}
 else{$('#qpa').innerHTML=`<form id="qpform" class="qfill"><input id="qpin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" writingsuggestions="false" aria-label="答え" placeholder="答えを入力"><button class="btn" type="submit">提出</button><button class="btn qdk" type="button" id="qpshow">わからない</button></form>`;
@@ -90,15 +93,15 @@ $('#qpform').addEventListener('submit',e=>{e.preventDefault();if(r.done)return n
 math($('#qprun'))}
 function answer(k){const r=Q.run;if(!r||r.done)return;r.pick=k;const q=r.d[r.i];const ok=k===0;
 for(const b of $$('#qpa .qopt')){const c=+b.dataset.c;b.disabled=true;const t=c===0?('正解'):c===k?'あなたの解答':'';if(c===0)b.classList.add('ok');else if(c===k)b.classList.add('ng');if(c===k)b.classList.add('pk');if(t)b.insertAdjacentHTML('beforeend',`<span class="tag">${t}</span>`)}
-const D=$('#qpa .qdk');if(D)D.disabled=true;done(ok,`正解は「<b>${md(q.c[0])}</b>」である。`,k<0)}
+const D=$('#qpa .qdk');if(D)D.disabled=true;done(ok,`正解は「<b>${md(q.c[0])}</b>」です。`,k<0)}
 function fillDone(ok,shown){const r=Q.run;if(!r||r.done)return;const q=r.d[r.i];const I=$('#qpin');I.disabled=true;I.classList.add(ok&&!shown?'ok':'ng');$('#qpform').classList.add('dn');const alt=!r.g&&q.a.length>1?`（別解：${q.a.slice(1).map(esc).join('、')}）`:'';
-$('#qpshow').disabled=true;done(ok&&!shown,r.g?`正解は <b>${QGEN.fx(r.g.n,r.g.dp)}${esc(r.g.u)}</b> である。${r.g.dp?`最後の桁が1違う答えも正解とした。`:''}`:`正解は「<b>${esc(q.a[0])}</b>」${alt}である。`,!!shown)}
+$('#qpshow').disabled=true;done(ok&&!shown,r.g?`正解は <b>${QGEN.fx(r.g.n,r.g.dp)}${esc(r.g.u)}</b> です。${r.g.dp?`最後の桁が1違う答えも正解としました。`:''}`:`正解は「<b>${esc(q.a[0])}</b>」${alt}です。`,!!shown)}
 /* 複数選択（multi）・並べ替え（order）・組み合わせ（match） */
 const TL={multi:'複数選択',order:'並べ替え',match:'組み合わせ'},AB='ABCDEFGH';
 function askX(q,r){let h='';
 if(q.t==='multi'){r.ord=shuffle(q.c.map((_,i)=>i));h=`<p class="qxh">当てはまるものを<b>すべて</b>選ぶ。</p><ol class="qopts qmul">${r.ord.map((k,j)=>`<li><button type="button" class="qopt" data-m="${k}" aria-pressed="false"><span class="k">${AB[j]}</span><span>${md(q.c[k])}</span></button></li>`).join('')}</ol>`}
-else if(q.t==='order'){const n=q.o.length;do r.cur=shuffle([...Array(n).keys()]);while(r.cur.every((k,i)=>k===i));h=`<p class="qxh">↑・↓のボタンで、正しい順に並べ替える。</p><ol class="qord" id="qpord"></ol>`}
-else{r.rt=shuffle([...q.m.map((p,i)=>[String(i),p[1]]),...(q.x||[]).map((t,j)=>['x'+j,t])]);h=`<p class="qxh">左の各項目に当てはまるものを、右から1つずつ選ぶ。${q.x&&q.x.length?'右の選択肢には、どの項目にも当てはまらないものも含まれる。':''}</p><table class="qmat"><tbody>${q.m.map((p,i)=>`<tr><th>${md(p[0])}</th><td><select data-i="${i}" aria-label="${esc(p[0])}に当てはまるもの"><option value="">選ぶ</option>${r.rt.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`}
+else if(q.t==='order'){const n=q.o.length;do r.cur=shuffle([...Array(n).keys()]);while(r.cur.every((k,i)=>k===i));h=`<p class="qxh">↑・↓のボタンで、正しい順に並べ替えてください。</p><ol class="qord" id="qpord"></ol>`}
+else{r.rt=shuffle([...q.m.map((p,i)=>[String(i),p[1]]),...(q.x||[]).map((t,j)=>['x'+j,t])]);h=`<p class="qxh">左の各項目に当てはまるものを、右から1つずつ選んでください。${q.x&&q.x.length?'右の選択肢には、どの項目にも当てはまらないものも含まれます。':''}</p><table class="qmat"><tbody>${q.m.map((p,i)=>`<tr><th>${md(p[0])}</th><td><select data-i="${i}" aria-label="${esc(p[0])}に当てはまるもの"><option value="">選ぶ</option>${r.rt.map(([k,t])=>`<option value="${k}">${esc(t)}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table>`}
 $('#qpa').innerHTML=h+`<p class="qnh" id="qpnh" aria-live="polite"></p><div class="qxa"><button type="button" class="btn" id="qpsub">提出</button><button type="button" class="btn qdk" id="qpxdk">わからない</button></div>`;
 if(q.t==='order')ordDraw(q,r)}
 function ordDraw(q,r,focus){const n=r.cur.length;$('#qpord').innerHTML=r.cur.map((k,j)=>`<li><span class="n">${j+1}</span><span class="t">${md(q.o[k])}</span><button type="button" class="qmv" data-mv="-1" data-j="${j}" aria-label="「${esc(q.o[k])}」を上へ"${j?'':' disabled'}>↑</button><button type="button" class="qmv" data-mv="1" data-j="${j}" aria-label="「${esc(q.o[k])}」を下へ"${j<n-1?'':' disabled'}>↓</button></li>`).join('');math($('#qpord'));
@@ -106,15 +109,15 @@ function ordDraw(q,r,focus){const n=r.cur.length;$('#qpord').innerHTML=r.cur.map
 function xMove(j,d){const r=Q.run;if(!r||r.done)return;const i=j+d;if(i<0||i>=r.cur.length)return;[r.cur[j],r.cur[i]]=[r.cur[i],r.cur[j]];ordDraw(r.d[r.i],r,[i,d])}
 function xDone(dk){const r=Q.run;if(!r||r.done)return;const q=r.d[r.i];let ok=false,head='';
 if(q.t==='multi'){const sel=new Set($$('#qpa .qopt[aria-pressed="true"]').map(b=>+b.dataset.m)),A=new Set(q.ans);
- if(!dk&&!sel.size){$('#qpnh').textContent='1つ以上選んでから提出する。';return}
+ if(!dk&&!sel.size){$('#qpnh').textContent='1つ以上選んでから提出してください。';return}
  ok=sel.size===A.size&&[...A].every(k=>sel.has(k));r.pick=sel;
  for(const b of $$('#qpa .qopt')){const k=+b.dataset.m;b.disabled=true;if(A.has(k))b.classList.add('ok');else if(sel.has(k))b.classList.add('ng');if(sel.has(k)){b.classList.add('pk');b.insertAdjacentHTML('beforeend','<span class="tag">選んだ</span>')}}
- head=`正解は ${r.ord.filter(k=>A.has(k)).map(k=>`<b>${AB[r.ord.indexOf(k)]}</b>`).join('・')} の${A.size}つである。`}
+ head=`正解は ${r.ord.filter(k=>A.has(k)).map(k=>`<b>${AB[r.ord.indexOf(k)]}</b>`).join('・')} の${A.size}つです。`}
 else if(q.t==='order'){ok=r.cur.every((k,i)=>k===i);$$('#qpord li').forEach((li,j)=>{li.classList.add(r.cur[j]===j?'ok':'ng');li.querySelectorAll('button').forEach(b=>b.disabled=true)});
- head=`正しい順は次のとおりである。</p><ol class="qans">${q.o.map(x=>`<li>${md(x)}</li>`).join('')}</ol><p class="sr">`}
-else{const v=$$('#qpa .qmat select').map(s=>s.value);if(!dk&&v.some(x=>x==='')){$('#qpnh').textContent='すべての項目を選んでから提出する。';return}
+ head=`正しい順は次のとおりです。</p><ol class="qans">${q.o.map(x=>`<li>${md(x)}</li>`).join('')}</ol><p class="sr">`}
+else{const v=$$('#qpa .qmat select').map(s=>s.value);if(!dk&&v.some(x=>x==='')){$('#qpnh').textContent='すべての項目を選んでから提出してください。';return}
  ok=v.every((x,i)=>x===String(i));$$('#qpa .qmat tr').forEach((tr,i)=>{tr.classList.add(v[i]===String(i)?'ok':'ng');tr.querySelector('select').disabled=true});
- head=`正しい組み合わせは次のとおりである。</p><table class="qmat qans"><tbody>${q.m.map(p=>`<tr><th>${md(p[0])}</th><td>${md(p[1])}</td></tr>`).join('')}</tbody></table><p class="sr">`}
+ head=`正しい組み合わせは次のとおりです。</p><table class="qmat qans"><tbody>${q.m.map(p=>`<tr><th>${md(p[0])}</th><td>${md(p[1])}</td></tr>`).join('')}</tbody></table><p class="sr">`}
 $('#qpsub').disabled=true;$('#qpxdk').disabled=true;$('#qpnh').textContent='';done(ok&&!dk,head,dk)}
 function numIn(v){v=String(v).normalize('NFKC').replace(/[\s,]/g,'').replace(/[−–—ー]/g,'-').replace(/(%|ビット|個)$/,'');if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(v))return null;return Number(v)}
 /* ほかの選択肢が誤りである理由（4択）／取り違えやすい用語（記入式） */
@@ -139,17 +142,17 @@ const ok=r.res.filter(x=>x[1]).length,n=r.res.length;$('#qprun').hidden=true;$('
 const by={};for(const [id,v] of r.res){const q=Q.by[id];const L=chOf(q);(by[L]||(by[L]=[0,0]))[v?0:1]++}
 const wrong=r.res.filter(x=>!x[1]).map(x=>Q.by[x[0]]);
 $('#qpres').innerHTML=`<p class="big"><b>${ok}</b> / ${n}問 正解<span>（正答率 ${n?Math.round(ok/n*100):0}%）</span></p>`+bars(Object.keys(by).sort((a,b)=>CH.indexOf(a)-CH.indexOf(b)).map(L=>[`${CN[L]} ${LINES[L].n}`,by[L][0],by[L][0]+by[L][1],LINES[L].c]))+
-(wrong.length?`<h3>間違えた問題</h3><ol class="qwl">${wrong.map(q=>`<li>${md(q.q).replace('{}','（　　）')}<br><small>正解：${q.t==='num'?esc((r.ga||{})[q.id]||'')+'（出題ごとに数値が変わる）':md(q.t==='mc'?q.c[0]:q.t==='multi'?q.ans.map(k=>q.c[k]).join('、'):q.t==='order'?q.o.join(' → '):q.t==='match'?q.m.map(p=>p[0]+'：'+p[1]).join('、'):q.a[0])}　<a href="#s-${q.s}">${SECN[q.s]} ${esc(SM[q.s].t)}</a></small></li>`).join('')}</ol>`:'<p>すべて正解である。</p>');
+(wrong.length?`<h3>間違えた問題</h3><ol class="qwl">${wrong.map(q=>`<li>${md(q.q).replace('{}','（　　）')}<br><small>正解：${q.t==='num'?esc((r.ga||{})[q.id]||'')+'（出題ごとに数値が変わる）':md(q.t==='mc'?q.c[0]:q.t==='multi'?q.ans.map(k=>q.c[k]).join('、'):q.t==='order'?q.o.join(' → '):q.t==='match'?q.m.map(p=>p[0]+'：'+p[1]).join('、'):q.a[0])}　<a href="#s-${q.s}">${SECN[q.s]} ${esc(SM[q.s].t)}</a></small></li>`).join('')}</ol>`:'<p>すべて正解です。</p>');
 $('#qpretry').hidden=!wrong.length;math($('#qpend'))}
 function bars(rows){return `<div class="qbars">${rows.map(([t,a,n,c])=>`<div class="qbr"><span class="t">${esc(t)}</span><span class="b"><i style="width:${n?a/n*100:0}%;--c:${c||'#161616'}"></i></span><span class="v num">${n?Math.round(a/n*100):0}%<small> ${a}/${n}</small></span></div>`).join('')}</div>`}
 function renderStats(){const st=stats(),ids=Object.keys(st).filter(i=>Q.by[i]);let a=0,n=0;for(const i of ids){a+=st[i][0];n+=st[i][0]+st[i][1]}
 const by={},sec={};for(const i of ids){const q=Q.by[i],L=chOf(q);const x=by[L]||(by[L]=[0,0]);x[0]+=st[i][0];x[1]+=st[i][0]+st[i][1];const y=sec[q.s]||(sec[q.s]=[0,0]);y[0]+=st[i][0];y[1]+=st[i][0]+st[i][1]}
 const weak=Object.entries(sec).filter(([,v])=>v[1]>=3).sort((p,q)=>p[1][0]/p[1][1]-q[1][0]/q[1][1]).slice(0,6);
 const ses=Q.st.ses.slice(-15).reverse();
-$('#qpsum').innerHTML=progBlock(Q.all,st,'全章')+`<p class="qsub2">これまでに <b class="num">${n}</b> 回答し、正答率は <b class="num">${pct(a,n)}%</b> である。</p>`;
-$('#qpbych').innerHTML=n?`<div class="qml">${CH.map(L=>{const qs=Q.all.filter(q=>chOf(q)===L),p=prog(qs,st),b=by[L];return`<div class="qmr"><span class="t">${CN[L]} ${esc(LINES[L].n)}</span>${seg(p)}<span class="v"><b class="num">${p.ok}</b> / ${p.n}問<small>${b?`正答率 ${pct(b[0],b[1])}%`:'未回答'}</small></span></div>`}).join('')}</div>`+legend0():'<p class="sub">まだ回答がない。「出題」から始める。</p>';
-$('#qpweak').innerHTML=weak.length?`<ol class="qweak">${weak.map(([s,v])=>`<li><a href="#s-${s}">${SECN[s]} ${esc(SM[s].t)}</a><span class="num">${Math.round(v[0]/v[1]*100)}%</span></li>`).join('')}</ol>`:'<p class="sub">3回以上答えた節がまだない。</p>';
-$('#qphist').innerHTML=ses.length?`<table><thead><tr><th>日時</th><th>範囲</th><th>正解</th></tr></thead><tbody>${ses.map(s=>{const r=(s.r||'').split(';').filter(Boolean);const k=r.filter(x=>x.endsWith(':1')).length;const d=new Date(s.ts);return `<tr><td class="num">${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</td><td>${esc(s.l||'')}</td><td class="num">${k}/${r.length}（${r.length?Math.round(k/r.length*100):0}%）</td></tr>`}).join('')}</tbody></table>`:'<p class="sub">履歴はまだない。</p>'}
+$('#qpsum').innerHTML=progBlock(Q.all,st,'全章')+`<p class="qsub2">これまでに <b class="num">${n}</b> 回答し、正答率は <b class="num">${pct(a,n)}%</b> です。</p>`;
+$('#qpbych').innerHTML=n?`<div class="qml">${CH.map(L=>{const qs=Q.all.filter(q=>chOf(q)===L),p=prog(qs,st),b=by[L];return`<div class="qmr"><span class="t">${CN[L]} ${esc(LINES[L].n)}</span>${seg(p)}<span class="v"><b class="num">${p.ok}</b> / ${p.n}問<small>${b?`正答率 ${pct(b[0],b[1])}%`:'未回答'}</small></span></div>`}).join('')}</div>`+legend0():'<p class="sub">まだ回答がありません。「出題」から始めてください。</p>';
+$('#qpweak').innerHTML=weak.length?`<ol class="qweak">${weak.map(([s,v])=>`<li><a href="#s-${s}">${SECN[s]} ${esc(SM[s].t)}</a><span class="num">${Math.round(v[0]/v[1]*100)}%</span></li>`).join('')}</ol>`:'<p class="sub">3回以上答えた節は、まだありません。</p>';
+$('#qphist').innerHTML=ses.length?`<table><thead><tr><th>日時</th><th>範囲</th><th>正解</th></tr></thead><tbody>${ses.map(s=>{const r=(s.r||'').split(';').filter(Boolean);const k=r.filter(x=>x.endsWith(':1')).length;const d=new Date(s.ts);return `<tr><td class="num">${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</td><td>${esc(s.l||'')}</td><td class="num">${k}/${r.length}（${r.length?Math.round(k/r.length*100):0}%）</td></tr>`}).join('')}</tbody></table>`:'<p class="sub">履歴はまだありません。</p>'}
 function legend0(){return`<ul class="qleg s">${PS.map(([k,t])=>`<li><i class="${k}"></i>${t}</li>`).join('')}</ul>`}
 function math(el){try{if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}catch(e){}}
 addEventListener('keydown',e=>{if(qp.hidden||!Q.run||e.target.tagName==='INPUT')return;const k='1234abcd'.indexOf(e.key.toLowerCase());if(k>=0&&!Q.run.done){const b=$$('#qpa .qopt')[k%4];if(b)b.click()}else if(e.key==='Enter'&&Q.run.done){e.preventDefault();next()}});
