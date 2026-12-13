@@ -40,7 +40,7 @@
  "bellman1961adaptive": "R. Bellman, Adaptive Control Processes: A Guided Tour. Princeton, NJ, USA: Princeton Univ. Press, 1961.",
  "sahami1998bayesian": "M. Sahami, S. Dumais, D. Heckerman, and E. Horvitz, “A Bayesian approach to filtering junk e-mail,” in Proc. AAAI-98 Workshop on Learning for Text Categorization, Tech. Rep. WS-98-05, 1998.",
  "linden2003amazon": "G. Linden, B. Smith, and J. York, “Amazon.com recommendations: Item-to-item collaborative filtering,” IEEE Internet Computing, vol. 7, no. 1, pp. 76–80, 2003.",
- "mcculloch1943logical": "W. S. McCulloch and W. Pitts, “A logical calculus of the ideas immanent in nervous activity,” Bulletin of Mathematical Biophysics, vol. 5, no. 4, pp. 115–133, 1943.",
+ "mcculloch1943logical": "W. S. McCulloch and W. Pitts, “A logical calculus of the ideas immanent in nervous activity,” Bulletin of Mathematical Biophysics, vol. 5, no. 4, pp. 115–133, 1943, doi: 10.1007/BF02478259.",
  "rosenblatt1958perceptron": "F. Rosenblatt, “The perceptron: A probabilistic model for information storage and organization in the brain,” Psychological Review, vol. 65, no. 6, pp. 386–408, 1958.",
  "minsky1969perceptrons": "M. Minsky and S. Papert, Perceptrons: An Introduction to Computational Geometry. Cambridge, MA, USA: MIT Press, 1969.",
  "fukushima1980neocognitron": "K. Fukushima, “Neocognitron: A self-organizing neural network model for a mechanism of pattern recognition unaffected by shift in position,” Biological Cybernetics, vol. 36, no. 4, pp. 193–202, 1980.",
