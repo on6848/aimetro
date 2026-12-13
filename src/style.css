@@ -1175,3 +1175,7 @@ html.paged .tx figure.tb :is(th,td).vl{border-left:1.5px solid var(--ink)}
 /* 節全体が発展の内容であるとき、見出しに「発展」の印を付け、項目ごとの印は付けない */
 h5.advh::before{content:"発展";display:inline-block;font:700 11px/1.5 var(--sans);background:var(--ink);color:#fff;border-radius:4px;padding:0 6px;margin-right:8px;vertical-align:2px}
 html.paged #chapters h5.advh::before{font-size:9.5px}
+/* 動く図の印：キャプションの後に置く */
+.cap .anb{display:inline-flex;align-items:center;gap:3px;margin-left:8px;font:700 11px/1.6 var(--sans);border:1.3px solid var(--ink);border-radius:999px;padding:0 7px 0 4px;vertical-align:1px;white-space:nowrap}
+.cap .anb .ic{width:14px;height:14px}
+html.paged #chapters .cap .anb{font-size:9.5px}
