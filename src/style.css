@@ -948,7 +948,7 @@ html.paged .plan .pfig svg{max-height:calc(var(--ph,600px) - 150px)}
 #qp .qfig{margin:14px 0 10px;padding:12px 12px 8px;border:1.5px solid var(--ink);background:#fff}
 #qp .qfig .wh{font:700 13px/1.4 var(--sans);margin:0 0 8px}
 #qp .qfig figure{margin:0;break-inside:auto}
-#qp .qfig svg{display:block;width:100%;height:auto;max-height:min(52vh,420px)}
+#qp .qfig svg:not(.ic){display:block;width:100%;height:auto;max-height:min(52vh,420px)}
 #qp .qfig .cap{font:12px/1.5 var(--sans);margin:6px 0 0;color:var(--mute)}
 #qp .qfig .cap>b{margin-right:6px}
 #qp .qfig .scroll{overflow-x:auto}
