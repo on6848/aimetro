@@ -334,12 +334,48 @@
     \[ y_k = \frac{e^{z_k}}{\sum_{j=1}^{K} e^{z_j}} \]
     <ul>
      <li>各出力は0から1の間に収まり、<b>合計は1</b>になる。このため、出力を各クラスの確率として解釈できる。</li>
-     <li>入力の<b>大小関係</b>は出力でも保たれる。つまり、最大の入力をもつクラスが、最大の確率をもつ。</li>
-     <li>例：入力 (2.0, 1.0, 0.1) は、確率 (0.66, 0.24, 0.10) に変換される（下の図）。</li>
+     <li>ソフトマックス関数は、2段階でスコアを確率に変える。まず、指数関数 \( y = e^{z} \) の曲線で、各スコアを<b>正の値</b>に写す。次に、写した値をその合計で割り、<b>合計が1の割合</b>にする。</li>
+     <li>指数関数は z が大きいほど急に増える。そのため、スコアの大小の順は確率でも保たれ、スコアの差は確率の比として拡大される。例えば、スコアが1違うと、確率は約2.7倍（e 倍）違う。</li>
+     <li>シグモイド関数を使わない理由：シグモイド関数は、各クラスのスコアを<b>別々に</b>0〜1の値に変換する。そのため、出力の合計は1にならない。例えば、スコア 2.0・1.0・0.1 をそれぞれシグモイド関数に通すと約0.88・0.73・0.52になり、合計は約2.1になる。しかし、多クラス分類では、各データはどれか1つのクラスだけに属する（クラスは互いに排他的である）。これに対して、ソフトマックス関数は、全クラスのスコアをまとめて<b>合計が1の確率分布</b>に変換するため、この前提に合う。</li>
+     <li class="advl">マルチラベル分類（t7）では、クラスごとにシグモイド関数を使う。つまり、各クラスの有無を、それぞれ独立した2クラス分類として判定する。</li>
+     <li>例：犬・猫・鳥の3クラスで、スコアが 2.0・1.0・0.1 のとき、確率は約0.66・0.24・0.10になる（下の図）。したがって、最も確率の大きい犬と判定する。</li>
     </ul>
    </li>
   </ul>
-  <figure class="il" data-fid="ffdc099"><svg viewBox="0 0 540 225" role="img" aria-label="ソフトマックス関数は入力2.0、1.0、0.1を確率0.66、0.24、0.10に変換し、積み上げると合計1になる" fill="none" stroke="#161616" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><text x="95" y="26" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">入力（実数）</text><text x="430" y="26" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none">出力（確率）</text><text x="22" y="67" text-anchor="start" font-size="12" fill="#161616" stroke="none">z<tspan font-size="9" dy="3">1</tspan><tspan dy="-3"> = 2.0</tspan></text><rect x="85" y="52" width="80" height="20" fill="#fff" stroke-width="1.8"/><path d="M175 62 L203 92" stroke-width="1.6"/><path d="M196.4 89.8 L203 92 L201.3 85.2" stroke-width="1.6"/><rect x="355" y="52" width="92.3" height="20" fill="#ffd23f" stroke-width="1.8"/><text x="455.3" y="67" text-anchor="start" font-size="12" fill="#161616" stroke="none">0.66</text><path d="M317 92 L347 62" stroke-width="1.6"/><path d="M345 68.7 L347 62 L340.3 64" stroke-width="1.6"/><text x="22" y="113" text-anchor="start" font-size="12" fill="#161616" stroke="none">z<tspan font-size="9" dy="3">2</tspan><tspan dy="-3"> = 1.0</tspan></text><rect x="85" y="98" width="40" height="20" fill="#fff" stroke-width="1.8"/><path d="M175 108 L203 100" stroke-width="1.6"/><path d="M198 104.9 L203 100 L196.2 98.5" stroke-width="1.6"/><rect x="355" y="98" width="33.9" height="20" fill="#fff" stroke-width="1.8"/><text x="396.9" y="113" text-anchor="start" font-size="12" fill="#161616" stroke="none">0.24</text><path d="M317 100 L347 108" stroke-width="1.6"/><path d="M340.2 109.7 L347 108 L341.9 103.2" stroke-width="1.6"/><text x="22" y="159" text-anchor="start" font-size="12" fill="#161616" stroke="none">z<tspan font-size="9" dy="3">3</tspan><tspan dy="-3"> = 0.1</tspan></text><rect x="85" y="144" width="4" height="20" fill="#fff" stroke-width="1.8"/><path d="M175 154 L203 108" stroke-width="1.6"/><path d="M202.7 115 L203 108 L196.9 111.5" stroke-width="1.6"/><rect x="355" y="144" width="13.8" height="20" fill="#fff" stroke-width="1.8"/><text x="376.8" y="159" text-anchor="start" font-size="12" fill="#161616" stroke="none">0.10</text><path d="M317 108 L347 154" stroke-width="1.6"/><path d="M340.8 150.7 L347 154 L346.5 147" stroke-width="1.6"/><rect x="210" y="85" width="112" height="40" rx="8" fill="url(#dt)" stroke="none"/><rect x="205" y="80" width="112" height="40" rx="8" fill="#ffd23f"/><text x="261" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#161616" stroke="none">ソフトマックス</text><rect x="355" y="182" width="92.3" height="18" fill="#ffd23f" stroke-width="1.6"/><rect x="447.3" y="182" width="33.9" height="18" fill="#fff" stroke-width="1.6"/><rect x="481.2" y="182" width="13.8" height="18" fill="#fff6cc" stroke-width="1.6"/><text x="425" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#161616" stroke="none">合計 = 1</text><text x="345" y="196" text-anchor="end" font-size="11.5" fill="#5d5d5d" stroke="none">積み上げ</text></svg><p class="cap"><b></b>ソフトマックス関数による確率への変換</p></figure>
+  <figure class="il" data-fid="ffdc099"><svg viewBox="0 0 540 226" role="img" aria-label="ソフトマックス関数による確率への変換。① 指数関数 y=e^z の曲線で、犬・猫・鳥のスコア 2.0・1.0・0.1 を正の値 7.4・2.7・1.1 に写す。② 3つの値の合計11.2を高さ1の柱とし、各値の割合 0.66・0.24・0.10 を確率とする" fill="none" stroke="#161616" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><text x="150" y="20" text-anchor="middle" font-size="13" fill="#161616" stroke="none" font-weight="700" font-family="Noto Sans JP,sans-serif">① 指数関数で正の値にする</text>
+<path d="M43.0 186.0 L263.5 186.0" stroke-width="2"/><path d="M257.5 189.2 L263.5 186 L257.5 182.8" stroke-width="2"/>
+<path d="M92.0 190.0 L92.0 32.4" stroke-width="2"/><path d="M95.2 38.4 L92 32.45 L88.8 38.4" stroke-width="2"/>
+<text x="263.5" y="178" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none" font-family="Noto Sans JP,sans-serif">スコア z</text>
+<text x="100" y="40.45" text-anchor="start" font-size="12.5" fill="#5d5d5d" stroke="none" font-family="Noto Sans JP,sans-serif">y = e<tspan dy="-5" font-size="11">z</tspan></text>
+<path d="M43.0 176.8 L46.5 176.3 L50.0 175.8 L53.5 175.3 L57.0 174.8 L60.5 174.2 L64.0 173.6 L67.5 173.0 L71.0 172.3 L74.5 171.6 L78.0 170.9 L81.5 170.1 L85.0 169.3 L88.5 168.4 L92.0 167.5 L95.5 166.6 L99.0 165.6 L102.5 164.5 L106.0 163.4 L109.5 162.2 L113.0 161.0 L116.5 159.7 L120.0 158.4 L123.5 157.0 L127.0 155.5 L130.5 153.9 L134.0 152.3 L137.5 150.6 L141.0 148.7 L144.5 146.8 L148.0 144.8 L151.5 142.7 L155.0 140.5 L158.5 138.2 L162.0 135.7 L165.5 133.1 L169.0 130.4 L172.5 127.6 L176.0 124.6 L179.5 121.4 L183.0 118.1 L186.5 114.6 L190.0 111.0 L193.5 107.1 L197.0 103.1 L200.5 98.8 L204.0 94.4 L207.5 89.7 L211.0 84.7 L214.5 79.5 L218.0 74.1 L221.5 68.3 L225.0 62.3 L228.5 56.0 L232.0 49.3 L235.5 42.3 L239.0 34.9" stroke-width="2.6"/>
+<path d="M232.0 186.0 L232.0 49.3" stroke-width="1.3" stroke="#5d5d5d" stroke-dasharray="3 3"/>
+<circle cx="232.0" cy="49.3" r="5" fill="#ffd23f" stroke-width="2"/>
+<text x="240" y="66.3025" text-anchor="start" font-size="12.5" fill="#161616" stroke="none" font-weight="700" font-family="Noto Sans JP,sans-serif">7.4</text>
+<text x="232" y="202" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none" font-family="Noto Sans JP,sans-serif">2.0</text>
+<text x="232" y="217" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none" font-weight="700" font-family="Noto Sans JP,sans-serif">犬</text>
+<path d="M162.0 186.0 L162.0 135.7" stroke-width="1.3" stroke="#5d5d5d" stroke-dasharray="3 3"/>
+<circle cx="162.0" cy="135.7" r="5" fill="#efeeea" stroke-width="2"/>
+<text x="170" y="152.712" text-anchor="start" font-size="12.5" fill="#161616" stroke="none" font-weight="700" font-family="Noto Sans JP,sans-serif">2.7</text>
+<text x="162" y="202" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none" font-family="Noto Sans JP,sans-serif">1.0</text>
+<text x="162" y="217" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none" font-weight="700" font-family="Noto Sans JP,sans-serif">猫</text>
+<path d="M99.0 186.0 L99.0 165.6" stroke-width="1.3" stroke="#5d5d5d" stroke-dasharray="3 3"/>
+<circle cx="99.0" cy="165.6" r="5" fill="#fff" stroke-width="2"/>
+<text x="107" y="178.554" text-anchor="start" font-size="12.5" fill="#161616" stroke="none" font-weight="700" font-family="Noto Sans JP,sans-serif">1.1</text>
+<text x="103" y="202" text-anchor="middle" font-size="12" fill="#5d5d5d" stroke="none" font-family="Noto Sans JP,sans-serif">0.1</text>
+<text x="103" y="217" text-anchor="middle" font-size="12.5" fill="#161616" stroke="none" font-weight="700" font-family="Noto Sans JP,sans-serif">鳥</text>
+<path d="M272.0 110.0 L316.0 110.0" stroke-width="2.2"/><path d="M310.0 113.2 L316 110 L310.0 106.8" stroke-width="2.2"/>
+<text x="420" y="20" text-anchor="middle" font-size="13" fill="#161616" stroke="none" font-weight="700" font-family="Noto Sans JP,sans-serif">② 合計で割って割合にする</text>
+<rect x="346" y="42.0" width="36" height="94.9" fill="#ffd23f" stroke-width="1.8"/>
+<path d="M386.0 89.4 L396.0 89.4" stroke-width="1.2" stroke="#5d5d5d"/>
+<text x="400" y="93.9481" text-anchor="start" font-size="12.5" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">犬  7.4 ÷ 11.2 = <tspan font-weight="700">0.66</tspan></text>
+<rect x="346" y="136.9" width="36" height="34.9" fill="#efeeea" stroke-width="1.8"/>
+<path d="M386.0 154.4 L396.0 154.4" stroke-width="1.2" stroke="#5d5d5d"/>
+<text x="400" y="158.851" text-anchor="start" font-size="12.5" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">猫  2.7 ÷ 11.2 = <tspan font-weight="700">0.24</tspan></text>
+<rect x="346" y="171.8" width="36" height="14.2" fill="#fff" stroke-width="1.8"/>
+<path d="M386.0 178.9 L396.0 182.9" stroke-width="1.2" stroke="#5d5d5d"/>
+<text x="400" y="187.403" text-anchor="start" font-size="12.5" fill="#161616" stroke="none" font-family="Noto Sans JP,sans-serif">鳥  1.1 ÷ 11.2 = <tspan font-weight="700">0.10</tspan></text>
+<text x="340" y="46.5" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none" font-family="Noto Sans JP,sans-serif">1</text>
+<text x="340" y="190.5" text-anchor="end" font-size="12" fill="#5d5d5d" stroke="none" font-family="Noto Sans JP,sans-serif">0</text></svg><p class="cap"><b></b>ソフトマックス関数による確率への変換</p></figure>
   <ul class="bl">
    <li><b>使用箇所と目的</b>：隠れ層と出力層では、活性化関数を使う目的が異なる。使用箇所ごとの主な目的と代表例を次の表に示す。</li>
   </ul>
@@ -361,27 +397,17 @@
   <tr><td data-l="関数">GELU</td><td data-l="出力の範囲">約−0.17以上</td><td data-l="微分">すべての点で微分可能（滑らか）</td><td data-l="長所・用途">ReLU関数に近い形で、負の側にも小さな勾配がある。Transformer系のモデル（GPT、BERTなど）の隠れ層で使われる。</td><td data-l="注意点">正規分布の累積分布関数を含み、ReLU関数より計算量が多い。</td></tr>
   </tbody></table></div></figure>
   <ul class="bl">
-   <li><b>出力範囲</b>：シグモイド関数は0から1、tanh関数は−1から1、ReLU関数は0以上の値を出力する。このうち、tanh関数の出力は原点を中心とし、シグモイド関数の出力は常に正である。</li>
-   <li><b>微分の性質</b>：シグモイド関数の微分の最大値は \( x = 0 \) での0.25、tanh関数の微分の最大値は \( x = 0 \) での1である。これに対して、ReLU関数の微分は、\( x &gt; 0 \) で常に1、\( x &lt; 0 \) で0である（下の図）。</li>
+   <li><b>出力の中心</b>：tanh関数の出力は原点を中心とする。これに対して、シグモイド関数の出力は常に正である。</li>
+   <li><b>微分の大きさ</b>：表の微分の最大値をグラフで比べると、下の図のようになる。</li>
   </ul>
   <figure class="il" data-fid="fca18dc"><svg viewBox="0 0 540 225" role="img" aria-label="活性化関数の微分のグラフ：シグモイドの微分の最大値は0.25、tanhの微分の最大値は1、ReLUの微分は正の側で1" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
 <path d="M35 200 L258 200" stroke-width="1.6"/><path d="M252.7 202.9 L258 200 L252.7 197.1" stroke-width="1.6"/><path d="M142.5 200 L142.5 22" stroke-width="1.6"/><path d="M145.4 27.3 L142.5 22 L139.6 27.3" stroke-width="1.6"/><text x="256" y="218" text-anchor="end" font-size="13" fill="#5d5d5d" stroke="none">x</text><path d="M35 163 L250 163" stroke-width="1" stroke-dasharray="2 5"/><path d="M35 52.2 L250 52.2" stroke-width="1" stroke-dasharray="2 5"/><path d="M35 199 L36.8 198.9 L38.6 198.8 L40.4 198.7 L42.2 198.6 L44 198.5 L45.8 198.4 L47.5 198.3 L49.3 198.1 L51.1 198 L52.9 197.8 L54.7 197.6 L56.5 197.4 L58.3 197.2 L60.1 196.9 L61.9 196.7 L63.7 196.4 L65.5 196.1 L67.2 195.8 L69 195.5 L70.8 195.1 L72.6 194.7 L74.4 194.3 L76.2 193.8 L78 193.3 L79.8 192.8 L81.6 192.2 L83.4 191.7 L85.2 191 L87 190.3 L88.8 189.6 L90.5 188.9 L92.3 188.1 L94.1 187.2 L95.9 186.4 L97.7 185.4 L99.5 184.5 L101.3 183.5 L103.1 182.4 L104.9 181.4 L106.7 180.2 L108.5 179.1 L110.2 178 L112 176.8 L113.8 175.6 L115.6 174.4 L117.4 173.2 L119.2 172.1 L121 170.9 L122.8 169.8 L124.6 168.8 L126.4 167.8 L128.2 166.9 L130 166 L131.8 165.3 L133.5 164.6 L135.3 164.1 L137.1 163.6 L138.9 163.3 L140.7 163.1 L142.5 163 L144.3 163.1 L146.1 163.3 L147.9 163.6 L149.7 164.1 L151.5 164.6 L153.2 165.3 L155 166 L156.8 166.9 L158.6 167.8 L160.4 168.8 L162.2 169.8 L164 170.9 L165.8 172.1 L167.6 173.2 L169.4 174.4 L171.2 175.6 L173 176.8 L174.8 178 L176.5 179.1 L178.3 180.2 L180.1 181.4 L181.9 182.4 L183.7 183.5 L185.5 184.5 L187.3 185.4 L189.1 186.4 L190.9 187.2 L192.7 188.1 L194.5 188.9 L196.2 189.6 L198 190.3 L199.8 191 L201.6 191.7 L203.4 192.2 L205.2 192.8 L207 193.3 L208.8 193.8 L210.6 194.3 L212.4 194.7 L214.2 195.1 L216 195.5 L217.8 195.8 L219.5 196.1 L221.3 196.4 L223.1 196.7 L224.9 196.9 L226.7 197.2 L228.5 197.4 L230.3 197.6 L232.1 197.8 L233.9 198 L235.7 198.1 L237.5 198.3 L239.2 198.4 L241 198.5 L242.8 198.6 L244.6 198.7 L246.4 198.8 L248.2 198.9 L250 199" stroke-width="3"/><path d="M35 200 L36.8 200 L38.6 200 L40.4 200 L42.2 199.9 L44 199.9 L45.8 199.9 L47.5 199.9 L49.3 199.9 L51.1 199.9 L52.9 199.9 L54.7 199.8 L56.5 199.8 L58.3 199.8 L60.1 199.7 L61.9 199.7 L63.7 199.6 L65.5 199.5 L67.2 199.5 L69 199.4 L70.8 199.2 L72.6 199.1 L74.4 199 L76.2 198.8 L78 198.5 L79.8 198.3 L81.6 198 L83.4 197.6 L85.2 197.2 L87 196.7 L88.8 196.1 L90.5 195.4 L92.3 194.5 L94.1 193.6 L95.9 192.4 L97.7 191.1 L99.5 189.6 L101.3 187.7 L103.1 185.6 L104.9 183.2 L106.7 180.3 L108.5 177.1 L110.2 173.3 L112 169 L113.8 164.1 L115.6 158.5 L117.4 152.3 L119.2 145.5 L121 137.9 L122.8 129.7 L124.6 121 L126.4 111.8 L128.2 102.4 L130 92.9 L131.8 83.7 L133.5 75.1 L135.3 67.5 L137.1 61 L138.9 56.2 L140.7 53.2 L142.5 52.2 L144.3 53.2 L146.1 56.2 L147.9 61 L149.7 67.5 L151.5 75.1 L153.2 83.7 L155 92.9 L156.8 102.4 L158.6 111.8 L160.4 121 L162.2 129.7 L164 137.9 L165.8 145.5 L167.6 152.3 L169.4 158.5 L171.2 164.1 L173 169 L174.8 173.3 L176.5 177.1 L178.3 180.3 L180.1 183.2 L181.9 185.6 L183.7 187.7 L185.5 189.6 L187.3 191.1 L189.1 192.4 L190.9 193.6 L192.7 194.5 L194.5 195.4 L196.2 196.1 L198 196.7 L199.8 197.2 L201.6 197.6 L203.4 198 L205.2 198.3 L207 198.5 L208.8 198.8 L210.6 199 L212.4 199.1 L214.2 199.2 L216 199.4 L217.8 199.5 L219.5 199.5 L221.3 199.6 L223.1 199.7 L224.9 199.7 L226.7 199.8 L228.5 199.8 L230.3 199.8 L232.1 199.9 L233.9 199.9 L235.7 199.9 L237.5 199.9 L239.2 199.9 L241 199.9 L242.8 199.9 L244.6 200 L246.4 200 L248.2 200 L250 200" stroke-width="3" stroke-dasharray="7 5"/><text x="35" y="158" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">0.25</text><text x="35" y="47.2" text-anchor="start" font-size="12" fill="#5d5d5d" stroke="none">1</text><text x="172.6" y="143.8" text-anchor="start" font-size="12" fill="#161616" stroke="none">シグモイドの微分</text><path d="M194.1 151.2 L187.7 180.8" stroke-width="1.2"/><text x="161.9" y="108.3" text-anchor="start" font-size="12" fill="#161616" stroke="none">tanhの微分</text><path d="M305 180.4 L528 180.4" stroke-width="1.6"/><path d="M522.7 183.3 L528 180.4 L522.7 177.5" stroke-width="1.6"/><path d="M412.5 200 L412.5 22" stroke-width="1.6"/><path d="M415.4 27.3 L412.5 22 L409.6 27.3" stroke-width="1.6"/><text x="526" y="198.4" text-anchor="end" font-size="13" fill="#5d5d5d" stroke="none">x</text><path d="M305 49.6 L520 49.6" stroke-width="1" stroke-dasharray="2 5"/><path d="M412.5 49.6 L520 49.6" stroke-width="3"/><path d="M305 180.4 L412.5 180.4" stroke-width="3"/><path d="M305 167.3 L412.5 167.3" stroke-width="3" stroke-dasharray="7 5"/><circle cx="412.5" cy="49.6" r="4" fill="#fff" stroke-width="2"/><text x="466.2" y="67.6" text-anchor="middle" font-size="12" fill="#161616" stroke="none">ReLUの微分 = 1</text><text x="358.8" y="159.3" text-anchor="middle" font-size="12" fill="#161616" stroke="none">Leaky ReLU</text><text x="358.8" y="198.4" text-anchor="middle" font-size="12" fill="#161616" stroke="none">ReLUの微分 = 0</text>
 </svg><p class="cap"><b></b>代表的な活性化関数の微分の大きさ</p></figure>
   <ul class="bl">
    <li><b>飽和</b>：シグモイド関数とtanh関数は、入力の絶対値が大きいと出力が一定値に近づき、微分がほぼ0になる。この状態を飽和と呼ぶ。飽和したニューロンでは微分がほぼ0であるため、勾配はほとんど伝わらない。</li>
-   <li><b class="k">勾配消失問題</b>：誤差逆伝播法で、勾配が出力層から入力層へさかのぼるにつれて小さくなり、入力に近い層の重みがほとんど更新されなくなる問題である。
-    <ul>
-     <li>原因：逆伝播では各層の活性化関数の微分が掛け合わされる。例えば、シグモイド関数の微分は<b>0.25以下</b>であるため、\( n \) 層さかのぼると勾配は \( 0.25^n \) 倍以下になる。</li>
-     <li>対策：隠れ層に、微分が1の区間をもつ<b>ReLU関数</b>を使う。なお、重みの初期化など、その他の対策は（t15）で扱う。</li>
-    </ul>
-   </li>
+   <li><b class="k">勾配消失問題</b>：逆伝播では各層の活性化関数の微分が掛け合わされる。そのため、微分が<b>0.25以下</b>のシグモイド関数を隠れ層に使うと、層をさかのぼるほど勾配が小さくなる。この問題への対策として、隠れ層には微分が1の区間をもつ<b>ReLU関数</b>を使う。勾配消失問題の定義・仕組み・その他の対策は（t15）で扱う。</li>
    <li><b>Dying ReLU</b>：ReLU関数は負の入力に対して微分が0である。このため、入力が常に負になったニューロンには勾配が流れず、重みが更新されなくなる。この現象をDying ReLU（死んだReLU）と呼ぶ。そこで、Leaky ReLU関数は、負の側にも小さな傾きをもたせて勾配を流し、この問題の緩和を図る<cite data-ref="maas2013rectifier"></cite>。</li>
-   <li><b>タスクと層に応じた選択</b>：活性化関数は、使用する層とタスクに応じて選ぶ。
-    <ul>
-     <li><b>隠れ層</b>：まずReLU関数を使う。ただし、Dying ReLUが問題になる場合は、Leaky ReLU関数などの派生関数を使う。また、Transformer系のモデルではGELUが使われる。</li>
-     <li><b>出力層</b>：回帰には恒等関数、2値分類にはシグモイド関数、多クラス分類にはソフトマックス関数を使う。</li>
-    </ul>
-   </li>
+   <li><b>層に応じた選択</b>：隠れ層では、まずReLU関数を使う。ただし、Dying ReLUが問題になる場合は、Leaky ReLU関数などの派生関数を使う。また、Transformer系のモデルではGELUが使われる。出力層では、上の表のとおり、タスクに応じて恒等関数・シグモイド関数・ソフトマックス関数を選ぶ。</li>
   </ul>
   <aside class="pt2"><ul>
    <li>出力の範囲（シグモイド関数は0〜1、tanh関数は−1〜1、ReLU関数は0以上）と、微分の最大値（シグモイド関数は0.25、tanh関数は1）が数値で問われる。</li>
@@ -781,7 +807,7 @@
   <h4><span class="on">2</span>誤差逆伝播法で生じる問題と原因</h4>
   <h5 class="sub">深いネットワークにおける問題</h5>
   <ul class="bl">
-   <li><b class="k">勾配消失問題</b>：t12で述べたように、入力に近い層ほど勾配が0に近くなり、その層の重みがほとんど更新されない問題である。その結果、層を深くしても学習が進まない。
+   <li><b class="k">勾配消失問題</b>：誤差逆伝播法で、勾配が出力層から入力層へさかのぼるにつれて小さくなり、入力に近い層の重みがほとんど更新されなくなる問題である。その結果、層を深くしても学習が進まない。
     <ul>
      <li><b>原因</b>：逆伝播では、連鎖律によって各層の活性化関数の微分と重みが掛け合わされる。例えば、シグモイド関数の微分は最大0.25であるため、層をさかのぼるごとに勾配が指数的に小さくなる。具体的には、重みの影響を1とすると、勾配は1層さかのぼるごとに4分の1以下になる（下の図）。</li></ul></li></ul>
   <figure class="il" data-fid="f4df5d8"><svg viewBox="0 0 540 262" role="img" aria-label="逆伝播で1層さかのぼるごとに勾配が0.25倍になると、5層目では約0.0039まで小さくなる" fill="none" stroke="#161616" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
