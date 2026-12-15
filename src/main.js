@@ -294,7 +294,7 @@ function tlxDraw(){const wrap=$('#tlxl .tlx-wrap');if(!wrap||!wrap.offsetParent)
 $('#tlsel').addEventListener('change',()=>{renderTL();requestAnimationFrame(()=>{if(tlView==='lane')tlxDraw();tlScrollHit()})});
 $('#tlx').addEventListener('click',closeTL);
 $('#tlm').addEventListener('click',e=>{if(e.target.id==='tlm')closeTL()});
-$('#btl').addEventListener('click',()=>{if(!$('#tlm').hidden){closeTL();return}const r=$('#run').textContent.match(/第(\d+)章/);openTL(r?CHL[+r[1]-1]:'')});
+$('#btl').addEventListener('click',()=>{if(!$('#tlm').hidden){closeTL();return}const r=($('#run').dataset.ch||'').match(/第(\d+)章/);openTL(r?CHL[+r[1]-1]:'')});
 
 /* ---------- 段階表示 ---------- */
 const ORDER=S.map(s=>s.id);
@@ -350,8 +350,10 @@ const zm=one&&CSS.supports('zoom','0.5');H.classList.toggle('zm',zm);
 let z=1,FW0=0,FH0=0,SHZ=TYPO.SH;if(zm){const rw=document.documentElement.clientWidth,rh=innerHeight-106;SHZ=Math.round(TYPO.PW*Math.SQRT2);z=Math.min(1,rw/(TYPO.PW+16),rh/(SHZ+16));FW0=rw/z;FH0=rh/z}
 if(fr.style.getPropertyValue('--z')!==String(z))fr.style.setProperty('--z',z);ZF=zm&&ZS&&z<.999?z:1;
 const pc=!one||zm,FW=zm?FW0:fr.clientWidth,FH=zm?FH0:fr.clientHeight,LH=TYPO.LH,Q=pc?TYPO.Q:TYPO.Q1,M=pc?TYPO.two:TYPO.one;
-const so=zm?Math.floor((FW-TYPO.PW)/2):one?10:Math.round(Math.min(48,Math.max(16,innerWidth*.03-8))),sy=zm?Math.floor((FH-SHZ)/2):one?8:10,sb=zm?FH-SHZ-sy:8,sg=one?0:16;
-const pw=zm?TYPO.PW:Math.floor((FW-2*so-sg)/cpp),sh=FH-sy-sb;
+let so=zm?Math.floor((FW-TYPO.PW)/2):one?10:Math.round(Math.min(48,Math.max(16,innerWidth*.03-8))),sy=zm?Math.floor((FH-SHZ)/2):one?8:10,sb=zm?FH-SHZ-sy:8;const sg=one?0:16;
+let pw=zm?TYPO.PW:Math.floor((FW-2*so-sg)/cpp),sh=FH-sy-sb;
+/* どの表示でも、1ページの幅と高さの比を 1:√2（約0.707）にする。画面に収まる最大の大きさにして、余りは左右または上下に均等に空ける */
+if(!zm){const w=Math.min(pw,Math.floor(sh/Math.SQRT2)),h=Math.round(w*Math.SQRT2);so=Math.floor((FW-cpp*w-sg)/2);sy=sy+Math.floor((sh-h)/2);pw=w;sh=h}
 /* 小口側の欄の幅。本文が MINC 字以上残るときだけ使う */
 /* 注釈の欄は使わない（メモ欄は置かない）。空いた幅は本文と図に回す */
 let MW=0,side=false;
@@ -752,7 +754,9 @@ document.addEventListener('keydown',e=>{if(!$('#bmm').hidden&&e.key==='Escape'){
 addEventListener('pagehide',()=>{if(H.classList.contains('rdy'))store.set('pos',posIdx())});
 function upd(){saveAnchor();showNotes();bmRibbons();
 let run='';for(const r of runs)if(r.sp<=K)run=r.t;
-$('#run').textContent=run;
+/* 上のバーには、見開きの左ページが属する節（「3.1 …」）を出す。節がない前付け・付録では章の名前を出す */
+let sl='';if(paged){const p=K*cpp;let c=null;for(const x of HS.ch)if(x.p<=p)c=x;if(c&&c.c)for(const x of HS.sec)if(x.p<=p&&x.p>=c.p)sl=x.t}
+$('#run').textContent=sl||run;$('#run').dataset.ch=run;
 if(paged){const p1=K*cpp+1;$('#pinfo').textContent=(K*cpp>=KNOWN?'…':cpp===2?`${p1}–${p1+1}`:p1)+' / '+(LZ.size?'…':NS*cpp);{const a=pageHead(K*cpp),b=pageHead(K*cpp+1);$('.pno.l').textContent=a.n;{const m=$$('.paper .memo');m[0].hidden=!a.n;m[1].hidden=cpp!==2||!b.n}$('.hsr.l').textContent=a.h;$('.pno.r').textContent=cpp===2?b.n:'';$('.hsr.r').textContent=cpp===2?b.h:'';
  /* 1ページ表示では、そのページが左右どちらのページかで、柱とノンブルを小口側にそろえる */
  if(cpp===1){const e=$('.hsr.l');e.textContent=K%2===1?(a.h?a.h+'\u3000':'')+a.n:a.n+(a.h?'\u3000'+a.h:'');$('.pno.l').textContent=''}

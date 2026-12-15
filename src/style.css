@@ -1184,3 +1184,7 @@ html.paged #chapters .cap .anb{font-size:9.5px}
 aside svg.mf{display:block;width:100%;max-width:240px;height:auto;margin:6px 0 2px}
 /* 試験のポイントの枠の下の余白：発展の枠と同じ理由で、1行分（20px）が残るように 22px にする */
 .pt2:not([data-k]){margin-bottom:22px}
+/* 表紙の題名は、語の途中で折り返さない（「G検定対策サイト」と「「AIメトロ」」の間でのみ折り返す） */
+.hero h1{word-break:keep-all;overflow-wrap:anywhere}
+/* ページ表示では、題名の文字の大きさを版面の幅に合わせる。「G検定対策サイト」（8字）が1行に収まる大きさにする */
+html.paged .hero h1{font-size:min(48px,calc(var(--colw,600px) / 8.6))}
