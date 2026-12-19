@@ -97,7 +97,7 @@ PHOTOS = [p for p in PHOTOS if os.path.exists(os.path.join(ROOT,p['file']))]
 E = lambda x: html.escape(str(x), quote=True)
 def _credit(p):
     lic = f'<a href="{E(p["license_url"])}" target="_blank" rel="noopener">{E(p["license"])}</a>' if p.get('license_url') else E(p['license'])
-    return f'写真：{E(p["author"])}／{lic}／<a href="{E(p["source"])}" target="_blank" rel="noopener">Wikimedia Commons</a>'
+    return f'写真：{E(p["author"])}／{lic}／<a href="{E(p["source"])}" target="_blank" rel="noopener">Wikimedia Commons</a>' + ('（切り抜き）' if p.get('crop') else '')   # CC BY / BY-SA: indicate that the photo was changed
 _bysec = {}
 for p in PHOTOS:
     if not p.get('inline'): _bysec.setdefault(p['sec'][0], []).append(p)
@@ -157,7 +157,7 @@ def _pfli(m):
     PF_USED.add(head)
     lic = f'<a href="{E(p["license_url"])}" target="_blank" rel="noopener">{E(p["license"])}</a>' if p.get('license_url') else E(p['license'])
     return (f'<li class="pf"><img class="pf" src="{E(p["img"])}" alt="{E(head)}の顔写真" width="{_PI.open(os.path.join(ROOT,p["img"])).size[0]}" height="{_PI.open(os.path.join(ROOT,p["img"])).size[1]}" loading="lazy" decoding="async">{li}'
-            f'<small class="pfc">写真：{E(p["author"])}／{lic}／<a href="{E(p["source"])}" target="_blank" rel="noopener">Wikimedia Commons</a></small></li>')
+            f'<small class="pfc">写真：{E(p["author"])}／{lic}／<a href="{E(p["source"])}" target="_blank" rel="noopener">Wikimedia Commons</a>{"（切り抜き）" if p.get("crop") else ""}</small></li>')
 body = re.sub(r'<aside class="pt2" data-k="memo"[^>]*>.*?</aside>', lambda a: re.sub(r'<li>(.*?)</li>', _pfli, a.group(0), flags=re.S), body, flags=re.S)
 print(f'people photos: {len(PF_USED)} of {len(PEOPLE)} used', [k for k in PEOPLE if k not in PF_USED])
 body = re.sub(r'<!--@PHOTO:(.+?)@-->', _inl, body)
