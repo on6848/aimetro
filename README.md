@@ -21,6 +21,26 @@ G検定シラバス2024の全範囲を、路線図の目次と図解の参考書
 
 ## 使った技術
 
+```mermaid
+flowchart TB
+  subgraph act["GitHub Actions（push ごと）"]
+    test["計算問題の検証<br>Node.js"] --> build["build.py<br>Python 3・Pillow"]
+  end
+  subgraph gh["GitHub Pages"]
+    site["index.html・quiz.json"]
+  end
+  subgraph br["ブラウザ（JavaScript）"]
+    ui["参考書と路線図の目次<br>SVG"]
+    quiz["確認クイズ"] <--> ls[("localStorage<br>成績")]
+    katex["数式<br>KaTeX"]
+  end
+  subgraph pc["手元の PC"]
+    pw["Playwright（Chromium）"] --> og["共有用カバー画像"]
+  end
+  build --> site --> ui & quiz & katex
+  og --> site
+```
+
 | 技術 | 用途 |
 | --- | --- |
 | HTML・CSS・JavaScript | 見開きの参考書、路線図の目次、用語のポップアップ、確認クイズの画面 |
