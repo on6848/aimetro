@@ -5,7 +5,7 @@ G検定シラバス2024の全範囲を、路線図の目次と図解の参考書
 **公開ページとリンク**
 
 <!-- readme-links:start -->
-- サイト：[https://on6848.github.io/aimetro/](https://on6848.github.io/aimetro/)
+- サイト：[G検定対策サイト「AIメトロ」](https://on6848.github.io/aimetro/)
 <!-- readme-links:end -->
 
 ![AIメトロでできること：見開きの参考書、スマホ表示、路線図の目次、用語のポップアップ、確認クイズ](docs/intro.png)
