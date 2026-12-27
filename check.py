@@ -1,6 +1,6 @@
 """Check a content fragment: tag balance, SVG well-formedness, keyword coverage, citations.
 usage: python3 check.py content/NAME.html"""
-import sys, re, json, html.parser, xml.etree.ElementTree as ET
+import os, sys, re, json, html.parser, xml.etree.ElementTree as ET
 p = sys.argv[1]
 src = open(p, encoding='utf8').read()
 VOID = {'br', 'img', 'input', 'meta', 'link', 'hr', 'wbr', 'source', 'col', 'area', 'base', 'embed', 'param', 'track'}
@@ -44,7 +44,7 @@ for i, m in enumerate(re.finditer(r'<svg[\s\S]*?</svg>', src)):
         ET.fromstring(s)
     except Exception as e:
         errs.append(f'svg #{i+1} (line {src[:m.start()].count(chr(10))+1}): {e}')
-syl = json.load(open('/home/user/gkentei/syllabus.json', encoding='utf8'))
+syl = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'syllabus.json'), encoding='utf8'))
 bodies = re.findall(r'<div data-body="(\w+)">([\s\S]*?)(?=<div data-body="|\Z)', src)
 
 
